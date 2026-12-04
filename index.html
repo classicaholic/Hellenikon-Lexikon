@@ -353,7 +353,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1.05rem 1.2rem;
+      padding: 1rem 1.15rem;
       margin-bottom: 0.95rem;
       box-shadow: var(--shadow);
       transition: border-color 0.14s ease, box-shadow 0.14s ease;
@@ -370,8 +370,8 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 0.5rem 1rem;
-      padding-bottom: 0.55rem;
-      margin-bottom: 0.65rem;
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.6rem;
       border-bottom: 1px solid #ece8de;
     }
 
@@ -501,23 +501,37 @@
       color: var(--accent);
     }
 
+    /* 표제어 문법 메타 바 */
     .grammar-strip {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.3rem 0.65rem;
-      padding: 0.38rem 0.7rem;
-      margin-bottom: 0.65rem;
+      align-items: center;
+      gap: 0.25rem 0.55rem;
+      padding: 0.34rem 0.65rem;
+      margin-bottom: 0.6rem;
       background: #f7f6f2;
-      border: 1px solid #ebe7dc;
+      border: 1px solid #e6e1d5;
       border-radius: 6px;
-      font-size: 0.83rem;
+      font-size: 0.81rem;
+      line-height: 1.35;
       color: var(--text);
+    }
+
+    .grammar-strip-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #5c5442;
+      background: #ebe6d8;
+      border: 1px solid #dcd5c4;
+      padding: 0.04rem 0.42rem;
+      border-radius: 4px;
+      margin-right: 0.15rem;
+      white-space: nowrap;
     }
 
     .grammar-strip .gr-greek {
       font-family: var(--greek-font);
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: var(--greek);
     }
 
@@ -526,11 +540,11 @@
     .side-ko-gloss {
       background: var(--ko-bg);
       border-left: 2.5px solid var(--ko-border);
-      padding: 0.42rem 0.68rem;
+      padding: 0.32rem 0.58rem;
       border-radius: 0 5px 5px 0;
-      margin-bottom: 0.6rem;
-      font-size: 0.86rem;
-      line-height: 1.45;
+      margin-bottom: 0.45rem;
+      font-size: 0.82rem;
+      line-height: 1.36;
       color: #3b2d06;
     }
 
@@ -539,66 +553,119 @@
       font-weight: 600;
     }
 
-    /* LOGEION 1:1 영어-한글 대역 Grid (collapsed: 한 행 한 쌍 1줄, expanded: 행 대칭 유지 줄바꿈) */
-    .logeion-paired-box {
+    /* LOGEION & Wiktionary 1:1 영어-한글 대역 Grid */
+    .logeion-paired-box,
+    .wikt-paired-box {
       background: #fdfbf4;
       border: 1px solid #e7dcbb;
       border-left: 3px solid var(--ko-border);
       border-radius: 6px;
-      padding: 0.48rem 0.68rem;
-      margin-bottom: 0.65rem;
+      padding: 0.36rem 0.58rem;
+      margin-bottom: 0.45rem;
     }
 
-    .logeion-paired-head {
+    .wikt-paired-box {
+      background: #fdfcf8;
+      border-color: #e6dfd0;
+      margin-bottom: 0;
+    }
+
+    .logeion-paired-head,
+    .wikt-paired-head {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      column-gap: 0.85rem;
+      column-gap: 0.75rem;
       font-family: var(--ui-font);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
       color: #6b5310;
-      padding-bottom: 0.28rem;
-      margin-bottom: 0.32rem;
+      padding-bottom: 0.2rem;
+      margin-bottom: 0.22rem;
       border-bottom: 1px dashed #e2d4a8;
     }
 
-    .gloss-pair-list {
+    .gloss-pair-list,
+    .wikt-pair-list {
       display: flex;
       flex-direction: column;
-      gap: 0.26rem;
+      gap: 0.14rem;
     }
 
-    .gloss-pair {
+    .gloss-pair,
+    .wikt-pair {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      column-gap: 0.85rem;
+      column-gap: 0.75rem;
       align-items: baseline;
-      padding: 0.14rem 0.25rem;
-      border-radius: 4px;
+      padding: 0.1rem 0.22rem;
+      border-radius: 3px;
+      line-height: 1.34;
     }
 
     .gloss-pair:nth-child(even) {
       background: rgba(235, 222, 182, 0.22);
     }
 
-    .gloss-pair-en {
-      font-family: "Noto Serif", Georgia, serif;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #1f2937;
+    .wikt-pair:nth-child(even) {
+      background: rgba(238, 232, 214, 0.36);
     }
 
-    .gloss-pair-ko {
+    .gloss-pair-en,
+    .wikt-pair-en {
+      font-family: "Noto Serif", Georgia, serif;
+      font-size: 0.84rem;
+      color: #1f2937;
+      line-height: 1.35;
+      min-width: 0;
+      word-break: keep-all;
+    }
+
+    .gloss-pair-en {
+      font-weight: 600;
+    }
+
+    .gloss-pair-ko,
+    .wikt-pair-ko {
       font-family: var(--ui-font);
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       color: #3b2d06;
+      line-height: 1.35;
+      min-width: 0;
+      word-break: keep-all;
     }
 
     .gloss-pair-num {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: #8c7328;
-      margin-right: 0.32rem;
+      margin-right: 0.28rem;
+    }
+
+    .wikt-split-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      column-gap: 0.85rem;
+      align-items: start;
+      padding-top: 0.1rem;
+    }
+
+    .wikt-split-ko-list {
+      margin: 0.08rem 0 0;
+      padding-left: 1.2rem;
+      font-family: var(--ui-font);
+      font-size: 0.82rem;
+      line-height: 1.38;
+      color: #3b2d06;
+    }
+
+    .wikt-split-ko-list > li {
+      margin-bottom: 0.2rem;
+      padding: 0.06rem 0.15rem;
+      border-radius: 3px;
+    }
+
+    .wikt-split-ko-list > li:nth-child(even) {
+      background: rgba(238, 232, 214, 0.36);
     }
 
     .lsj-block.defs-only .gloss-pair-en,
@@ -612,48 +679,48 @@
     .lsj-block:not(.defs-only) .gloss-pair-ko {
       white-space: normal;
       word-break: keep-all;
-      line-height: 1.48;
+      line-height: 1.36;
     }
 
     .lexicon-columns {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0.85rem;
-      margin-top: 0.2rem;
+      gap: 0.8rem;
+      margin-top: 0.15rem;
       align-items: start;
     }
 
     @media (min-width: 901px) {
       .lexicon-columns.has-both {
-        grid-template-columns: 1.15fr 0.85fr;
+        grid-template-columns: 1.12fr 0.88fr;
       }
     }
 
     .lsj-block {
       min-width: 0;
-      padding: 0.85rem 1rem;
+      padding: 0.75rem 0.9rem;
       background: #fbfaf7;
       border: 1px solid #e6e1d5;
       border-radius: 8px;
-      font-size: 0.93rem;
-      line-height: 1.68;
+      font-size: 0.9rem;
+      line-height: 1.56;
       color: #24292f;
     }
 
     .lsj-block-header,
     .wiktionary-block-header {
       font-family: var(--ui-font);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--accent);
-      margin-bottom: 0.55rem;
-      padding-bottom: 0.42rem;
+      margin-bottom: 0.45rem;
+      padding-bottom: 0.35rem;
       border-bottom: 1px solid #ebe6da;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
     .wiktionary-block-header { color: var(--text-muted); }
@@ -667,13 +734,13 @@
 
     .block-toggle-btn {
       font-family: var(--ui-font);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--accent);
       background: var(--surface);
       border: 1px solid #cddae8;
       border-radius: 6px;
-      padding: 0.18rem 0.6rem;
+      padding: 0.15rem 0.55rem;
       cursor: pointer;
       transition: background-color 0.14s ease, border-color 0.14s ease;
     }
@@ -684,7 +751,7 @@
     }
 
     .lsj-homonym-divider {
-      margin: 0.75rem 0;
+      margin: 0.65rem 0;
       border: 0;
       border-top: 1px dashed #d8d1c3;
     }
@@ -692,15 +759,15 @@
     .lsj-tree {
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.4rem;
       font-family: "Noto Serif", Georgia, serif;
     }
 
     .lsj-header-note {
-      font-size: 0.83rem;
+      font-size: 0.81rem;
       color: var(--text-muted);
       background: #f3f1eb;
-      padding: 0.35rem 0.65rem;
+      padding: 0.3rem 0.6rem;
       border-radius: 5px;
     }
 
@@ -710,52 +777,52 @@
     }
 
     .lsj-sense-row.depth-2 {
-      margin-left: 0.95rem;
-      padding-left: 0.7rem;
+      margin-left: 0.9rem;
+      padding-left: 0.65rem;
       border-left-color: #dfd9cb;
     }
 
     .lsj-sense-row.depth-3 {
-      margin-left: 1.9rem;
-      padding-left: 0.7rem;
+      margin-left: 1.8rem;
+      padding-left: 0.65rem;
       border-left-color: #e8e3d7;
     }
 
     .lsj-sense-row.depth-4 {
-      margin-left: 2.75rem;
-      padding-left: 0.7rem;
+      margin-left: 2.6rem;
+      padding-left: 0.65rem;
       border-left-color: #efeae0;
     }
 
     .lsj-sense-num {
       display: inline-block;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--accent);
       background: var(--accent-soft);
       border: 1px solid #d5e2f0;
-      padding: 0 0.38rem;
+      padding: 0 0.35rem;
       border-radius: 4px;
-      margin-right: 0.42rem;
+      margin-right: 0.4rem;
       vertical-align: baseline;
     }
 
     .lsj-morph-preamble {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
       background: #f4f2ec;
-      padding: 0.3rem 0.55rem;
+      padding: 0.25rem 0.5rem;
       border-radius: 5px;
-      margin: 0.25rem 0 0.35rem;
+      margin: 0.2rem 0 0.3rem;
     }
 
     .lsj-def {
       font-weight: 600;
       color: #111827;
       background: #eef3f8;
-      padding: 0.02rem 0.28rem;
+      padding: 0.02rem 0.26rem;
       border-radius: 3px;
     }
 
@@ -766,7 +833,7 @@
 
     .lsj-bibl {
       font-family: var(--ui-font);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: #6e7781;
     }
 
@@ -782,53 +849,66 @@
 
     .lsj-defs-list {
       margin: 0;
-      padding-left: 1.25rem;
+      padding-left: 1.2rem;
       font-family: "Noto Serif", Georgia, serif;
-      font-size: 0.92rem;
+      font-size: 0.86rem;
+      line-height: 1.36;
     }
 
-    .lsj-defs-list li { margin-bottom: 0.3rem; }
+    .lsj-defs-list li { margin-bottom: 0.16rem; }
 
+    /* Wiktionary 영역 */
     .wiktionary-block {
       min-width: 0;
-      padding: 0.85rem 1rem;
+      padding: 0.75rem 0.9rem;
       background: #fcfcfb;
       border: 1px solid #e7e3d8;
       border-radius: 8px;
-      font-size: 0.92rem;
-      line-height: 1.55;
+      font-size: 0.86rem;
+      line-height: 1.38;
       color: var(--text);
     }
 
     ol.senses-list {
-      margin: 0.15rem 0 0;
-      padding-left: 1.35rem;
-      font-size: 0.92rem;
+      margin: 0.08rem 0 0;
+      padding-left: 1.25rem;
+      font-size: 0.86rem;
+      line-height: 1.38;
     }
 
-    ol.senses-list > li { margin-bottom: 0.38rem; }
+    ol.senses-list > li {
+      margin-bottom: 0.2rem;
+      padding: 0.06rem 0.15rem;
+      border-radius: 3px;
+    }
+
+    ol.senses-list > li:nth-child(even) {
+      background: rgba(244, 242, 236, 0.55);
+    }
 
     ul.sub-senses-list {
-      margin: 0.22rem 0 0.25rem;
-      padding-left: 1.15rem;
+      margin: 0.12rem 0 0.12rem;
+      padding-left: 1.05rem;
       list-style-type: disc;
       color: #374151;
-      font-size: 0.89rem;
+      font-size: 0.81rem;
+      line-height: 1.34;
     }
 
-    ul.sub-senses-list > li { margin-bottom: 0.24rem; }
+    ul.sub-senses-list > li { margin-bottom: 0.1rem; }
 
     .sense-tags {
-      font-size: 0.77rem;
+      font-size: 0.73rem;
       color: var(--text-muted);
-      margin-left: 0.32rem;
+      margin-left: 0.26rem;
     }
 
     .sense-example {
-      margin-top: 0.22rem;
-      padding-left: 0.65rem;
+      margin-top: 0.14rem;
+      padding-left: 0.55rem;
       border-left: 2px solid var(--border);
-      font-size: 0.84rem;
+      font-size: 0.79rem;
+      line-height: 1.33;
       color: var(--text-muted);
     }
 
@@ -836,13 +916,13 @@
 
     .sense-example .ex-grc {
       font-family: var(--greek-font);
-      font-size: 0.95rem;
+      font-size: 0.89rem;
       color: var(--greek);
     }
 
     .lemma-link-btn {
       font-family: var(--greek-font);
-      font-size: 1.04rem;
+      font-size: 0.98rem;
       font-weight: 600;
       color: var(--accent);
       background: none;
@@ -857,13 +937,19 @@
       line-height: 1.25;
     }
 
+    .lemma-link-btn.etym-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
     .lemma-link-btn:hover { text-decoration: underline; }
 
     .etymology-row {
-      margin-top: 0.6rem;
-      padding-top: 0.45rem;
+      margin-top: 0.45rem;
+      padding-top: 0.35rem;
       border-top: 1px dashed var(--border);
-      font-size: 0.82rem;
+      font-size: 0.79rem;
+      line-height: 1.38;
       color: var(--text-muted);
     }
 
@@ -878,11 +964,11 @@
       font-weight: 600;
     }
 
-    /* 굴절형 문법 분석: 콤팩트 2컬럼 그리드 + 여백·글자크기 축소 */
+    /* 굴절형 문법 분석: 2컬럼 (좌: 일치 / 우: 비일치) */
     .morph-subpanel {
       margin-top: 0;
-      margin-bottom: 0.6rem;
-      padding: 0.42rem 0.65rem;
+      margin-bottom: 0.5rem;
+      padding: 0.42rem 0.62rem;
       background: #f6f8fb;
       border: 1px solid #e1e8f0;
       border-left: 2.5px solid #6b88ab;
@@ -893,98 +979,110 @@
       font-size: 0.72rem;
       font-weight: 600;
       color: var(--text-muted);
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.28rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
     }
 
-    .morph-more-btn {
-      font-family: var(--ui-font);
-      font-size: 0.69rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--surface);
-      border: 1px solid #cddae8;
-      border-radius: 4px;
-      padding: 0.05rem 0.42rem;
-      cursor: pointer;
-      line-height: 1.35;
+    .morph-split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem 0.65rem;
+      align-items: start;
     }
 
-    .morph-more-btn:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent);
+    .morph-split-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    @media (max-width: 720px) {
+      .morph-split-grid,
+      .wikt-split-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .morph-col {
+      min-width: 0;
+    }
+
+    .morph-col-head {
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 0 0.2rem 0.16rem;
+      margin-bottom: 0.18rem;
+      border-bottom: 1px dashed #d5dfec;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .morph-col-head.exact-head {
+      color: var(--accent);
+      border-bottom-color: #bfd1e6;
     }
 
     ul.morph-list {
       list-style: none;
       margin: 0;
       padding: 0;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.2rem 0.45rem;
-    }
-
-    ul.morph-list.single-col {
-      grid-template-columns: 1fr;
-    }
-
-    @media (max-width: 680px) {
-      ul.morph-list {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .morph-subpanel.morph-collapsed ul.morph-list li.morph-extra {
-      display: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.16rem;
     }
 
     ul.morph-list li {
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
-      gap: 0.14rem 0.34rem;
-      font-size: 0.76rem;
-      line-height: 1.32;
-      padding: 0.15rem 0.42rem;
+      gap: 0.12rem 0.32rem;
+      font-size: 0.75rem;
+      line-height: 1.3;
+      padding: 0.13rem 0.4rem;
       border-radius: 4px;
       border: 1px solid #e8eef5;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       min-width: 0;
+    }
+
+    ul.morph-list li.is-exact-row {
+      border-color: #d4e2f2;
+      background: #ffffff;
     }
 
     .morph-form {
       font-family: var(--greek-font);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--greek);
     }
 
     .morph-translit {
       font-family: "Noto Serif", Georgia, serif;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-style: italic;
       color: var(--text-muted);
     }
 
     .exact-pill {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 600;
       color: var(--accent);
       background: var(--accent-soft);
       border: 1px solid #c6d7ea;
-      padding: 0 0.3rem;
+      padding: 0 0.28rem;
       border-radius: 3px;
-      line-height: 1.3;
+      line-height: 1.28;
     }
 
     .morph-tags {
       color: var(--text-muted);
-      font-size: 0.75rem;
-      line-height: 1.32;
+      font-size: 0.74rem;
+      line-height: 1.3;
     }
 
     .empty-msg {
@@ -1314,7 +1412,6 @@
         input.placeholder = on ? PLACEHOLDER_GREEK : PLACEHOLDER_LATIN;
       }
 
-      // 품사·문법·주제 태그 전체 한글 매핑
       const POS_LABEL = {
         noun: "n. (명사)",
         verb: "v. (동사)",
@@ -1380,167 +1477,168 @@
         irregular: "irreg. (불규칙 변화)",
       };
 
-      const MORPH_ABBR_LABEL = {
-        present: "pres. (현재)",
-        pres: "pres. (현재)",
-        imperfect: "impf. (미완료)",
-        impf: "impf. (미완료)",
-        imperf: "impf. (미완료)",
-        future: "fut. (미래)",
-        fut: "fut. (미래)",
-        aorist: "aor. (부정과거)",
-        aor: "aor. (부정과거)",
-        perfect: "pf. (완료)",
-        perf: "pf. (완료)",
-        pf: "pf. (완료)",
-        pluperfect: "plpf. (과거완료)",
-        plup: "plpf. (과거완료)",
-        pluperf: "plpf. (과거완료)",
-        "future-perfect": "fut. pf. (미래완료)",
-        "future perfect": "fut. pf. (미래완료)",
-        active: "act. (능동)",
-        act: "act. (능동)",
-        middle: "mid. (중간)",
-        mid: "mid. (중간)",
-        passive: "pass. (수동)",
-        pass: "pass. (수동)",
-        mediopassive: "mp. (중간·수동)",
-        mp: "mp. (중간·수동)",
-        "mid/pass": "mp. (중간·수동)",
-        deponent: "dep. (이형동사)",
-        dep: "dep. (이형동사)",
-        "active-only": "act. only (능동전용)",
-        "middle-only": "mid. only (중간전용)",
-        "passive-only": "pass. only (수동전용)",
-        transitive: "trans. (타동)",
-        trans: "trans. (타동)",
-        intransitive: "intr. (자동)",
-        intr: "intr. (자동)",
-        ditransitive: "ditrans. (이중타동)",
-        reflexive: "refl. (재귀)",
-        reciprocal: "recip. (상호)",
-        impersonal: "impers. (비인칭)",
-        defective: "defect. (불완전)",
-        irregular: "irreg. (불규칙)",
-        contracted: "contr. (축약)",
-        contr: "contr. (축약)",
-        uncontracted: "uncontr. (비축약)",
-        uncontr: "uncontr. (비축약)",
-        indicative: "ind. (직설법)",
-        ind: "ind. (직설법)",
-        subjunctive: "subj. (접속법)",
-        subj: "subj. (접속법)",
-        optative: "opt. (희구법)",
-        opt: "opt. (희구법)",
-        imperative: "impv. (명령법)",
-        impv: "impv. (명령법)",
-        imperat: "impv. (명령법)",
-        infinitive: "inf. (부정사)",
-        inf: "inf. (부정사)",
-        participle: "ptcp. (분사)",
-        part: "ptcp. (분사)",
-        ptcp: "ptcp. (분사)",
-        "verbal-adjective": "verbal adj. (동사적 형용사)",
-        "verbal adjective": "verbal adj. (동사적 형용사)",
-        gerundive: "gerundive (동명사적 형용사)",
-        "first-person": "1st (1인칭)",
-        "1st": "1st (1인칭)",
-        "second-person": "2nd (2인칭)",
-        "2nd": "2nd (2인칭)",
-        "third-person": "3rd (3인칭)",
-        "3rd": "3rd (3인칭)",
-        singular: "sg. (단수)",
-        sg: "sg. (단수)",
-        dual: "du. (쌍수)",
-        du: "du. (쌍수)",
-        plural: "pl. (복수)",
-        pl: "pl. (복수)",
-        "plural-only": "pl. only (복수전용)",
-        "singular-only": "sg. only (단수전용)",
-        nominative: "nom. (주격)",
-        nom: "nom. (주격)",
-        genitive: "gen. (속격)",
-        gen: "gen. (속격)",
-        dative: "dat. (여격)",
-        dat: "dat. (여격)",
-        accusative: "acc. (대격)",
-        acc: "acc. (대격)",
-        vocative: "voc. (호격)",
-        voc: "voc. (호격)",
-        masculine: "m. (남성)",
-        masc: "m. (남성)",
-        m: "m. (남성)",
-        feminine: "f. (여성)",
-        fem: "f. (여성)",
-        f: "f. (여성)",
-        neuter: "n. (중성)",
-        neut: "n. (중성)",
-        n: "n. (중성)",
-        common: "c. (통성)",
-        indeclinable: "indecl. (불변화사)",
-        indeclform: "indecl. (불변화형)",
-        indecl: "indecl. (불변화사)",
-        invariable: "indecl. (불변화)",
-        "first-declension": "1st decl. (제1곡용)",
-        "second-declension": "2nd decl. (제2곡용)",
-        "third-declension": "3rd decl. (제3곡용)",
-        comparative: "comp. (비교급)",
-        comp: "comp. (비교급)",
-        superlative: "superl. (최상급)",
-        superl: "superl. (최상급)",
-        positive: "pos. (원급)",
-        enclitic: "encl. (전접어)",
-        proclitic: "procl. (후접어)",
-        postpositive: "postpos. (후치어)",
-        crasis: "crasis (모음융합)",
-        elided: "elided (모음탈락)",
-        elision: "elision (모음탈락)",
-        apocopic: "apoc. (어말탈락)",
-        syncopated: "sync. (어중탈락)",
-        "movable-nu": "movable-ν (유동 ν)",
-        substantive: "subst. (명사적 용법)",
-        attributive: "attrib. (한정적)",
-        predicative: "pred. (서술적)",
-        adverbial: "adv. (부사적)",
-        correlative: "correl. (상관사)",
-        demonstrative: "dem. (지시사)",
-        interrogative: "interrog. (의문사)",
-        relative: "rel. (관계사)",
-        indefinite: "indef. (부정사)",
-        personal: "pers. (인칭)",
-        possessive: "poss. (소유)",
-        cardinal: "card. (기수사)",
-        ordinal: "ord. (서수사)",
-        distributive: "distrib. (배분수사)",
-        multiplicative: "mult. (배수사)",
-        "form-of": "굴절형",
-        alternative: "이형태",
-        archaic: "고어",
-        rare: "희귀어",
-        Attic: "Att. (아티카)",
-        attic: "Att. (아티카)",
-        Epic: "Ep. (서사시)",
-        epic: "Ep. (서사시)",
-        Ionic: "Ion. (이오니아)",
-        ionic: "Ion. (이오니아)",
-        Doric: "Dor. (도리스)",
-        doric: "Dor. (도리스)",
-        Aeolic: "Aeol. (아이올리스)",
-        aeolic: "Aeol. (아이올리스)",
-        Koine: "Koine (코이네)",
-        koine: "Koine (코이네)",
-        Poetic: "poet. (시어)",
-        poetic: "poet. (시어)",
-        Homeric: "Hom. (호메로스)",
-        homeric: "Hom. (호메로스)",
-        Byzantine: "Byz. (비잔틴)",
-        byzantine: "Byz. (비잔틴)",
-        Laconian: "Lacon. (라코니아)",
-        Boeotian: "Boeot. (보이오티아)",
-        Arcadocypriot: "Arc.-Cypr. (아르카디아·키프로스)",
-        Cretan: "Cret. (크레타)",
-        Thessalian: "Thess. (테살리아)",
-        Lesbian: "Lesb. (레스보스)",
+      const CANONICAL_TAG_META = {
+        nominative: { label: "nom. (주격)", cat: 20, sub: 1 },
+        nom: { label: "nom. (주격)", cat: 20, sub: 1 },
+        genitive: { label: "gen. (속격)", cat: 20, sub: 2 },
+        gen: { label: "gen. (속격)", cat: 20, sub: 2 },
+        dative: { label: "dat. (여격)", cat: 20, sub: 3 },
+        dat: { label: "dat. (여격)", cat: 20, sub: 3 },
+        accusative: { label: "acc. (대격)", cat: 20, sub: 4 },
+        acc: { label: "acc. (대격)", cat: 20, sub: 4 },
+        vocative: { label: "voc. (호격)", cat: 20, sub: 5 },
+        voc: { label: "voc. (호격)", cat: 20, sub: 5 },
+
+        "first-person": { label: "1st (1인칭)", cat: 30, sub: 1 },
+        "1st": { label: "1st (1인칭)", cat: 30, sub: 1 },
+        "second-person": { label: "2nd (2인칭)", cat: 30, sub: 2 },
+        "2nd": { label: "2nd (2인칭)", cat: 30, sub: 2 },
+        "third-person": { label: "3rd (3인칭)", cat: 30, sub: 3 },
+        "3rd": { label: "3rd (3인칭)", cat: 30, sub: 3 },
+
+        singular: { label: "sg. (단수)", cat: 40, sub: 1 },
+        sg: { label: "sg. (단수)", cat: 40, sub: 1 },
+        "singular-only": { label: "sg. only (단수전용)", cat: 40, sub: 1 },
+        dual: { label: "du. (쌍수)", cat: 40, sub: 2 },
+        du: { label: "du. (쌍수)", cat: 40, sub: 2 },
+        plural: { label: "pl. (복수)", cat: 40, sub: 3 },
+        pl: { label: "pl. (복수)", cat: 40, sub: 3 },
+        "plural-only": { label: "pl. only (복수전용)", cat: 40, sub: 3 },
+
+        masculine: { label: "m. (남성)", cat: 50, sub: 1 },
+        masc: { label: "m. (남성)", cat: 50, sub: 1 },
+        m: { label: "m. (남성)", cat: 50, sub: 1 },
+        feminine: { label: "f. (여성)", cat: 50, sub: 2 },
+        fem: { label: "f. (여성)", cat: 50, sub: 2 },
+        f: { label: "f. (여성)", cat: 50, sub: 2 },
+        neuter: { label: "n. (중성)", cat: 50, sub: 3 },
+        neut: { label: "n. (중성)", cat: 50, sub: 3 },
+        n: { label: "n. (중성)", cat: 50, sub: 3 },
+        common: { label: "c. (통성)", cat: 50, sub: 4 },
+
+        present: { label: "pres. (현재)", cat: 60, sub: 1 },
+        pres: { label: "pres. (현재)", cat: 60, sub: 1 },
+        imperfect: { label: "impf. (미완료)", cat: 60, sub: 2 },
+        impf: { label: "impf. (미완료)", cat: 60, sub: 2 },
+        imperf: { label: "impf. (미완료)", cat: 60, sub: 2 },
+        future: { label: "fut. (미래)", cat: 60, sub: 3 },
+        fut: { label: "fut. (미래)", cat: 60, sub: 3 },
+        aorist: { label: "aor. (부정과거)", cat: 60, sub: 4 },
+        aor: { label: "aor. (부정과거)", cat: 60, sub: 4 },
+        perfect: { label: "pf. (완료)", cat: 60, sub: 5 },
+        perf: { label: "pf. (완료)", cat: 60, sub: 5 },
+        pf: { label: "pf. (완료)", cat: 60, sub: 5 },
+        pluperfect: { label: "plpf. (과거완료)", cat: 60, sub: 6 },
+        plup: { label: "plpf. (과거완료)", cat: 60, sub: 6 },
+        pluperf: { label: "plpf. (과거완료)", cat: 60, sub: 6 },
+        "future-perfect": { label: "fut. pf. (미래완료)", cat: 60, sub: 7 },
+        "future perfect": { label: "fut. pf. (미래완료)", cat: 60, sub: 7 },
+
+        active: { label: "act. (능동)", cat: 70, sub: 1 },
+        act: { label: "act. (능동)", cat: 70, sub: 1 },
+        "active-only": { label: "act. only (능동전용)", cat: 70, sub: 1 },
+        middle: { label: "mid. (중간)", cat: 70, sub: 2 },
+        mid: { label: "mid. (중간)", cat: 70, sub: 2 },
+        "middle-only": { label: "mid. only (중간전용)", cat: 70, sub: 2 },
+        passive: { label: "pass. (수동)", cat: 70, sub: 3 },
+        pass: { label: "pass. (수동)", cat: 70, sub: 3 },
+        "passive-only": { label: "pass. only (수동전용)", cat: 70, sub: 3 },
+        mediopassive: { label: "mp. (중간·수동)", cat: 70, sub: 4 },
+        mp: { label: "mp. (중간·수동)", cat: 70, sub: 4 },
+        "mid/pass": { label: "mp. (중간·수동)", cat: 70, sub: 4 },
+        deponent: { label: "dep. (이형동사)", cat: 70, sub: 5 },
+        dep: { label: "dep. (이형동사)", cat: 70, sub: 5 },
+
+        indicative: { label: "ind. (직설법)", cat: 80, sub: 1 },
+        ind: { label: "ind. (직설법)", cat: 80, sub: 1 },
+        subjunctive: { label: "subj. (접속법)", cat: 80, sub: 2 },
+        subj: { label: "subj. (접속법)", cat: 80, sub: 2 },
+        optative: { label: "opt. (희구법)", cat: 80, sub: 3 },
+        opt: { label: "opt. (희구법)", cat: 80, sub: 3 },
+        imperative: { label: "impv. (명령법)", cat: 80, sub: 4 },
+        impv: { label: "impv. (명령법)", cat: 80, sub: 4 },
+        imperat: { label: "impv. (명령법)", cat: 80, sub: 4 },
+        infinitive: { label: "inf. (부정사)", cat: 80, sub: 5 },
+        inf: { label: "inf. (부정사)", cat: 80, sub: 5 },
+        participle: { label: "ptcp. (분사)", cat: 80, sub: 6 },
+        part: { label: "ptcp. (분사)", cat: 80, sub: 6 },
+        ptcp: { label: "ptcp. (분사)", cat: 80, sub: 6 },
+        "verbal-adjective": { label: "verbal adj. (동사적 형용사)", cat: 80, sub: 7 },
+        "verbal adjective": { label: "verbal adj. (동사적 형용사)", cat: 80, sub: 7 },
+        gerundive: { label: "gerundive (동명사적 형용사)", cat: 80, sub: 8 },
+
+        positive: { label: "pos. (원급)", cat: 90, sub: 1 },
+        comparative: { label: "comp. (비교급)", cat: 90, sub: 2 },
+        comp: { label: "comp. (비교급)", cat: 90, sub: 2 },
+        superlative: { label: "superl. (최상급)", cat: 90, sub: 3 },
+        superl: { label: "superl. (최상급)", cat: 90, sub: 3 },
+
+        "first-declension": { label: "1st decl. (제1곡용)", cat: 100, sub: 1 },
+        "second-declension": { label: "2nd decl. (제2곡용)", cat: 100, sub: 2 },
+        "third-declension": { label: "3rd decl. (제3곡용)", cat: 100, sub: 3 },
+        indeclinable: { label: "indecl. (불변화사)", cat: 100, sub: 4 },
+        indeclform: { label: "indecl. (불변화형)", cat: 100, sub: 4 },
+        indecl: { label: "indecl. (불변화사)", cat: 100, sub: 4 },
+        invariable: { label: "indecl. (불변화)", cat: 100, sub: 4 },
+        irregular: { label: "irreg. (불규칙)", cat: 100, sub: 5 },
+        defective: { label: "defect. (불완전)", cat: 100, sub: 6 },
+        contracted: { label: "contr. (축약)", cat: 100, sub: 7 },
+        contr: { label: "contr. (축약)", cat: 100, sub: 7 },
+        uncontracted: { label: "uncontr. (비축약)", cat: 100, sub: 8 },
+        uncontr: { label: "uncontr. (비축약)", cat: 100, sub: 8 },
+
+        transitive: { label: "trans. (타동)", cat: 110, sub: 1 },
+        trans: { label: "trans. (타동)", cat: 110, sub: 1 },
+        intransitive: { label: "intr. (자동)", cat: 110, sub: 2 },
+        intr: { label: "intr. (자동)", cat: 110, sub: 2 },
+        ditransitive: { label: "ditrans. (이중타동)", cat: 110, sub: 3 },
+        reflexive: { label: "refl. (재귀)", cat: 110, sub: 4 },
+        reciprocal: { label: "recip. (상호)", cat: 110, sub: 5 },
+        impersonal: { label: "impers. (비인칭)", cat: 110, sub: 6 },
+        enclitic: { label: "encl. (전접어)", cat: 110, sub: 7 },
+        proclitic: { label: "procl. (후접어)", cat: 110, sub: 8 },
+        postpositive: { label: "postpos. (후치어)", cat: 110, sub: 9 },
+        crasis: { label: "crasis (모음융합)", cat: 110, sub: 10 },
+        elided: { label: "elided (모음탈락)", cat: 110, sub: 11 },
+        elision: { label: "elision (모음탈락)", cat: 110, sub: 11 },
+        apocopic: { label: "apoc. (어말탈락)", cat: 110, sub: 12 },
+        syncopated: { label: "sync. (어중탈락)", cat: 110, sub: 13 },
+        "movable-nu": { label: "movable-ν (유동 ν)", cat: 110, sub: 14 },
+        substantive: { label: "subst. (명사적 용법)", cat: 110, sub: 15 },
+        attributive: { label: "attrib. (한정적)", cat: 110, sub: 16 },
+        predicative: { label: "pred. (서술적)", cat: 110, sub: 17 },
+        adverbial: { label: "adv. (부사적)", cat: 110, sub: 18 },
+        correlative: { label: "correl. (상관사)", cat: 110, sub: 19 },
+        demonstrative: { label: "dem. (지시사)", cat: 110, sub: 20 },
+        interrogative: { label: "interrog. (의문사)", cat: 110, sub: 21 },
+        relative: { label: "rel. (관계사)", cat: 110, sub: 22 },
+        indefinite: { label: "indef. (부정사)", cat: 110, sub: 23 },
+        personal: { label: "pers. (인칭)", cat: 110, sub: 24 },
+        possessive: { label: "poss. (소유)", cat: 110, sub: 25 },
+        cardinal: { label: "card. (기수사)", cat: 110, sub: 26 },
+        ordinal: { label: "ord. (서수사)", cat: 110, sub: 27 },
+        distributive: { label: "distrib. (배분수사)", cat: 110, sub: 28 },
+        multiplicative: { label: "mult. (배수사)", cat: 110, sub: 29 },
+        "form-of": { label: "굴절형", cat: 110, sub: 30 },
+        alternative: { label: "이형태", cat: 110, sub: 31 },
+        archaic: { label: "고어", cat: 110, sub: 32 },
+        rare: { label: "희귀어", cat: 110, sub: 33 },
+
+        attic: { label: "Att. (아티카)", cat: 120, sub: 1 },
+        epic: { label: "Ep. (서사시)", cat: 120, sub: 2 },
+        homeric: { label: "Hom. (호메로스)", cat: 120, sub: 3 },
+        ionic: { label: "Ion. (이오니아)", cat: 120, sub: 4 },
+        doric: { label: "Dor. (도리스)", cat: 120, sub: 5 },
+        aeolic: { label: "Aeol. (아이올리스)", cat: 120, sub: 6 },
+        koine: { label: "Koine (코이네)", cat: 120, sub: 7 },
+        poetic: { label: "poet. (시어)", cat: 120, sub: 8 },
+        byzantine: { label: "Byz. (비잔틴)", cat: 120, sub: 9 },
+        laconian: { label: "Lacon. (라코니아)", cat: 120, sub: 10 },
+        boeotian: { label: "Boeot. (보이오티아)", cat: 120, sub: 11 },
+        arcadocypriot: { label: "Arc.-Cypr. (아르카디아·키프로스)", cat: 120, sub: 12 },
+        cretan: { label: "Cret. (크레타)", cat: 120, sub: 13 },
+        thessalian: { label: "Thess. (테살리아)", cat: 120, sub: 14 },
+        lesbian: { label: "Lesb. (레스보스)", cat: 120, sub: 15 },
       };
 
       const TOPIC_LABEL = {
@@ -1582,21 +1680,87 @@
         return GENDER_LABEL[key] || GENDER_LABEL[key.toLowerCase()] || key;
       }
 
-      function translateSingleToken(tok) {
-        if (!tok) return "";
-        const clean = tok.trim();
+      function parseCanonicalToken(tok, origIdx) {
+        const clean = String(tok || "").trim();
+        if (!clean) return null;
+
         if (clean.includes(":")) {
           const [k, v] = clean.split(":", 2).map((x) => x.trim());
-          if (k === "pofs") return translatePos(v);
-          return MORPH_ABBR_LABEL[v] || MORPH_ABBR_LABEL[v.toLowerCase()] || clean;
+          if (k === "pofs") {
+            return { label: translatePos(v), cat: 10, sub: 1, origIdx };
+          }
+          const meta = CANONICAL_TAG_META[v.toLowerCase()];
+          if (meta) {
+            return { label: meta.label, cat: meta.cat, sub: meta.sub, origIdx };
+          }
+          return { label: clean, cat: 900, sub: origIdx, origIdx };
         }
-        return MORPH_ABBR_LABEL[clean] || MORPH_ABBR_LABEL[clean.toLowerCase()] || clean;
+
+        const meta = CANONICAL_TAG_META[clean.toLowerCase()];
+        if (meta) {
+          return { label: meta.label, cat: meta.cat, sub: meta.sub, origIdx };
+        }
+        return { label: clean, cat: 900, sub: origIdx, origIdx };
+      }
+
+      function analyzeMorphTagStructure(tagStr) {
+        if (!tagStr) {
+          return {
+            text: "untagged (태그 없음)",
+            sortKey: [99, 99, 99, 99, 99, 99, 99, 99, 99],
+          };
+        }
+        const rawTokens = String(tagStr).split(",").map((t) => t.trim()).filter(Boolean);
+        const parsed = rawTokens
+          .map((tok, idx) => parseCanonicalToken(tok, idx))
+          .filter(Boolean);
+
+        parsed.sort((a, b) => (a.cat - b.cat) || (a.sub - b.sub) || (a.origIdx - b.origIdx));
+
+        const dedupedLabels = [];
+        const seenLabels = new Set();
+        const catSubMap = new Map();
+
+        for (const p of parsed) {
+          if (!catSubMap.has(p.cat)) {
+            catSubMap.set(p.cat, p.sub);
+          }
+          if (!seenLabels.has(p.label)) {
+            seenLabels.add(p.label);
+            dedupedLabels.push(p.label);
+          }
+        }
+
+        const sortKey = [
+          catSubMap.get(20) ?? 99,
+          catSubMap.get(40) ?? 99,
+          catSubMap.get(50) ?? 99,
+          catSubMap.get(30) ?? 99,
+          catSubMap.get(60) ?? 99,
+          catSubMap.get(70) ?? 99,
+          catSubMap.get(80) ?? 99,
+          catSubMap.get(90) ?? 99,
+          catSubMap.get(120) ?? 99,
+        ];
+
+        return {
+          text: dedupedLabels.length > 0 ? dedupedLabels.join(" · ") : "untagged (태그 없음)",
+          sortKey,
+        };
       }
 
       function translateMorphTags(tagStr) {
-        if (!tagStr) return "untagged (태그 없음)";
-        const tokens = String(tagStr).split(",").map((t) => t.trim()).filter(Boolean);
-        return tokens.map(translateSingleToken).join(" · ");
+        return analyzeMorphTagStructure(tagStr).text;
+      }
+
+      function compareMorphSortKeys(a, b) {
+        const ka = a.sortKey || [99, 99, 99, 99, 99, 99, 99, 99, 99];
+        const kb = b.sortKey || [99, 99, 99, 99, 99, 99, 99, 99, 99];
+        for (let i = 0; i < ka.length; i++) {
+          if (ka[i] !== kb[i]) return ka[i] - kb[i];
+        }
+        if (a.f !== b.f) return a.f.localeCompare(b.f);
+        return a.t.localeCompare(b.t);
       }
 
       function translateTopics(tpStr) {
@@ -1988,6 +2152,29 @@
           .replace(/"/g, "&quot;");
       }
 
+      function formatEtymologyWithLinks(etymText) {
+        if (!etymText) return "";
+        const grcRe = /([\u0370-\u03FF\u1F00-\u1FFF]{2,})/g;
+        let out = "";
+        let lastIdx = 0;
+        let m;
+        while ((m = grcRe.exec(etymText)) !== null) {
+          out += escHtml(etymText.slice(lastIdx, m.index));
+          const token = m[1];
+          const prevChar = m.index > 0 ? etymText[m.index - 1] : "";
+          if (prevChar === "-" || prevChar === "*") {
+            out += escHtml(token);
+          } else {
+            out += `<button type="button" class="lemma-link-btn etym-link" data-lemma="${escHtml(token)}" lang="grc">${escHtml(token)}</button>`;
+          }
+          lastIdx = grcRe.lastIndex;
+        }
+        if (lastIdx < etymText.length) {
+          out += escHtml(etymText.slice(lastIdx));
+        }
+        return out;
+      }
+
       function syncUrlQuery(q) {
         if (window.location.protocol === "file:") return;
         try {
@@ -2170,7 +2357,9 @@
           items.push(`<span class="gr-greek" lang="grc">${escHtml(koAdj)}</span>`);
         }
         if (gr.voice_trans && gr.voice_trans.length > 0) {
-          const vtKo = gr.voice_trans.map((t) => MORPH_ABBR_LABEL[t] || t).join(" · ");
+          const vtKo = gr.voice_trans
+            .map((t) => CANONICAL_TAG_META[t.toLowerCase()]?.label || t)
+            .join(" · ");
           items.push(`<span>${escHtml(vtKo)}</span>`);
         }
         if (gr.principal_parts && gr.principal_parts.length > 0) {
@@ -2184,19 +2373,26 @@
           items.push(`<span class="gr-greek" lang="grc">${escHtml(ppKo.join(" · "))}</span>`);
         }
         if (gr.dialects && gr.dialects.length > 0) {
-          const dKo = gr.dialects.map((d) => MORPH_ABBR_LABEL[d] || d).join(", ");
+          const dKo = gr.dialects
+            .map((d) => CANONICAL_TAG_META[d.toLowerCase()]?.label || d)
+            .join(", ");
           items.push(`<span>dial. (방언): ${escHtml(dKo)}</span>`);
         }
 
         if (items.length === 0) return "";
-        return `<div class="grammar-strip">${items.join('<span class="gr-sep">·</span>')}</div>`;
+        return `
+          <div class="grammar-strip">
+            <span class="grammar-strip-label">표제어 문법</span>
+            ${items.join('<span class="gr-sep">·</span>')}
+          </div>
+        `;
       }
 
       function normalizeLsjSpaces(str) {
         return str
           .replace(/\s+/g, " ")
-          .replace(/\s+([,.;:!?)\]])/g, "$1")
-          .replace(/([(\[])\s+/g, "$1")
+          .replace(/\s+([,.;:!?\x29\x5d])/g, "$1")
+          .replace(/([\x28\x5b])\s+/g, "$1")
           .trim();
       }
 
@@ -2438,12 +2634,38 @@
         return out;
       }
 
+      function getSenseDirectKo(s) {
+        if (!s || typeof s !== "object") return "";
+        return String(s.ko || s.k || s.ko_gloss || "").replace(/\.\s*$/, "").trim();
+      }
+
+      function renderEnglishSensesOl(tree) {
+        let out = `<ol class="senses-list">`;
+        for (const node of tree) {
+          out += `<li>${escHtml(node.title)}`;
+          if (node.ownSense) {
+            out += renderSenseMeta(node.ownSense);
+          }
+          if (node.children.length > 0) {
+            out += `<ul class="sub-senses-list">`;
+            for (const child of node.children) {
+              out += `<li>${escHtml(child.title)}${renderSenseMeta(child.sense)}</li>`;
+            }
+            out += `</ul>`;
+          }
+          out += `</li>`;
+        }
+        out += `</ol>`;
+        return out;
+      }
+
       function renderWiktionaryBlock(senses, etym, koWikt = "", wiktionaryUrl = "") {
         const hasSenses = Array.isArray(senses) && senses.length > 0;
         if (!hasSenses && !etym && !koWikt) return { html: "", expandable: false };
 
         let hasAnyExamples = false;
         let innerHtml = "";
+        let topBannerKoHtml = "";
 
         if (hasSenses) {
           const tree = [];
@@ -2485,31 +2707,101 @@
             }
           }
 
-          innerHtml += `<ol class="senses-list">`;
-          for (const node of tree) {
-            innerHtml += `<li>${escHtml(node.title)}`;
-            if (node.ownSense) {
-              innerHtml += renderSenseMeta(node.ownSense);
+          const nodeKoList = tree.map((node) => {
+            const direct = getSenseDirectKo(node.ownSense);
+            if (direct) return direct;
+            const childKos = [];
+            for (const ch of node.children) {
+              const ck = getSenseDirectKo(ch.sense);
+              if (ck && !childKos.includes(ck)) childKos.push(ck);
             }
-            if (node.children.length > 0) {
-              innerHtml += `<ul class="sub-senses-list">`;
-              for (const child of node.children) {
-                innerHtml += `<li>${escHtml(child.title)}${renderSenseMeta(child.sense)}</li>`;
+            return childKos.join(", ");
+          });
+
+          const koParts = koWikt
+            ? String(koWikt)
+                .split(/\s*[;\n]\s*/)
+                .map((x) => x.replace(/\.\s*$/, "").trim())
+                .filter(Boolean)
+            : [];
+
+          let hasPerRowKo = nodeKoList.some(Boolean);
+          if (!hasPerRowKo && koParts.length > 0) {
+            if (koParts.length === tree.length) {
+              for (let i = 0; i < tree.length; i++) {
+                nodeKoList[i] = koParts[i];
               }
-              innerHtml += `</ul>`;
+              hasPerRowKo = true;
+            } else if (tree.length === 1) {
+              nodeKoList[0] = koParts.join("; ");
+              hasPerRowKo = true;
             }
-            innerHtml += `</li>`;
           }
-          innerHtml += `</ol>`;
+
+          if (hasPerRowKo) {
+            const pairRows = tree
+              .map((node, idx) => {
+                let leftHtml = `<span class="gloss-pair-num">${idx + 1}.</span>${escHtml(node.title)}`;
+                if (node.ownSense) {
+                  leftHtml += renderSenseMeta(node.ownSense);
+                }
+                if (node.children.length > 0) {
+                  leftHtml += `<ul class="sub-senses-list">`;
+                  for (const child of node.children) {
+                    leftHtml += `<li>${escHtml(child.title)}${renderSenseMeta(child.sense)}</li>`;
+                  }
+                  leftHtml += `</ul>`;
+                }
+                const rightKo = nodeKoList[idx] || "";
+                return `
+                  <div class="wikt-pair">
+                    <div class="wikt-pair-en">${leftHtml}</div>
+                    <div class="wikt-pair-ko" lang="ko">${escHtml(rightKo)}</div>
+                  </div>
+                `;
+              })
+              .join("");
+
+            innerHtml += `
+              <div class="wikt-paired-box">
+                <div class="wikt-paired-head">
+                  <span>Wiktionary · English Gloss</span>
+                  <span>한국어 1:1 대역</span>
+                </div>
+                <div class="wikt-pair-list">${pairRows}</div>
+              </div>
+            `;
+          } else if (koParts.length >= 2) {
+            // 영어 항목 수와 세미콜론 분절 수가 다를 때도 좌우 2컬럼으로 나란히 배치
+            const koListHtml = `<ol class="wikt-split-ko-list" lang="ko">${koParts
+              .map((kp) => `<li>${escHtml(kp)}</li>`)
+              .join("")}</ol>`;
+
+            innerHtml += `
+              <div class="wikt-paired-box">
+                <div class="wikt-paired-head">
+                  <span>Wiktionary · English Gloss</span>
+                  <span>한국어 뜻풀이</span>
+                </div>
+                <div class="wikt-split-body">
+                  <div>${renderEnglishSensesOl(tree)}</div>
+                  <div>${koListHtml}</div>
+                </div>
+              </div>
+            `;
+          } else {
+            if (koWikt) {
+              topBannerKoHtml = `<div class="side-ko-gloss" lang="ko"><strong>[한국어 · Wiktionary]</strong> ${escHtml(koWikt)}</div>`;
+            }
+            innerHtml += renderEnglishSensesOl(tree);
+          }
+        } else if (koWikt) {
+          topBannerKoHtml = `<div class="side-ko-gloss" lang="ko"><strong>[한국어 · Wiktionary]</strong> ${escHtml(koWikt)}</div>`;
         }
 
         if (etym) {
-          innerHtml += `<div class="etymology-row${hasSenses ? "" : " no-divider"}"><strong>Etymology:</strong> ${escHtml(etym)}</div>`;
+          innerHtml += `<div class="etymology-row${hasSenses ? "" : " no-divider"}"><strong>Etymology:</strong> ${formatEtymologyWithLinks(etym)}</div>`;
         }
-
-        const koWiktHtml = koWikt
-          ? `<div class="side-ko-gloss" lang="ko"><strong>[한국어 · Wiktionary]</strong> ${escHtml(koWikt)}</div>`
-          : "";
 
         const wiktBtnHtml = wiktionaryUrl
           ? `<a class="ext-link secondary" href="${wiktionaryUrl}" target="_blank" rel="noopener noreferrer">Wiktionary ↗</a>`
@@ -2527,7 +2819,7 @@
                 ${toggleBtnHtml}
               </div>
             </div>
-            ${koWiktHtml}
+            ${topBannerKoHtml}
             ${innerHtml}
           </div>
         `;
@@ -2558,46 +2850,73 @@
         };
       }
 
-      function renderMorphSubpanel(analyses) {
-        if (!analyses || analyses.length === 0) return "";
-        const exactCount = analyses.filter((item) => item.isExact).length;
-        let visibleCount;
-        if (exactCount > 0) {
-          visibleCount = exactCount % 2 === 1 ? exactCount + 1 : exactCount;
-          visibleCount = Math.min(analyses.length, visibleCount);
-        } else {
-          visibleCount = Math.min(analyses.length, 4);
-        }
-
-        const hasMore = analyses.length > visibleCount;
-        const isSingle = analyses.length === 1;
-        const countLabel =
-          exactCount > 0 && exactCount < analyses.length
-            ? `굴절형 문법 분석 (${analyses.length}건 · 일치 ${exactCount}건)`
-            : `굴절형 문법 분석 (${analyses.length}건)`;
-
-        let html = `
-          <div class="morph-subpanel${hasMore ? " morph-collapsed" : ""}">
-            <div class="morph-subpanel-title">
-              <span>${countLabel}</span>
-              ${hasMore ? `<button type="button" class="morph-more-btn" data-morph-toggle="true">+${analyses.length - visibleCount}건 더보기</button>` : ""}
-            </div>
-            <ul class="morph-list${isSingle ? " single-col" : ""}">
-        `;
-        analyses.forEach((item, idx) => {
+      function renderMorphItemsList(items, showExactBadge = false) {
+        if (!items || items.length === 0) return "";
+        let out = `<ul class="morph-list">`;
+        for (const item of items) {
           const formRom = romanizeAlaLc2010(item.f);
-          const extraClass = idx >= visibleCount ? ' class="morph-extra"' : "";
-          html += `
-            <li${extraClass}>
+          out += `
+            <li${item.isExact ? ' class="is-exact-row"' : ""}>
               <span class="morph-form" lang="grc">${escHtml(item.f)}</span>
               <span class="morph-translit">(${escHtml(formRom)})</span>
-              ${item.isExact ? `<span class="exact-pill">일치</span>` : ""}
+              ${showExactBadge && item.isExact ? `<span class="exact-pill">일치</span>` : ""}
               <span class="morph-tags">${escHtml(item.t)}</span>
             </li>
           `;
-        });
-        html += `</ul></div>`;
-        return html;
+        }
+        out += `</ul>`;
+        return out;
+      }
+
+      function renderMorphSubpanel(analyses) {
+        if (!analyses || analyses.length === 0) return "";
+
+        const exactItems = analyses.filter((item) => item.isExact).sort(compareMorphSortKeys);
+        const nonExactItems = analyses.filter((item) => !item.isExact).sort(compareMorphSortKeys);
+        const hasBoth = exactItems.length > 0 && nonExactItems.length > 0;
+
+        let innerHtml = "";
+        if (hasBoth) {
+          innerHtml = `
+            <div class="morph-split-grid">
+              <div class="morph-col">
+                <div class="morph-col-head exact-head">일치 (${exactItems.length}건)</div>
+                ${renderMorphItemsList(exactItems, true)}
+              </div>
+              <div class="morph-col">
+                <div class="morph-col-head">비일치 · 분음부호 차이 (${nonExactItems.length}건)</div>
+                ${renderMorphItemsList(nonExactItems, false)}
+              </div>
+            </div>
+          `;
+        } else if (exactItems.length > 0) {
+          innerHtml = `
+            <div class="morph-split-grid single-col">
+              <div class="morph-col">
+                <div class="morph-col-head exact-head">일치 (${exactItems.length}건)</div>
+                ${renderMorphItemsList(exactItems, true)}
+              </div>
+            </div>
+          `;
+        } else {
+          innerHtml = `
+            <div class="morph-split-grid single-col">
+              <div class="morph-col">
+                <div class="morph-col-head">비일치 · 분음부호 차이 (${nonExactItems.length}건)</div>
+                ${renderMorphItemsList(nonExactItems, false)}
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="morph-subpanel">
+            <div class="morph-subpanel-title">
+              <span>굴절형 문법 분석 (총 ${analyses.length}건)</span>
+            </div>
+            ${innerHtml}
+          </div>
+        `;
       }
 
       function syncCardExpandAllButton(cardEl) {
@@ -2749,7 +3068,7 @@
             const pos = m.pos || "";
             const gKey = `${hw}|||${pos}`;
             const morphArr = Array.isArray(m.morph) ? m.morph : [];
-            const tagText = morphArr.length > 0 ? translateMorphTags(morphArr.join(", ")) : "untagged (태그 없음)";
+            const defaultStruct = analyzeMorphTagStructure(morphArr.join(", "));
 
             if (!groupAnalysesMap.has(gKey)) {
               groupAnalysesMap.set(gKey, { analyses: [], seen: new Set(), hasExact: false });
@@ -2759,18 +3078,28 @@
             if (Array.isArray(m.forms) && m.forms.length > 0) {
               for (const fItem of m.forms) {
                 const fStr = fItem.form || queryStr;
-                const fTag = fItem.tags ? translateMorphTags(fItem.tags) : tagText;
-                const aKey = `${fStr}|||${fTag}`;
+                const st = fItem.tags ? analyzeMorphTagStructure(fItem.tags) : defaultStruct;
+                const aKey = `${fStr}|||${st.text}`;
                 if (!ga.seen.has(aKey)) {
                   ga.seen.add(aKey);
-                  ga.analyses.push({ f: fStr, t: fTag, isExact: fStr === queryStr });
+                  ga.analyses.push({
+                    f: fStr,
+                    t: st.text,
+                    sortKey: st.sortKey,
+                    isExact: fStr === queryStr,
+                  });
                 }
               }
             } else {
-              const aKey = `${queryStr}|||${tagText}`;
+              const aKey = `${queryStr}|||${defaultStruct.text}`;
               if (!ga.seen.has(aKey)) {
                 ga.seen.add(aKey);
-                ga.analyses.push({ f: queryStr, t: tagText, isExact: hw === queryStr });
+                ga.analyses.push({
+                  f: queryStr,
+                  t: defaultStruct.text,
+                  sortKey: defaultStruct.sortKey,
+                  isExact: hw === queryStr,
+                });
               }
             }
 
@@ -2796,7 +3125,7 @@
                 summary: m.lsj_defs
                   ? null
                   : {
-                      g: tagText,
+                      g: defaultStruct.text,
                       customKo: koCombined,
                       gramSummary: "",
                       freq: 0,
@@ -3025,13 +3354,14 @@
           const ga = ensureGroupAnalyses(gKey);
           if (isExact) ga.hasExact = true;
 
-          const tagText = translateMorphTags(form.t);
-          const aKey = `${form.f}|||${tagText}`;
+          const tagStruct = analyzeMorphTagStructure(form.t);
+          const aKey = `${form.f}|||${tagStruct.text}`;
           if (!ga.seen.has(aKey)) {
             ga.seen.add(aKey);
             ga.analyses.push({
               f: form.f,
-              t: tagText,
+              t: tagStruct.text,
+              sortKey: tagStruct.sortKey,
               isExact,
             });
           }
@@ -3188,7 +3518,11 @@
         });
 
         for (const ga of groupAnalysesMap.values()) {
-          ga.analyses.sort((a, b) => (a.isExact ? 0 : 1) - (b.isExact ? 0 : 1));
+          ga.analyses.sort((a, b) => {
+            const exDiff = (a.isExact ? 0 : 1) - (b.isExact ? 0 : 1);
+            if (exDiff !== 0) return exDiff;
+            return compareMorphSortKeys(a, b);
+          });
         }
 
         const matchedHwSet = new Set(unifiedCards.map((c) => c.hw));
@@ -3214,17 +3548,6 @@
       });
 
       resultsEl.addEventListener("click", (e) => {
-        const morphToggleBtn = e.target.closest("[data-morph-toggle]");
-        if (morphToggleBtn) {
-          const panel = morphToggleBtn.closest(".morph-subpanel");
-          if (panel) {
-            const collapsed = panel.classList.toggle("morph-collapsed");
-            const extraCount = panel.querySelectorAll("li.morph-extra").length;
-            morphToggleBtn.textContent = collapsed ? `+${extraCount}건 더보기` : "접기";
-          }
-          return;
-        }
-
         const expandAllBtn = e.target.closest("[data-expand-all]");
         if (expandAllBtn) {
           const card = expandAllBtn.closest(".entry-card");

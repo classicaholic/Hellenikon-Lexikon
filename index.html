@@ -1,0 +1,2654 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hellenikon Lexikon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --border: #e4e0d5;
+      --border-hover: #2c4a6e;
+      --text: #1f2328;
+      --text-muted: #5e6670;
+      --accent: #2c4a6e;
+      --accent-soft: #eef3f8;
+      --greek: #333840;
+      --num: #8c959f;
+      --ko-bg: #fdf8e8;
+      --ko-border: #d9b95b;
+      --warn-bg: #fff5f5;
+      --warn-border: #c92a2a;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      --shadow-hover: 0 3px 10px rgba(44, 74, 110, 0.10);
+      --greek-font: "Gentium Plus", "New Athena Unicode", "Noto Serif", "Palatino Linotype", Georgia, serif;
+      --ui-font: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--ui-font);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    header {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-home {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-home:hover h1 {
+      color: var(--accent);
+    }
+
+    header h1 {
+      margin: 0;
+      font-family: "Noto Serif", Georgia, "Times New Roman", serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      transition: color 0.14s ease;
+    }
+
+    header .subtitle {
+      margin: 0.25rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      font-family: "Noto Serif", "Noto Sans KR", Georgia, serif;
+    }
+
+    .search-box {
+      width: 470px;
+      max-width: 100%;
+      margin-left: auto;
+      position: relative;
+    }
+
+    .search-input-wrap {
+      display: flex;
+      align-items: stretch;
+      gap: 0.35rem;
+    }
+
+    .search-field {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.72rem;
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      width: 100%;
+      min-width: 0;
+      padding: 0.52rem 0.85rem 0.52rem 2.15rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-family: var(--greek-font);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-box input::placeholder {
+      font-family: var(--ui-font);
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(44, 74, 110, 0.12);
+    }
+
+    .greek-mode-btn {
+      flex-shrink: 0;
+      padding: 0 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: "Noto Serif", Georgia, serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      user-select: none;
+    }
+
+    .greek-mode-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .greek-mode-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .search-submit-btn {
+      flex-shrink: 0;
+      padding: 0 0.8rem;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: var(--ui-font);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .search-submit-btn:hover {
+      background: #223b59;
+      border-color: #223b59;
+    }
+
+    .greek-keymap-hint {
+      display: none;
+      position: absolute;
+      top: calc(100% + 0.35rem);
+      left: 0;
+      right: 0;
+      z-index: 50;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 0.55rem;
+      padding: 0.4rem 0.65rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .search-box.greek-on:focus-within .greek-keymap-hint {
+      display: flex;
+    }
+
+    .greek-keymap-hint b {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .greek-keymap-hint .hint-sep {
+      color: #c5bfb2;
+    }
+
+    .sources {
+      margin-top: 0.9rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .source-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+
+    .source-label {
+      font-weight: 600;
+      color: var(--text);
+      min-width: 128px;
+    }
+
+    .source-val {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .sources a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .sources a:hover {
+      text-decoration: underline;
+    }
+
+    .warn-box {
+      background: var(--warn-bg);
+      border: 1px solid rgba(201, 42, 42, 0.3);
+      border-left: 3px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      color: #7f1d1d;
+      font-size: 0.88rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .warn-box code {
+      background: rgba(0, 0, 0, 0.06);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+    }
+
+    .notice-banner {
+      background: var(--ko-bg);
+      border: 1px solid #e6cf85;
+      border-left: 3px solid var(--ko-border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      color: #3b2d06;
+      font-size: 0.88rem;
+      margin-bottom: 1rem;
+    }
+
+    .results-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      padding: 0.65rem 0.95rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      font-size: 0.84rem;
+      box-shadow: var(--shadow);
+    }
+
+    .results-status {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .clear-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-family: inherit;
+    }
+
+    .clear-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .entry-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .entry-card:hover {
+      border-color: #cfc9ba;
+      box-shadow: var(--shadow-hover);
+    }
+
+    .entry-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid #ece8de;
+    }
+
+    .headword-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+
+    .entry-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      color: var(--num);
+      margin-right: 0.15rem;
+      user-select: none;
+    }
+
+    .headword {
+      font-family: var(--greek-font);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .translit {
+      font-family: "Noto Serif", Georgia, serif;
+      font-size: 1.02rem;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    .badge-pos {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .badge-gender {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text);
+      background: #f3f1eb;
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .badge-homonym {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: #495057;
+      background: #f1f3f5;
+      border: 1px solid #dee2e6;
+      padding: 0.11rem 0.48rem;
+      border-radius: 999px;
+    }
+
+    .badge-fof {
+      font-size: 0.74rem;
+      color: #7c5800;
+      background: #fdf6df;
+      border: 1px solid #ebd79a;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .entry-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .expand-all-btn {
+      font-family: var(--ui-font);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.58rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .expand-all-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .ext-link {
+      font-family: var(--ui-font);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid #cddae8;
+      background: var(--surface);
+      padding: 0.16rem 0.5rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .ext-link:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .ext-link.secondary {
+      color: #3f4752;
+      background: var(--surface);
+      border-color: #dfd9cb;
+    }
+
+    .ext-link.secondary:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .grammar-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.3rem 0.65rem;
+      padding: 0.42rem 0.75rem;
+      margin-bottom: 0.75rem;
+      background: #f7f6f2;
+      border: 1px solid #ebe7dc;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+
+    .grammar-strip .gr-greek {
+      font-family: var(--greek-font);
+      font-size: 0.96rem;
+      color: var(--greek);
+    }
+
+    .grammar-strip .gr-sep {
+      color: #c5bfb2;
+    }
+
+    .side-ko-gloss {
+      background: var(--ko-bg);
+      border-left: 2.5px solid var(--ko-border);
+      padding: 0.42rem 0.68rem;
+      border-radius: 0 5px 5px 0;
+      margin-bottom: 0.6rem;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: #3b2d06;
+    }
+
+    .side-ko-gloss strong {
+      color: #5c4300;
+      font-weight: 600;
+    }
+
+    .lexicon-columns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin-top: 0.2rem;
+      align-items: start;
+    }
+
+    @media (min-width: 901px) {
+      .lexicon-columns.has-both {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .lsj-block {
+      min-width: 0;
+      padding: 0.85rem 1rem;
+      background: #fbfaf7;
+      border: 1px solid #e6e1d5;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      line-height: 1.68;
+      color: #24292f;
+    }
+
+    .lsj-block-header,
+    .wiktionary-block-header {
+      font-family: var(--ui-font);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+      padding-bottom: 0.42rem;
+      border-bottom: 1px solid #ebe6da;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .wiktionary-block-header {
+      color: var(--text-muted);
+    }
+
+    .block-header-controls {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .block-toggle-btn {
+      font-family: var(--ui-font);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--surface);
+      border: 1px solid #cddae8;
+      border-radius: 6px;
+      padding: 0.18rem 0.6rem;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .block-toggle-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .lsj-homonym-divider {
+      margin: 0.75rem 0;
+      border: 0;
+      border-top: 1px dashed #d8d1c3;
+    }
+
+    .lsj-tree {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-family: "Noto Serif", Georgia, serif;
+    }
+
+    .lsj-header-note {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      background: #f3f1eb;
+      padding: 0.35rem 0.65rem;
+      border-radius: 5px;
+    }
+
+    .lsj-sense-row {
+      padding-left: 0.15rem;
+      border-left: 2px solid transparent;
+    }
+
+    .lsj-sense-row.depth-2 {
+      margin-left: 0.95rem;
+      padding-left: 0.7rem;
+      border-left-color: #dfd9cb;
+    }
+
+    .lsj-sense-row.depth-3 {
+      margin-left: 1.9rem;
+      padding-left: 0.7rem;
+      border-left-color: #e8e3d7;
+    }
+
+    .lsj-sense-row.depth-4 {
+      margin-left: 2.75rem;
+      padding-left: 0.7rem;
+      border-left-color: #efeae0;
+    }
+
+    .lsj-sense-num {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #d5e2f0;
+      padding: 0 0.38rem;
+      border-radius: 4px;
+      margin-right: 0.42rem;
+      vertical-align: baseline;
+    }
+
+    .lsj-morph-preamble {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: #f4f2ec;
+      padding: 0.3rem 0.55rem;
+      border-radius: 5px;
+      margin: 0.25rem 0 0.35rem;
+    }
+
+    .lsj-def {
+      font-weight: 600;
+      color: #111827;
+      background: #eef3f8;
+      padding: 0.02rem 0.28rem;
+      border-radius: 3px;
+    }
+
+    .lsj-quote {
+      font-family: var(--greek-font);
+      color: var(--greek);
+    }
+
+    .lsj-bibl {
+      font-family: var(--ui-font);
+      font-size: 0.78rem;
+      color: #6e7781;
+    }
+
+    .lsj-block.defs-only .lsj-morph-preamble,
+    .lsj-block.defs-only .lsj-header-note {
+      display: none;
+    }
+
+    .lsj-block.defs-only .lsj-view-full {
+      display: none;
+    }
+
+    .lsj-block:not(.defs-only) .lsj-view-defs {
+      display: none;
+    }
+
+    .lsj-defs-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      font-family: "Noto Serif", Georgia, serif;
+      font-size: 0.92rem;
+    }
+
+    .lsj-defs-list li {
+      margin-bottom: 0.3rem;
+    }
+
+    .wiktionary-block {
+      min-width: 0;
+      padding: 0.85rem 1rem;
+      background: #fcfcfb;
+      border: 1px solid #e7e3d8;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    ol.senses-list {
+      margin: 0.15rem 0 0;
+      padding-left: 1.35rem;
+      font-size: 0.92rem;
+    }
+
+    ol.senses-list > li {
+      margin-bottom: 0.38rem;
+    }
+
+    ul.sub-senses-list {
+      margin: 0.22rem 0 0.25rem;
+      padding-left: 1.15rem;
+      list-style-type: disc;
+      color: #374151;
+      font-size: 0.89rem;
+    }
+
+    ul.sub-senses-list > li {
+      margin-bottom: 0.24rem;
+    }
+
+    .sense-tags {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-left: 0.32rem;
+    }
+
+    .sense-example {
+      margin-top: 0.22rem;
+      padding-left: 0.65rem;
+      border-left: 2px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .wiktionary-block.examples-hidden .sense-example {
+      display: none;
+    }
+
+    .sense-example .ex-grc {
+      font-family: var(--greek-font);
+      font-size: 0.95rem;
+      color: var(--greek);
+    }
+
+    .lemma-link-btn {
+      font-family: var(--greek-font);
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .lemma-link-btn:hover {
+      text-decoration: underline;
+    }
+
+    .etymology-row {
+      margin-top: 0.6rem;
+      padding-top: 0.45rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .etymology-row.no-divider {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .etymology-row strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .morph-subpanel {
+      margin-top: 0.15rem;
+      margin-bottom: 0.85rem;
+      padding: 0.65rem 0.9rem;
+      background: #f5f8fc;
+      border: 1px solid #dce6f2;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .morph-subpanel-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    ul.morph-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    ul.morph-list li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.4rem;
+      font-size: 0.86rem;
+      padding: 0.22rem 0.45rem;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .morph-form {
+      font-family: var(--greek-font);
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .morph-translit {
+      font-family: "Noto Serif", Georgia, serif;
+      font-size: 0.92rem;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    .exact-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #c6d7ea;
+      padding: 0 0.38rem;
+      border-radius: 4px;
+    }
+
+    .morph-tags {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 2.75rem 1rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      margin-top: 2.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem 1.5rem;
+    }
+
+    .footer-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding: 1.5rem 0.95rem 2.5rem;
+      }
+      header h1 {
+        font-size: 1.55rem;
+      }
+      .search-box {
+        width: 100%;
+      }
+      .source-label {
+        min-width: auto;
+      }
+      .lsj-sense-row.depth-2 {
+        margin-left: 0.55rem;
+      }
+      .lsj-sense-row.depth-3 {
+        margin-left: 1.1rem;
+      }
+      .lsj-sense-row.depth-4 {
+        margin-left: 1.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <div class="brand-home" id="brandHome" role="button" tabindex="0" title="홈으로 돌아가기 및 검색 초기화">
+          <h1>Hellenikon Lexikon</h1>
+          <p class="subtitle">Ἑλληνικὸν Λεξικόν · Ancient Greek Lexicon</p>
+        </div>
+        <div class="search-box greek-on" id="searchBox">
+          <form class="search-input-wrap" id="searchForm">
+            <div class="search-field">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7.5"></circle>
+                <line x1="20.5" y1="20.5" x2="16.35" y2="16.35"></line>
+              </svg>
+              <input
+                type="search"
+                id="queryInput"
+                placeholder="표제어 또는 굴절형 입력 (예: logos, dikaiosunh, ἔλεγον)"
+                aria-label="고전 그리스어 검색"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+              >
+            </div>
+            <button
+              type="button"
+              id="greekModeBtn"
+              class="greek-mode-btn active"
+              aria-pressed="true"
+              title="라틴 알파벳 → 그리스어 자동 치환 (클릭하여 영문 입력으로 전환)"
+            >αβ</button>
+            <button type="submit" class="search-submit-btn">Search</button>
+          </form>
+          <div class="greek-keymap-hint" id="greekKeymapHint" aria-hidden="true" onmousedown="event.preventDefault()">
+            <span><b>h</b>=η</span>
+            <span><b>q</b>=θ</span>
+            <span><b>c</b>=ξ</span>
+            <span><b>u</b>=υ</span>
+            <span><b>f</b>=φ</span>
+            <span><b>x</b>=χ</span>
+            <span><b>y</b>=ψ</span>
+            <span><b>w</b>=ω</span>
+            <span class="hint-sep">|</span>
+            <span><b>)</b> ʼ</span>
+            <span><b>(</b> ʻ</span>
+            <span><b>/</b> ´</span>
+            <span><b>\</b> `</span>
+            <span><b>=</b> ˜</span>
+            <span><b>|</b> ͺ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sources">
+        <div class="source-row">
+          <span class="source-label">Lexicon Data</span>
+          <span class="source-val" id="manifestInfo"><a href="https://github.com/PerseusDL/lexica" target="_blank" rel="noopener noreferrer">LSJ (Perseus)</a> · <a href="https://kaikki.org/dictionary/Ancient%20Greek/" target="_blank" rel="noopener noreferrer">Kaikki.org (Wiktionary)</a> · <a href="https://figshare.com/search?q=The+Diorisis+Ancient+Greek+Corpus+" target="_blank" rel="noopener noreferrer">Diorisis v1.51</a> · 로딩 중...</span>
+        </div>
+        <div class="source-row">
+          <span class="source-label">This Repository</span>
+          <span class="source-val"><a href="https://github.com/classicaholic/Hellenikon-Lexikon/" target="_blank" rel="noopener noreferrer">https://github.com/classicaholic/Hellenikon-Lexikon/</a></span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div id="envWarning"></div>
+      <div id="results">
+        <div class="empty-msg">검색할 고전 그리스어 표제어나 굴절형을 입력하세요. (단축키: <code>/</code> 입력창 포커스, <code>Esc</code> 초기화)</div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-left">
+        <span>Hellenikon Lexikon · Ἑλληνικὸν Λεξικόν · Ancient Greek Lexicon</span>
+        <span>·</span>
+        <a href="https://github.com/classicaholic/Hellenikon-Lexikon/" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+      </div>
+      <div class="footer-links">
+        <span>ALEXANDREIA Press</span>
+        <span>·</span>
+        <span>Est. 2022</span>
+        <span>·</span>
+        <a href="mailto:alexandreia.press@gmail.com">alexandreia.press@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const API_LOOKUP_URL = "https://livrary.synology.me/api/lookup";
+      const brandHome = document.getElementById("brandHome");
+      const searchBox = document.getElementById("searchBox");
+      const input = document.getElementById("queryInput");
+      const greekModeBtn = document.getElementById("greekModeBtn");
+      const resultsEl = document.getElementById("results");
+      const envWarningEl = document.getElementById("envWarning");
+
+      const shardCache = new Map();
+      let manifestRangeList = null;
+      let koOverrides = {};
+      let greekInputEnabled = true;
+      let isComposing = false;
+      let debounceTimer = null;
+
+      const GREEK_LETTER_RE = /[\u0370-\u03FF\u1F00-\u1FFF]/;
+      const GREEK_ALPHA = "αβγδεζηθικλμνξοπρστυφχψω";
+      const GREEK_ORDER_MAP = Object.fromEntries(Array.from(GREEK_ALPHA).map((ch, i) => [ch, i]));
+
+      const BETA_LETTER_MAP = {
+        a: "α", b: "β", c: "ξ", d: "δ", e: "ε", f: "φ", g: "γ", h: "η",
+        i: "ι", j: "ς", k: "κ", l: "λ", m: "μ", n: "ν", o: "ο", p: "π",
+        q: "θ", r: "ρ", s: "σ", t: "τ", u: "υ", v: "ϝ", w: "ω", x: "χ",
+        y: "ψ", z: "ζ",
+        A: "Α", B: "Β", C: "Ξ", D: "Δ", E: "Ε", F: "Φ", G: "Γ", H: "Η",
+        I: "Ι", J: "Σ", K: "Κ", L: "Λ", M: "Μ", N: "Ν", O: "Ο", P: "Π",
+        Q: "Θ", R: "Ρ", S: "Σ", T: "Τ", U: "Υ", V: "Ϝ", W: "Ω", X: "Χ",
+        Y: "Ψ", Z: "Ζ"
+      };
+      const BETA_DIACRITIC_MAP = {
+        ")": "\u0313",
+        "(": "\u0314",
+        "/": "\u0301",
+        "\\": "\u0300",
+        "=": "\u0342",
+        "+": "\u0308",
+        "|": "\u0345"
+      };
+      const GREEK_VOWEL_BASES = new Set(["α", "ε", "η", "ι", "ο", "υ", "ω", "Α", "Ε", "Η", "Ι", "Ο", "Υ", "Ω"]);
+      const IOTA_SUB_BASES = new Set(["α", "η", "ω", "Α", "Η", "Ω"]);
+      const COMBINING_ORDER = {
+        "\u0313": 1, "\u0314": 1, "\u0308": 1,
+        "\u0301": 2, "\u0300": 2, "\u0342": 2,
+        "\u0345": 3
+      };
+
+      const PLACEHOLDER_GREEK = "표제어 또는 굴절형 입력 (예: logos, dikaiosunh, ἔλεγον)";
+      const PLACEHOLDER_LATIN = "영문·직접 입력 모드 (우측 αβ 버튼으로 그리스어 전환)";
+
+      function tryCombineGreekDiacritic(prevChar, mark) {
+        if (!prevChar) return null;
+        const nfd = prevChar.normalize("NFD");
+        const base = nfd[0];
+        if (mark === "\u0345" && !IOTA_SUB_BASES.has(base)) return null;
+        if ((mark === "\u0313" || mark === "\u0314") && !(GREEK_VOWEL_BASES.has(base) || base === "ρ" || base === "Ρ")) {
+          return null;
+        }
+        if ((mark === "\u0301" || mark === "\u0300" || mark === "\u0342" || mark === "\u0308") && !GREEK_VOWEL_BASES.has(base)) {
+          return null;
+        }
+        const marks = Array.from(nfd.slice(1));
+        const rank = COMBINING_ORDER[mark] || 2;
+        const filtered = marks.filter((m) => (COMBINING_ORDER[m] || 2) !== rank);
+        filtered.push(mark);
+        filtered.sort((a, b) => (COMBINING_ORDER[a] || 2) - (COMBINING_ORDER[b] || 2));
+        return (base + filtered.join("")).normalize("NFC");
+      }
+
+      function convertBetaInputWithSelection(str, selStart, selEnd) {
+        const outChars = [];
+        let newStart = selStart;
+        let newEnd = selEnd;
+
+        function recordPos(origIdx) {
+          if (origIdx === selStart) newStart = outChars.length;
+          if (origIdx === selEnd) newEnd = outChars.length;
+        }
+
+        for (let i = 0; i < str.length; i++) {
+          recordPos(i);
+          const ch = str[i];
+          const prevOut = outChars.length ? outChars[outChars.length - 1] : "";
+
+          if (Object.prototype.hasOwnProperty.call(BETA_LETTER_MAP, ch)) {
+            outChars.push(BETA_LETTER_MAP[ch]);
+            continue;
+          }
+
+          if (Object.prototype.hasOwnProperty.call(BETA_DIACRITIC_MAP, ch) && outChars.length > 0) {
+            const combined = tryCombineGreekDiacritic(prevOut, BETA_DIACRITIC_MAP[ch]);
+            if (combined !== null) {
+              outChars[outChars.length - 1] = combined;
+              continue;
+            }
+          }
+
+          outChars.push(ch);
+        }
+        recordPos(str.length);
+
+        for (let j = 0; j < outChars.length; j++) {
+          const cur = outChars[j];
+          if (cur !== "σ" && cur !== "ς") continue;
+          const prevIsGrk = j > 0 && GREEK_LETTER_RE.test(outChars[j - 1]);
+          const nextIsGrk = j + 1 < outChars.length && GREEK_LETTER_RE.test(outChars[j + 1]);
+          if (cur === "σ" && prevIsGrk && !nextIsGrk) {
+            outChars[j] = "ς";
+          } else if (cur === "ς" && nextIsGrk) {
+            outChars[j] = "σ";
+          }
+        }
+
+        return { text: outChars.join(""), start: newStart, end: newEnd };
+      }
+
+      function setGreekMode(on) {
+        greekInputEnabled = on;
+        greekModeBtn.classList.toggle("active", on);
+        greekModeBtn.setAttribute("aria-pressed", on ? "true" : "false");
+        greekModeBtn.textContent = on ? "αβ" : "AB";
+        greekModeBtn.title = on
+          ? "라틴 알파벳 → 그리스어 자동 치환 켜짐 (클릭하여 영문 입력으로 전환)"
+          : "영문/기본 입력 모드 (클릭하여 라틴→그리스어 자동 치환 켜기)";
+        searchBox.classList.toggle("greek-on", on);
+        input.placeholder = on ? PLACEHOLDER_GREEK : PLACEHOLDER_LATIN;
+      }
+
+      const POS_LABEL = {
+        noun: "n. (명사)",
+        verb: "v. (동사)",
+        adj: "adj. (형용사)",
+        adv: "adv. (부사)",
+        pron: "pron. (대명사)",
+        prep: "prep. (전치사)",
+        conj: "conj. (접속사)",
+        particle: "part. (불변화사)",
+        part: "part. (불변화사)",
+        article: "art. (관사)",
+        art: "art. (관사)",
+        num: "num. (수사)",
+        intj: "interj. (감탄사)",
+        name: "prop. n. (고유명사)",
+        det: "det. (한정사)",
+        prefix: "pref. (접두사)",
+        suffix: "suff. (접미사)",
+        phrase: "phr. (관용구)",
+        proverb: "prov. (격언)",
+      };
+
+      const GENDER_LABEL = {
+        masculine: "m. (남성)",
+        feminine: "f. (여성)",
+        neuter: "n. (중성)",
+        "common (m./f.)": "m./f. (통성)",
+      };
+
+      const DECL_LABEL = {
+        "1st declension": "1st decl. (제1곡용)",
+        "2nd declension": "2nd decl. (제2곡용)",
+        "3rd declension": "3rd decl. (제3곡용)",
+        indeclinable: "indecl. (무변화)",
+        irregular: "irreg. (불규칙 변화)",
+      };
+
+      const MORPH_ABBR_LABEL = {
+        present: "pres. (현재)",
+        imperfect: "impf. (미완료)",
+        future: "fut. (미래)",
+        aorist: "aor. (부정과거)",
+        perfect: "pf. (완료)",
+        pluperfect: "plpf. (과거완료)",
+        "future-perfect": "fut. pf. (미래완료)",
+        active: "act. (능동)",
+        middle: "mid. (중간)",
+        passive: "pass. (수동)",
+        mediopassive: "mp. (중간·수동)",
+        deponent: "dep. (탈태)",
+        transitive: "trans. (타동)",
+        intransitive: "intr. (자동)",
+        ditransitive: "ditrans. (이중타동)",
+        reflexive: "refl. (재귀)",
+        impersonal: "impers. (비인칭)",
+        defective: "defect. (불완전)",
+        contracted: "contr. (축약)",
+        uncontracted: "uncontr. (비축약)",
+        indicative: "ind. (직설법)",
+        subjunctive: "subj. (접속법)",
+        optative: "opt. (희구법)",
+        imperative: "impv. (명령법)",
+        infinitive: "inf. (부정사)",
+        participle: "ptcp. (분사)",
+        "first-person": "1st (1인칭)",
+        "second-person": "2nd (2인칭)",
+        "third-person": "3rd (3인칭)",
+        singular: "sg. (단수)",
+        dual: "du. (쌍수)",
+        plural: "pl. (복수)",
+        nominative: "nom. (주격)",
+        genitive: "gen. (속격)",
+        dative: "dat. (여격)",
+        accusative: "acc. (대격)",
+        vocative: "voc. (호격)",
+        masculine: "m. (남성)",
+        feminine: "f. (여성)",
+        neuter: "n. (중성)",
+        common: "c. (통성)",
+        comparative: "comp. (비교급)",
+        superlative: "superl. (최상급)",
+        Attic: "Att. (아티카)",
+        Epic: "Ep. (서사시)",
+        Ionic: "Ion. (이오니아)",
+        Doric: "Dor. (도리스)",
+        Aeolic: "Aeol. (아이올리스)",
+        Koine: "Koine (코이네)",
+        Poetic: "poet. (시어)",
+        poetic: "poet. (시어)",
+        Homeric: "Hom. (호메로스)",
+        Byzantine: "Byz. (비잔틴)",
+      };
+
+      function translatePos(pos) {
+        return POS_LABEL[pos] || pos;
+      }
+
+      function translateGender(gender) {
+        return GENDER_LABEL[gender] || gender;
+      }
+
+      function translateMorphTags(tagStr) {
+        if (!tagStr) return "untagged (태그 없음)";
+        const tokens = tagStr.split(",").map((t) => t.trim()).filter(Boolean);
+        return tokens.map((t) => MORPH_ABBR_LABEL[t] || t).join(" · ");
+      }
+
+      function translateGrammarSummary(summary) {
+        if (!summary) return "";
+        return summary
+          .replace(/\bcommon \(m\.\/f\.\)/g, "m./f. (통성)")
+          .replace(/\bmasculine\b/g, "m. (남성)")
+          .replace(/\bfeminine\b/g, "f. (여성)")
+          .replace(/\bneuter\b/g, "n. (중성)")
+          .replace(/\b1st declension\b/g, "1st decl. (제1곡용)")
+          .replace(/\b2nd declension\b/g, "2nd decl. (제2곡용)")
+          .replace(/\b3rd declension\b/g, "3rd decl. (제3곡용)")
+          .replace(/\bindeclinable\b/g, "indecl. (무변화)")
+          .replace(/\birregular\b/g, "irreg. (불규칙)")
+          .replace(/\bgen\.\s*/g, "gen. (속격) ");
+      }
+
+      function romanizeAlaLc2010(text) {
+        if (!text) return "";
+        const nfd = text.normalize("NFD").replace(/[\u2019\u1FBD]/g, "'");
+
+        const clusters = [];
+        for (const ch of nfd) {
+          if (/\p{Mn}/u.test(ch) && clusters.length > 0) {
+            clusters[clusters.length - 1].marks += ch;
+          } else {
+            clusters.push({ base: ch, marks: "", leadH: false });
+          }
+        }
+
+        const isAllCaps = /[Α-Ω]/.test(text) && !/[α-ω]/.test(text);
+
+        const DIPHTHONG_FIRST = new Set(["α", "ε", "η", "ο", "υ"]);
+        const DIPHTHONG_SECOND = new Set(["ι", "υ"]);
+        const GAMMA_NASAL_NEXT = new Set(["γ", "κ", "ξ", "χ"]);
+
+        const isDiphthongSecond = new Array(clusters.length).fill(false);
+
+        for (let i = 0; i < clusters.length - 1; i++) {
+          const c1 = clusters[i];
+          const c2 = clusters[i + 1];
+          const b1 = c1.base.toLowerCase();
+          const b2 = c2.base.toLowerCase();
+
+          if (
+            DIPHTHONG_FIRST.has(b1) &&
+            DIPHTHONG_SECOND.has(b2) &&
+            !c1.marks.includes("\u0308") &&
+            !c1.marks.includes("\u0345") &&
+            !c2.marks.includes("\u0308")
+          ) {
+            if (b1 !== "υ" || b2 === "ι") {
+              isDiphthongSecond[i + 1] = true;
+              if (c2.marks.includes("\u0314")) {
+                c2.marks = c2.marks.replace(/\u0314/g, "");
+                c1.leadH = true;
+              }
+            }
+          }
+        }
+
+        const SINGLE_MAP = {
+          "α": "a", "β": "b", "γ": "g", "δ": "d", "ε": "e", "ζ": "z",
+          "η": "ē", "θ": "th", "ι": "i", "κ": "k", "λ": "l", "μ": "m",
+          "ν": "n", "ξ": "x", "ο": "o", "π": "p", "ρ": "r", "σ": "s",
+          "ς": "s", "τ": "t", "υ": "y", "φ": "ph", "χ": "ch", "ψ": "ps",
+          "ω": "ō"
+        };
+
+        function applyCase(rom, isUpper) {
+          if (!isUpper || !rom) return rom;
+          if (isAllCaps) return rom.toUpperCase();
+          return rom[0].toUpperCase() + rom.slice(1);
+        }
+
+        let out = "";
+        for (let i = 0; i < clusters.length; i++) {
+          const c = clusters[i];
+          const lower = c.base.toLowerCase();
+          const isUpper = c.base !== lower && c.base === c.base.toUpperCase();
+          const hasRough = c.leadH || c.marks.includes("\u0314");
+
+          if (!(lower in SINGLE_MAP)) {
+            out += c.base;
+            continue;
+          }
+
+          let rom = SINGLE_MAP[lower];
+
+          if (lower === "υ" && isDiphthongSecond[i]) {
+            rom = "u";
+          }
+
+          if (lower === "γ" && i + 1 < clusters.length) {
+            const nextLower = clusters[i + 1].base.toLowerCase();
+            if (GAMMA_NASAL_NEXT.has(nextLower)) {
+              rom = "n";
+            }
+          }
+
+          if (hasRough) {
+            rom = lower === "ρ" ? "rh" : "h" + rom;
+          }
+
+          out += applyCase(rom, isUpper);
+        }
+
+        return out;
+      }
+
+      function cleanGreek(text) {
+        return text
+          .trim()
+          .normalize("NFD")
+          .replace(/[\u0304\u0306]/g, "")
+          .normalize("NFC");
+      }
+
+      function makeSearchKey(text) {
+        return text
+          .trim()
+          .normalize("NFD")
+          .replace(/\p{Mn}/gu, "")
+          .normalize("NFC")
+          .toLowerCase()
+          .replace(/ς/g, "σ");
+      }
+
+      function extractStandardGreek(searchKey) {
+        for (const ch of searchKey) {
+          if (/\p{L}/u.test(ch)) {
+            if (!Object.prototype.hasOwnProperty.call(GREEK_ORDER_MAP, ch)) {
+              return "";
+            }
+            break;
+          }
+        }
+        const chars = Array.from(searchKey).filter((ch) =>
+          Object.prototype.hasOwnProperty.call(GREEK_ORDER_MAP, ch)
+        );
+        return chars.join("");
+      }
+
+      function compareGreekStrings(a, b) {
+        const len = Math.min(a.length, b.length);
+        for (let i = 0; i < len; i++) {
+          const oa = GREEK_ORDER_MAP[a[i]] ?? 99;
+          const ob = GREEK_ORDER_MAP[b[i]] ?? 99;
+          if (oa !== ob) return oa - ob;
+        }
+        return a.length - b.length;
+      }
+
+      function getShardCandidates(searchKey) {
+        const letters = extractStandardGreek(searchKey);
+        if (!letters) return ["_misc"];
+        if (letters.length === 1) return ["_len1"];
+        if (letters.length === 2) return ["_len2"];
+
+        if (manifestRangeList && manifestRangeList.length > 0) {
+          let chosen = manifestRangeList[0].name;
+          for (const item of manifestRangeList) {
+            if (compareGreekStrings(item.start, letters) <= 0) {
+              chosen = item.name;
+            } else {
+              break;
+            }
+          }
+          return [chosen];
+        }
+
+        return [letters.slice(0, 3)];
+      }
+
+      function escHtml(str) {
+        if (!str) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function syncUrlQuery(q) {
+        if (window.location.protocol === "file:") return;
+        try {
+          const url = new URL(window.location.href);
+          if (q) url.searchParams.set("q", q);
+          else url.searchParams.delete("q");
+          window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+        } catch (_) {}
+      }
+
+      function showEmptyState() {
+        syncUrlQuery("");
+        resultsEl.innerHTML = `<div class="empty-msg">검색할 고전 그리스어 표제어나 굴절형을 입력하세요. (단축키: <code>/</code> 입력창 포커스, <code>Esc</code> 초기화)</div>`;
+      }
+
+      function goHome() {
+        clearTimeout(debounceTimer);
+        input.value = "";
+        showEmptyState();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function showFileProtocolWarning() {
+        envWarningEl.innerHTML = `
+          <div class="warn-box">
+            <strong>로컬 파일(<code>file://</code>)로 직접 열렸습니다.</strong><br>
+            브라우저 보안 정책상 로컬 파일 상태에서는 <code>data/*.json</code> 사전 데이터를 불러올 수 없습니다.<br>
+            • <strong>로컬 테스트:</strong> 터미널에서 <code>python3 lookup_server.py --host 127.0.0.1 --port 8000 -d ancient_greek.db</code> 실행 후 <code>http://localhost:8000</code>으로 접속<br>
+            • <strong>웹 사용:</strong> GitHub Pages 주소(<code>https://classicaholic.github.io/Hellenikon-Lexikon/</code>)로 접속
+          </div>
+        `;
+      }
+
+      async function loadManifestAndOverrides() {
+        const infoEl = document.getElementById("manifestInfo");
+        if (window.location.protocol === "file:") {
+          infoEl.innerHTML = `<a href="https://github.com/PerseusDL/lexica" target="_blank" rel="noopener noreferrer">LSJ (Perseus)</a> · <a href="https://kaikki.org/dictionary/Ancient%20Greek/" target="_blank" rel="noopener noreferrer">Kaikki.org (Wiktionary)</a> · <a href="https://figshare.com/search?q=The+Diorisis+Ancient+Greek+Corpus+" target="_blank" rel="noopener noreferrer">Diorisis v1.51</a> · file:// 모드 (로컬 서버 필요)`;
+          showFileProtocolWarning();
+          return;
+        }
+
+        try {
+          const res = await fetch("data/manifest.json");
+          if (res.ok) {
+            const m = await res.json();
+            if (Array.isArray(m.shards)) {
+              manifestRangeList = m.shards
+                .filter((name) => !name.startsWith("_"))
+                .map((name) => ({
+                  start: name.split("-")[0],
+                  name,
+                }))
+                .sort((a, b) => compareGreekStrings(a.start, b.start));
+            }
+            infoEl.innerHTML =
+              `<a href="https://github.com/PerseusDL/lexica" target="_blank" rel="noopener noreferrer">LSJ (Perseus)</a> · <a href="https://kaikki.org/dictionary/Ancient%20Greek/" target="_blank" rel="noopener noreferrer">Kaikki.org (Wiktionary)</a> · <a href="https://figshare.com/search?q=The+Diorisis+Ancient+Greek+Corpus+" target="_blank" rel="noopener noreferrer">Diorisis v1.51</a> · 표제어 ${m.entries.toLocaleString()}개 · 굴절형 ${m.forms.toLocaleString()}개 (${m.updated_at.slice(0, 10)})`;
+          } else {
+            infoEl.innerHTML = `<a href="https://github.com/PerseusDL/lexica" target="_blank" rel="noopener noreferrer">LSJ (Perseus)</a> · <a href="https://kaikki.org/dictionary/Ancient%20Greek/" target="_blank" rel="noopener noreferrer">Kaikki.org (Wiktionary)</a> · <a href="https://figshare.com/search?q=The+Diorisis+Ancient+Greek+Corpus+" target="_blank" rel="noopener noreferrer">Diorisis v1.51</a> · API Fallback 모드`;
+          }
+        } catch (_) {
+          infoEl.innerHTML = `<a href="https://github.com/PerseusDL/lexica" target="_blank" rel="noopener noreferrer">LSJ (Perseus)</a> · <a href="https://kaikki.org/dictionary/Ancient%20Greek/" target="_blank" rel="noopener noreferrer">Kaikki.org (Wiktionary)</a> · <a href="https://figshare.com/search?q=The+Diorisis+Ancient+Greek+Corpus+" target="_blank" rel="noopener noreferrer">Diorisis v1.51</a> · API Fallback 모드`;
+        }
+
+        for (const fileName of ["ko_overrides.json", "overrides.json"]) {
+          try {
+            const ovRes = await fetch(`data/${fileName}`);
+            if (ovRes.ok) {
+              koOverrides = await ovRes.json();
+              break;
+            }
+          } catch (_) {}
+        }
+      }
+
+      async function fetchShardForKey(searchKey) {
+        const candidates = getShardCandidates(searchKey);
+        const primaryKey = candidates[0];
+
+        if (shardCache.has(primaryKey)) {
+          return { data: shardCache.get(primaryKey), error: null };
+        }
+
+        let lastStatus = null;
+
+        for (const key of candidates) {
+          if (shardCache.has(key)) {
+            return { data: shardCache.get(key), error: null };
+          }
+          try {
+            const res = await fetch(`data/${encodeURIComponent(key)}.json`);
+            if (res.ok) {
+              const data = await res.json();
+              shardCache.set(key, data);
+              return { data, error: null };
+            }
+            lastStatus = res.status;
+          } catch (err) {
+            return {
+              data: null,
+              error:
+                window.location.protocol === "file:"
+                  ? "브라우저가 file:// 경로에서 JSON 파일 읽기를 차단했습니다. http://localhost:8000으로 접속해 주세요."
+                  : `사전 데이터를 불러오는 중 네트워크 오류가 발생했습니다. (${err.message})`,
+            };
+          }
+        }
+
+        return {
+          data: null,
+          error: null,
+          missingShardStatus: lastStatus,
+        };
+      }
+
+      function parseKoreanSections(entryOrHw, fallbackKo, fallbackNote) {
+        const isObj = entryOrHw && typeof entryOrHw === "object";
+        const headword = isObj ? entryOrHw.hw : entryOrHw;
+        const ov = koOverrides[headword] || {};
+
+        let koLsj = (isObj && entryOrHw.ko_lsj) || ov.ko_lsj || "";
+        let koWikt = (isObj && entryOrHw.ko_wikt) || ov.ko_wikt || "";
+
+        const rawNote = ov.note || fallbackNote || "";
+        const extraLines = [];
+
+        for (const line of String(rawNote).split("\n")) {
+          const trimmed = line.trim();
+          if (!trimmed) continue;
+          if (trimmed.startsWith("[KO-LSJ]")) {
+            if (!koLsj) koLsj = trimmed.replace(/^\[KO-LSJ\]\s*/, "").trim();
+          } else if (trimmed.startsWith("[KO-WIKT]")) {
+            if (!koWikt) koWikt = trimmed.replace(/^\[KO-WIKT\]\s*/, "").trim();
+          } else {
+            extraLines.push(trimmed);
+          }
+        }
+
+        const generalKo = ov.ko || ov.gloss || fallbackKo || "";
+        if (!koLsj && generalKo) koLsj = generalKo;
+        if (!koWikt && generalKo) koWikt = generalKo;
+
+        return {
+          koLsj,
+          koWikt,
+          note: extraLines.join("\n"),
+        };
+      }
+
+      function renderGrammarBar(gr) {
+        if (!gr || typeof gr !== "object") return "";
+        const items = [];
+
+        if (gr.decl) {
+          items.push(`<span>${escHtml(DECL_LABEL[gr.decl] || gr.decl)}</span>`);
+        }
+        if (gr.genitive) {
+          items.push(`<span>gen. (속격) <span class="gr-greek" lang="grc">${escHtml(gr.genitive)}</span></span>`);
+        }
+        if (gr.adj_forms) {
+          const koAdj = gr.adj_forms
+            .replace(/\bfem\.\s*/g, "f. (여성) ")
+            .replace(/\bneut\.\s*/g, "n. (중성) ");
+          items.push(`<span class="gr-greek" lang="grc">${escHtml(koAdj)}</span>`);
+        }
+        if (gr.voice_trans && gr.voice_trans.length > 0) {
+          const vtKo = gr.voice_trans.map((t) => MORPH_ABBR_LABEL[t] || t).join(" · ");
+          items.push(`<span>${escHtml(vtKo)}</span>`);
+        }
+        if (gr.principal_parts && gr.principal_parts.length > 0) {
+          const ppKo = gr.principal_parts.map((p) =>
+            p
+              .replace(/^fut\.\s*/, "fut. (미래) ")
+              .replace(/^aor\. pass\.\s*/, "aor. pass. (부정과거 수동) ")
+              .replace(/^aor\.\s*/, "aor. (부정과거) ")
+              .replace(/^pf\.\s*/, "pf. (완료) ")
+          );
+          items.push(`<span class="gr-greek" lang="grc">${escHtml(ppKo.join(" · "))}</span>`);
+        }
+        if (gr.dialects && gr.dialects.length > 0) {
+          const dKo = gr.dialects.map((d) => MORPH_ABBR_LABEL[d] || d).join(", ");
+          items.push(`<span>dial. (방언): ${escHtml(dKo)}</span>`);
+        }
+
+        if (items.length === 0) return "";
+        return `<div class="grammar-strip">${items.join('<span class="gr-sep">·</span>')}</div>`;
+      }
+
+      function normalizeLsjSpaces(str) {
+        return str
+          .replace(/\s+/g, " ")
+          .replace(/\s+([,.;:!?)\]])/g, "$1")
+          .replace(/([(\[])\s+/g, "$1")
+          .trim();
+      }
+
+      function extractCleanDefsFromChunk(rawChunk) {
+        const defs = [];
+        const seen = new Set();
+        const re = /⟪D⟫([\s\S]*?)⟪\/D⟫/g;
+        let m;
+        while ((m = re.exec(rawChunk)) !== null) {
+          const clean = normalizeLsjSpaces(m[1].replace(/⟪\/?[^⟫]+⟫/g, ""))
+            .replace(/^[,;:\-—\s]+|[,;:\-—\s]+$/g, "");
+          if (clean.length < 3) continue;
+          const key = clean.toLowerCase();
+          if (!seen.has(key)) {
+            seen.add(key);
+            defs.push(clean);
+          }
+        }
+        return defs;
+      }
+
+      function formatLsjInline(rawLine) {
+        const tokenRe = /⟪(D|B|G)⟫([\s\S]*?)⟪\/\1⟫/g;
+        let out = "";
+        let lastIdx = 0;
+        let m;
+        while ((m = tokenRe.exec(rawLine)) !== null) {
+          if (m.index > lastIdx) {
+            out += escHtml(rawLine.slice(lastIdx, m.index).replace(/⟪\/?[^⟫]+⟫/g, ""));
+          }
+          const kind = m[1];
+          const inner = normalizeLsjSpaces(m[2].replace(/⟪\/?[^⟫]+⟫/g, ""));
+          if (kind === "D") {
+            out += `<span class="lsj-def">${escHtml(inner)}</span>`;
+          } else if (kind === "B") {
+            out += `<span class="lsj-bibl">${escHtml(inner)}</span>`;
+          } else if (kind === "G") {
+            out += `<span class="lsj-quote" lang="grc">${escHtml(inner)}</span>`;
+          }
+          lastIdx = tokenRe.lastIndex;
+        }
+        if (lastIdx < rawLine.length) {
+          out += escHtml(rawLine.slice(lastIdx).replace(/⟪\/?[^⟫]+⟫/g, ""));
+        }
+        return out;
+      }
+
+      function renderLsjBlock(lsjText, koLsj = "", logeionUrl = "") {
+        if (!lsjText) return { html: "", expandable: false };
+        const rawBlocks = lsjText.split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
+        if (rawBlocks.length === 0) return { html: "", expandable: false };
+
+        const parsedBlocks = [];
+        const allDefs = [];
+        const seenDefs = new Set();
+
+        for (const block of rawBlocks) {
+          const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
+          const rows = [];
+
+          for (const line of lines) {
+            if (line.startsWith("⟪H⟫")) {
+              const hBody = normalizeLsjSpaces(line.slice(3)).replace(/^[,;:\s]+/, "");
+              if (hBody && hBody.length > 2) {
+                rows.push({ isHeader: true, depth: 1, badge: "", morphPre: "", body: hBody });
+                for (const d of extractCleanDefsFromChunk(hBody)) {
+                  if (!seenDefs.has(d.toLowerCase())) {
+                    seenDefs.add(d.toLowerCase());
+                    allDefs.push(d);
+                  }
+                }
+              }
+              continue;
+            }
+
+            const sMatch = line.match(/^⟪S:(\d+):([^⟫]*)⟫\s*(.*)$/);
+            let depth = 1;
+            let badge = "";
+            let body = line;
+
+            if (sMatch) {
+              depth = Math.max(1, Math.min(4, parseInt(sMatch[1], 10) || 1));
+              badge = sMatch[2].trim();
+              body = normalizeLsjSpaces(sMatch[3]).replace(/^[,;:\s]+/, "");
+            } else {
+              body = normalizeLsjSpaces(line).replace(/^[,;:\s]+/, "");
+            }
+
+            if (!body && !badge) continue;
+
+            let morphPre = "";
+            let senseBody = body;
+            const dashIdx = body.indexOf(":—");
+            if (dashIdx > 30 && dashIdx < body.length - 10) {
+              morphPre = body.slice(0, dashIdx + 2).trim();
+              senseBody = body.slice(dashIdx + 2).trim();
+            }
+
+            rows.push({
+              isHeader: false,
+              depth,
+              badge,
+              morphPre,
+              body: senseBody,
+            });
+
+            for (const d of extractCleanDefsFromChunk(senseBody)) {
+              if (!seenDefs.has(d.toLowerCase())) {
+                seenDefs.add(d.toLowerCase());
+                allDefs.push(d);
+              }
+            }
+          }
+
+          if (rows.length > 0) {
+            parsedBlocks.push(rows);
+          }
+        }
+
+        if (parsedBlocks.length === 0) return { html: "", expandable: false };
+
+        let fullHtml = `<div class="lsj-tree">`;
+        parsedBlocks.forEach((rows, bIdx) => {
+          if (bIdx > 0) {
+            fullHtml += `<hr class="lsj-homonym-divider">`;
+          }
+          for (const row of rows) {
+            if (row.isHeader) {
+              fullHtml += `<div class="lsj-header-note">${formatLsjInline(row.body)}</div>`;
+            } else {
+              fullHtml += `<div class="lsj-sense-row depth-${row.depth}">`;
+              if (row.badge) {
+                fullHtml += `<span class="lsj-sense-num">${escHtml(row.badge)}</span>`;
+              }
+              if (row.morphPre) {
+                fullHtml += `<span class="lsj-morph-preamble">${formatLsjInline(row.morphPre)}</span>`;
+              }
+              fullHtml += `${formatLsjInline(row.body)}</div>`;
+            }
+          }
+        });
+        fullHtml += `</div>`;
+
+        let defsHtml = "";
+        if (allDefs.length > 0) {
+          defsHtml = `<ol class="lsj-defs-list">`;
+          for (const d of allDefs) {
+            defsHtml += `<li><span class="lsj-def">${escHtml(d)}</span></li>`;
+          }
+          defsHtml += `</ol>`;
+        }
+
+        const koLsjHtml = koLsj
+          ? `<div class="side-ko-gloss"><strong>[한국어 · LSJ]</strong> ${escHtml(koLsj)}</div>`
+          : "";
+
+        const defaultDefsOnly = allDefs.length > 0;
+        const logeionBtnHtml = logeionUrl
+          ? `<a class="ext-link" href="${logeionUrl}" target="_blank" rel="noopener noreferrer">ΛΟΓΕΙΟΝ ↗</a>`
+          : "";
+        const toggleBtnHtml = defaultDefsOnly
+          ? `<button type="button" class="block-toggle-btn" data-lsj-toggle="true">Show Full LSJ</button>`
+          : "";
+
+        const html = `
+          <div class="lsj-block${defaultDefsOnly ? " defs-only" : ""}" lang="en">
+            <div class="lsj-block-header">
+              <span>LSJ · Liddell–Scott–Jones Greek–English Lexicon</span>
+              <div class="block-header-controls">
+                ${logeionBtnHtml}
+                ${toggleBtnHtml}
+              </div>
+            </div>
+            ${koLsjHtml}
+            <div class="lsj-view-full">${fullHtml}</div>
+            ${defaultDefsOnly ? `<div class="lsj-view-defs">${defsHtml}</div>` : ""}
+          </div>
+        `;
+        return { html, expandable: defaultDefsOnly };
+      }
+
+      function stripTrailingWiktTranslit(rawGrc) {
+        if (!rawGrc) return "";
+        const txt = rawGrc.trim();
+        if (!GREEK_LETTER_RE.test(txt)) return txt;
+        const cleaned = txt.replace(
+          /\s+([A-Za-zĀĒĪŌŪȲāēīōūȳ][^\u0370-\u03FF\u1F00-\u1FFF]*\s+[A-Za-zĀĒĪŌŪȲāēīōūȳ][^\u0370-\u03FF\u1F00-\u1FFF]*)$/,
+          ""
+        );
+        return cleaned.trim() || txt;
+      }
+
+      function renderSenseMeta(s) {
+        let out = "";
+        if (s.l) {
+          const lemmaRom = romanizeAlaLc2010(s.l);
+          out += ` → <button type="button" class="lemma-link-btn" data-lemma="${escHtml(s.l)}" lang="grc">${escHtml(s.l)}</button> <span class="translit">(${escHtml(lemmaRom)})</span>`;
+        }
+        const tagKo = s.t ? translateMorphTags(s.t) : "";
+        const metaTags = [tagKo, s.tp].filter(Boolean).join(" · ");
+        if (metaTags) {
+          out += `<span class="sense-tags">[${escHtml(metaTags)}]</span>`;
+        }
+        if (s.ex && s.ex[0]) {
+          const cleanGrcEx = stripTrailingWiktTranslit(s.ex[0]);
+          out += `
+            <div class="sense-example">
+              <span class="ex-grc" lang="grc">${escHtml(cleanGrcEx)}</span>
+              ${s.ex[1] ? ` — <span>${escHtml(s.ex[1])}</span>` : ""}
+            </div>
+          `;
+        }
+        return out;
+      }
+
+      function renderWiktionaryBlock(senses, etym, koWikt = "", wiktionaryUrl = "") {
+        const hasSenses = Array.isArray(senses) && senses.length > 0;
+        if (!hasSenses && !etym && !koWikt) return { html: "", expandable: false };
+
+        let hasAnyExamples = false;
+        let innerHtml = "";
+
+        if (hasSenses) {
+          const tree = [];
+          for (const s of senses) {
+            if (s.ex && s.ex[0]) hasAnyExamples = true;
+            const parts = String(s.g || "")
+              .split(/\s+—\s+/)
+              .map((p) => p.trim())
+              .filter(Boolean);
+
+            if (parts.length <= 1) {
+              const title = parts[0] || s.g || "";
+              const lastNode = tree[tree.length - 1];
+              if (lastNode && lastNode.title === title && !lastNode.ownSense && lastNode.children.length > 0) {
+                lastNode.ownSense = s;
+              } else {
+                tree.push({
+                  title,
+                  ownSense: s,
+                  children: [],
+                });
+              }
+            } else {
+              const parentTitle = parts[0];
+              const subTitle = parts.slice(1).join(": ");
+              let lastNode = tree[tree.length - 1];
+              if (!lastNode || lastNode.title !== parentTitle) {
+                lastNode = {
+                  title: parentTitle,
+                  ownSense: null,
+                  children: [],
+                };
+                tree.push(lastNode);
+              }
+              lastNode.children.push({
+                title: subTitle,
+                sense: s,
+              });
+            }
+          }
+
+          innerHtml += `<ol class="senses-list">`;
+          for (const node of tree) {
+            innerHtml += `<li>${escHtml(node.title)}`;
+            if (node.ownSense) {
+              innerHtml += renderSenseMeta(node.ownSense);
+            }
+            if (node.children.length > 0) {
+              innerHtml += `<ul class="sub-senses-list">`;
+              for (const child of node.children) {
+                innerHtml += `<li>${escHtml(child.title)}${renderSenseMeta(child.sense)}</li>`;
+              }
+              innerHtml += `</ul>`;
+            }
+            innerHtml += `</li>`;
+          }
+          innerHtml += `</ol>`;
+        }
+
+        if (etym) {
+          innerHtml += `<div class="etymology-row${hasSenses ? "" : " no-divider"}"><strong>Etymology:</strong> ${escHtml(etym)}</div>`;
+        }
+
+        const koWiktHtml = koWikt
+          ? `<div class="side-ko-gloss"><strong>[한국어 · Wiktionary]</strong> ${escHtml(koWikt)}</div>`
+          : "";
+
+        const wiktBtnHtml = wiktionaryUrl
+          ? `<a class="ext-link secondary" href="${wiktionaryUrl}" target="_blank" rel="noopener noreferrer">Wiktionary ↗</a>`
+          : "";
+        const toggleBtnHtml = hasAnyExamples
+          ? `<button type="button" class="block-toggle-btn" data-wikt-toggle="true">Show Examples</button>`
+          : "";
+
+        const html = `
+          <div class="wiktionary-block${hasAnyExamples ? " examples-hidden" : ""}" lang="en">
+            <div class="wiktionary-block-header">
+              <span>Wiktionary · Kaikki.org</span>
+              <div class="block-header-controls">
+                ${wiktBtnHtml}
+                ${toggleBtnHtml}
+              </div>
+            </div>
+            ${koWiktHtml}
+            ${innerHtml}
+          </div>
+        `;
+        return { html, expandable: hasAnyExamples };
+      }
+
+      function renderSingleEntryBody(entry, logeionUrl = "", wiktionaryUrl = "") {
+        const { koLsj, koWikt } = parseKoreanSections(
+          entry,
+          entry.ko || entry.cg,
+          entry.note
+        );
+        let bodyHtml = renderGrammarBar(entry.gr || {});
+
+        const lsjRes = entry.lsj
+          ? renderLsjBlock(entry.lsj, koLsj, logeionUrl)
+          : { html: "", expandable: false };
+        const wiktRes = renderWiktionaryBlock(entry.senses, entry.etym, koWikt, wiktionaryUrl);
+
+        if (lsjRes.html || wiktRes.html) {
+          const hasBoth = Boolean(lsjRes.html && wiktRes.html);
+          bodyHtml += `<div class="lexicon-columns${hasBoth ? " has-both" : ""}">${lsjRes.html}${wiktRes.html}</div>`;
+        }
+
+        return {
+          html: bodyHtml,
+          hasExpandable: lsjRes.expandable || wiktRes.expandable,
+        };
+      }
+
+      function renderMorphSubpanel(analyses) {
+        if (!analyses || analyses.length === 0) return "";
+        let html = `
+          <div class="morph-subpanel">
+            <div class="morph-subpanel-title">
+              <span>굴절형 문법 분석 (${analyses.length}건)</span>
+            </div>
+            <ul class="morph-list">
+        `;
+        for (const item of analyses) {
+          const formRom = romanizeAlaLc2010(item.f);
+          html += `
+            <li>
+              <span class="morph-form" lang="grc">${escHtml(item.f)}</span>
+              <span class="morph-translit">(${escHtml(formRom)})</span>
+              ${item.isExact ? `<span class="exact-pill">일치</span>` : ""}
+              <span class="morph-tags">${escHtml(item.t)}</span>
+            </li>
+          `;
+        }
+        html += `</ul></div>`;
+        return html;
+      }
+
+      function syncCardExpandAllButton(cardEl) {
+        const expandBtn = cardEl?.querySelector("[data-expand-all]");
+        if (!expandBtn) return;
+        const lsjBlock = cardEl.querySelector(".lsj-block");
+        const wiktBlock = cardEl.querySelector(".wiktionary-block");
+        const anyCollapsed =
+          Boolean(lsjBlock && lsjBlock.classList.contains("defs-only")) ||
+          Boolean(wiktBlock && wiktBlock.classList.contains("examples-hidden"));
+        expandBtn.textContent = anyCollapsed ? "Expand All" : "Collapse All";
+      }
+
+      function renderCardsList(cleanQ, unifiedCards, groupAnalysesMap, noticeText = "") {
+        const groupTotals = new Map();
+        for (const card of unifiedCards) {
+          const gKey = `${card.hw}|||${card.pos}`;
+          groupTotals.set(gKey, (groupTotals.get(gKey) || 0) + 1);
+        }
+
+        const groupSeenCounts = new Map();
+        let totalUniqueAnalyses = 0;
+        for (const [gKey, count] of groupTotals.entries()) {
+          if (count > 0) {
+            totalUniqueAnalyses += (groupAnalysesMap.get(gKey)?.analyses.length || 0);
+          }
+        }
+
+        const statusSummary = totalUniqueAnalyses > 0
+          ? `«${escHtml(cleanQ)}» — 표제어 항목 ${unifiedCards.length}개 · 굴절형 분석 ${totalUniqueAnalyses}건`
+          : `«${escHtml(cleanQ)}» — 표제어 항목 ${unifiedCards.length}개`;
+
+        let html = `
+          <div class="results-meta-bar">
+            <div class="results-status">${statusSummary}</div>
+            <button type="button" class="clear-btn" id="clearResultsBtn">Reset</button>
+          </div>
+        `;
+
+        if (noticeText) {
+          html += `<div class="notice-banner" role="status">${escHtml(noticeText)}</div>`;
+        }
+
+        unifiedCards.forEach((card, idx) => {
+          const numLabel = String(idx + 1).padStart(2, "0");
+          const gKey = `${card.hw}|||${card.pos}`;
+          const gTotal = groupTotals.get(gKey) || 1;
+          const gIndex = (groupSeenCounts.get(gKey) || 0) + 1;
+          groupSeenCounts.set(gKey, gIndex);
+
+          const encodedHw = encodeURIComponent(card.hw);
+          const logeionUrl = `https://logeion.uchicago.edu/${encodedHw}`;
+          const wiktionaryUrl = `https://en.wiktionary.org/wiki/${encodedHw}#Ancient_Greek`;
+          const romanized = romanizeAlaLc2010(card.hw);
+          const entry = card.entry;
+          const gr = entry ? (entry.gr || {}) : {};
+          const genderLabel = gr.gender
+            ? translateGender(gr.gender)
+            : (card.summary?.gramSummary || "");
+
+          const analysesToRender = gIndex === 1
+            ? (groupAnalysesMap.get(gKey)?.analyses || [])
+            : [];
+
+          let coreBodyHtml = "";
+          let hasExpandable = false;
+
+          if (entry) {
+            const rendered = renderSingleEntryBody(entry, logeionUrl, wiktionaryUrl);
+            coreBodyHtml = rendered.html;
+            hasExpandable = rendered.hasExpandable;
+          } else if (card.summary) {
+            const { koWikt } = parseKoreanSections(card.hw, card.summary.customKo, "");
+            const cleanFallback = card.summary.g.replace(/⟪\/?[^⟫]+⟫/g, "");
+            const wiktOnlyRes = renderWiktionaryBlock([{ g: cleanFallback }], "", koWikt, wiktionaryUrl);
+            if (wiktOnlyRes.html) {
+              coreBodyHtml += `<div class="lexicon-columns">${wiktOnlyRes.html}</div>`;
+              hasExpandable = wiktOnlyRes.expandable;
+            }
+          }
+
+          html += `<article class="entry-card">`;
+          html += `
+            <div class="entry-head">
+              <div class="headword-group">
+                <span class="entry-num">${numLabel}</span>
+                <button type="button" class="lemma-link-btn headword" data-lemma="${escHtml(card.hw)}" lang="grc">${escHtml(card.hw)}</button>
+                <span class="translit">(${escHtml(romanized)})</span>
+                <span class="badge-pos">${escHtml(translatePos(card.pos))}</span>
+                ${gTotal > 1 ? `<span class="badge-homonym">동형이의어 ${gIndex}/${gTotal}</span>` : ""}
+                ${genderLabel ? `<span class="badge-gender">${escHtml(genderLabel)}</span>` : ""}
+                ${entry && entry.fof ? `<span class="badge-fof">굴절형 항목</span>` : ""}
+              </div>
+              <div class="entry-actions">
+                ${hasExpandable ? `<button type="button" class="expand-all-btn" data-expand-all="true">Expand All</button>` : ""}
+              </div>
+            </div>
+          `;
+
+          if (analysesToRender.length > 0) {
+            html += renderMorphSubpanel(analysesToRender);
+          }
+
+          html += `<div class="entry-core-body">${coreBodyHtml}</div>`;
+          html += `</article>`;
+        });
+
+        resultsEl.innerHTML = html;
+
+        const clearBtn = document.getElementById("clearResultsBtn");
+        if (clearBtn) {
+          clearBtn.addEventListener("click", () => {
+            input.value = "";
+            showEmptyState();
+            input.focus();
+          });
+        }
+      }
+
+      async function lookupViaBackendFallback(cleanQ) {
+        const fallbackNotice = `Wiktionary + Diorisis DB에 «${cleanQ}»에 대한 검색 결과가 존재하지 않습니다. Morpheus API가 응답하지 않습니다.`;
+        try {
+          const res = await fetch(`${API_LOOKUP_URL}?word=${encodeURIComponent(cleanQ)}`);
+          if (!res.ok) {
+            return {
+              cards: [],
+              groupAnalysesMap: new Map(),
+              notice: fallbackNotice,
+            };
+          }
+          const data = await res.json();
+          const apiMatches = Array.isArray(data.matches) ? data.matches : [];
+          const groupAnalysesMap = new Map();
+          const cardMap = new Map();
+
+          apiMatches.forEach((m, i) => {
+            const hw = m.headword || cleanQ;
+            const pos = m.pos || "";
+            const gKey = `${hw}|||${pos}`;
+            const morphArr = Array.isArray(m.morph) ? m.morph : [];
+            const tagText = morphArr.length > 0 ? morphArr.join(" · ") : "untagged (태그 없음)";
+
+            if (!groupAnalysesMap.has(gKey)) {
+              groupAnalysesMap.set(gKey, { analyses: [], seen: new Set(), hasExact: false });
+            }
+            const ga = groupAnalysesMap.get(gKey);
+            const aKey = `${cleanQ}|||${tagText}`;
+            if (!ga.seen.has(aKey)) {
+              ga.seen.add(aKey);
+              ga.analyses.push({
+                f: cleanQ,
+                t: tagText,
+                isExact: hw === cleanQ,
+              });
+            }
+
+            if (!cardMap.has(gKey)) {
+              const koCombined = m.ko_gloss || m.ko_lsj || m.ko_wikt || "";
+              cardMap.set(gKey, {
+                hw,
+                pos,
+                lid: m.entry_id || `api_${i}`,
+                entry: m.lsj_defs
+                  ? {
+                      id: m.entry_id || i + 1,
+                      hw,
+                      pos,
+                      fof: 0,
+                      ko: koCombined,
+                      lsj: m.lsj_defs,
+                      senses: [],
+                    }
+                  : null,
+                summary: m.lsj_defs
+                  ? null
+                  : {
+                      g: tagText,
+                      customKo: koCombined,
+                      gramSummary: "",
+                      freq: 0,
+                    },
+                hasExact: hw === cleanQ,
+              });
+            }
+          });
+
+          return {
+            cards: Array.from(cardMap.values()),
+            groupAnalysesMap,
+            notice: data.notice || "",
+          };
+        } catch (_) {
+          return {
+            cards: [],
+            groupAnalysesMap: new Map(),
+            notice: fallbackNotice,
+          };
+        }
+      }
+
+      async function performSearch(rawQuery, pushUrl = true, allowRemoteFallback = true) {
+        let effectiveQuery = rawQuery.trim();
+        if (!effectiveQuery) {
+          showEmptyState();
+          return;
+        }
+
+        if (greekInputEnabled && /[A-Za-z]/.test(effectiveQuery)) {
+          const s0 = typeof input.selectionStart === "number" ? input.selectionStart : effectiveQuery.length;
+          const e0 = typeof input.selectionEnd === "number" ? input.selectionEnd : effectiveQuery.length;
+          const conv = convertBetaInputWithSelection(effectiveQuery, s0, e0);
+          effectiveQuery = conv.text;
+          input.value = effectiveQuery;
+        }
+
+        const cleanQ = cleanGreek(effectiveQuery);
+        const skeyQ = makeSearchKey(cleanQ);
+
+        if (pushUrl) {
+          syncUrlQuery(cleanQ);
+        }
+
+        const firstCand = getShardCandidates(skeyQ)[0];
+        if (!shardCache.has(firstCand)) {
+          resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(cleanQ)}» 사전 데이터 불러오는 중...</div>`;
+        }
+
+        const { data: shard, error } = await fetchShardForKey(skeyQ);
+        if (input.value.trim() && cleanGreek(input.value) !== cleanQ) return;
+
+        if (error) {
+          resultsEl.innerHTML = `<div class="warn-box">${escHtml(error)}</div>`;
+          return;
+        }
+
+        if (!shard) {
+          if (!allowRemoteFallback || window.location.protocol === "file:") {
+            resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(cleanQ)}»에 대한 검색 결과가 없습니다.</div>`;
+            return;
+          }
+          resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(cleanQ)}» Morpheus API 조회 중...</div>`;
+          const fb = await lookupViaBackendFallback(cleanQ);
+          if (input.value.trim() && cleanGreek(input.value) !== cleanQ) return;
+          if (fb.cards.length === 0) {
+            resultsEl.innerHTML = `<div class="empty-msg">${escHtml(fb.notice || `Wiktionary + Diorisis DB에 «${cleanQ}»에 대한 검색 결과가 존재하지 않습니다. Morpheus API가 응답하지 않습니다.`)}</div>`;
+            return;
+          }
+          renderCardsList(cleanQ, fb.cards, fb.groupAnalysesMap, fb.notice);
+          return;
+        }
+
+        const lemmasMap = shard.lemmas || {};
+        const tagsList = shard.tags || [];
+
+        const matchedForms = [];
+        for (const item of shard.forms || []) {
+          if (Array.isArray(item)) {
+            const f = item[0];
+            const sk = item.length > 3 ? item[3] : f;
+            if (f === cleanQ || sk === skeyQ) {
+              const tagIdx = item[2];
+              matchedForms.push({
+                f,
+                lid: item[1],
+                t: tagIdx >= 0 ? (tagsList[tagIdx] || "") : "",
+              });
+            }
+          } else if (item.f === cleanQ || item.sk === skeyQ) {
+            matchedForms.push(item);
+          }
+        }
+
+        const rawMatchedEntries = (shard.entries || []).filter(
+          (e) => e.hw === cleanQ || e.sk === skeyQ
+        );
+        const matchedEntries = (
+          matchedForms.length > 0
+            ? rawMatchedEntries.filter((e) => !e.fof)
+            : rawMatchedEntries
+        ).sort((a, b) => {
+          const exactA = a.hw === cleanQ ? 0 : 1;
+          const exactB = b.hw === cleanQ ? 0 : 1;
+          if (exactA !== exactB) return exactA - exactB;
+          if (a.fof !== b.fof) return a.fof - b.fof;
+          const freqA = a.freq ?? 0;
+          const freqB = b.freq ?? 0;
+          if (freqA !== freqB) return freqB - freqA;
+          return a.id - b.id;
+        });
+
+        const cardById = new Map();
+        const groupAnalysesMap = new Map();
+        const pendingGroups = new Map();
+
+        function ensureGroupAnalyses(gKey) {
+          if (!groupAnalysesMap.has(gKey)) {
+            groupAnalysesMap.set(gKey, {
+              analyses: [],
+              seen: new Set(),
+              hasExact: false,
+            });
+          }
+          return groupAnalysesMap.get(gKey);
+        }
+
+        for (const entry of matchedEntries) {
+          const gKey = `${entry.hw}|||${entry.pos}`;
+          const ga = ensureGroupAnalyses(gKey);
+          if (entry.hw === cleanQ) ga.hasExact = true;
+
+          if (!cardById.has(entry.id)) {
+            cardById.set(entry.id, {
+              hw: entry.hw,
+              pos: entry.pos,
+              lid: entry.id,
+              entry,
+              summary: null,
+              hasExact: entry.hw === cleanQ,
+            });
+          }
+        }
+
+        for (const form of matchedForms) {
+          const meta = lemmasMap[String(form.lid)];
+          const hw = meta ? meta[0] : form.hw;
+          const pos = meta ? meta[1] : form.pos;
+          const g = meta ? meta[2] : form.g;
+          const customKo = meta ? meta[3] : (form.ko || form.cg || "");
+          const gramSummary = meta ? translateGrammarSummary(meta[4] || "") : "";
+          const freq = meta && typeof meta[5] === "number" ? meta[5] : (form.freq || 0);
+
+          if (!hw) continue;
+
+          const gKey = `${hw}|||${pos}`;
+          const isExact = form.f === cleanQ;
+          const ga = ensureGroupAnalyses(gKey);
+          if (isExact) ga.hasExact = true;
+
+          const tagText = translateMorphTags(form.t);
+          const aKey = `${form.f}|||${tagText}`;
+          if (!ga.seen.has(aKey)) {
+            ga.seen.add(aKey);
+            ga.analyses.push({
+              f: form.f,
+              t: tagText,
+              isExact,
+            });
+          }
+
+          const hasEntryForGroup = Array.from(cardById.values()).some(
+            (c) => c.hw === hw && c.pos === pos
+          );
+          if (!hasEntryForGroup && !pendingGroups.has(gKey)) {
+            pendingGroups.set(gKey, {
+              hw,
+              pos,
+              lid: form.lid,
+              summary: { g, customKo, gramSummary, freq },
+              hasExact: isExact,
+            });
+          } else if (pendingGroups.has(gKey)) {
+            const pg = pendingGroups.get(gKey);
+            if (isExact) pg.hasExact = true;
+            if (freq > (pg.summary.freq || 0)) pg.summary.freq = freq;
+          }
+        }
+
+        if (pendingGroups.size > 0) {
+          await Promise.all(
+            Array.from(pendingGroups.values()).map(async (pg) => {
+              const sk = makeSearchKey(pg.hw);
+              const { data: lemmaShard } = await fetchShardForKey(sk);
+              let matches = [];
+              if (lemmaShard && Array.isArray(lemmaShard.entries)) {
+                matches = lemmaShard.entries.filter(
+                  (item) => item.hw === pg.hw && item.pos === pg.pos && !item.fof
+                );
+                if (matches.length === 0) {
+                  matches = lemmaShard.entries.filter((item) => item.hw === pg.hw && !item.fof);
+                }
+                if (matches.length === 0) {
+                  matches = lemmaShard.entries.filter((item) => item.hw === pg.hw);
+                }
+              }
+
+              if (matches.length > 0) {
+                matches.sort((a, b) => ((b.freq ?? 0) - (a.freq ?? 0)) || (a.id - b.id));
+                for (const mEntry of matches) {
+                  if (!cardById.has(mEntry.id)) {
+                    cardById.set(mEntry.id, {
+                      hw: mEntry.hw,
+                      pos: mEntry.pos,
+                      lid: mEntry.id,
+                      entry: mEntry,
+                      summary: pg.summary,
+                      hasExact: pg.hasExact,
+                    });
+                  }
+                }
+              } else {
+                cardById.set(`fallback_${pg.hw}_${pg.pos}`, {
+                  hw: pg.hw,
+                  pos: pg.pos,
+                  lid: pg.lid,
+                  entry: null,
+                  summary: pg.summary,
+                  hasExact: pg.hasExact,
+                });
+              }
+            })
+          );
+          if (input.value.trim() && cleanGreek(input.value) !== cleanQ) return;
+        }
+
+        const hasExactHwCard = Array.from(cardById.values()).some(
+          (c) => (c.entry?.hw || c.hw) === cleanQ
+        );
+        const hasAnyLsjCard = Array.from(cardById.values()).some(
+          (c) => Boolean(c.entry?.lsj && String(c.entry.lsj).trim())
+        );
+        let mergedNotice = "";
+
+        if (allowRemoteFallback && window.location.protocol !== "file:" && (!hasExactHwCard || !hasAnyLsjCard)) {
+          const fb = await lookupViaBackendFallback(cleanQ);
+          if (input.value.trim() && cleanGreek(input.value) !== cleanQ) return;
+
+          if (fb.notice) {
+            mergedNotice = fb.notice;
+          }
+
+          for (const [gKey, gaFb] of fb.groupAnalysesMap.entries()) {
+            const gaCur = ensureGroupAnalyses(gKey);
+            for (const a of gaFb.analyses) {
+              const aKey = `${a.f}|||${a.t}`;
+              if (!gaCur.seen.has(aKey)) {
+                gaCur.seen.add(aKey);
+                gaCur.analyses.push(a);
+              }
+            }
+            if (gaFb.hasExact) gaCur.hasExact = true;
+          }
+
+          const existingKeys = new Set(
+            Array.from(cardById.values()).map((c) => `${c.hw}|||${c.pos}`)
+          );
+          fb.cards.forEach((fbCard, idx) => {
+            const k = `${fbCard.hw}|||${fbCard.pos}`;
+            if (!existingKeys.has(k)) {
+              existingKeys.add(k);
+              cardById.set(`api_enrich_${fbCard.hw}_${fbCard.pos}_${idx}`, fbCard);
+            }
+          });
+        }
+
+        function cardMatchRank(card) {
+          const hw = card.entry?.hw || card.hw || "";
+          const sk = card.entry?.sk || makeSearchKey(hw);
+          const ga = groupAnalysesMap.get(`${card.hw}|||${card.pos}`);
+          const formExact = Boolean(card.hasExact || ga?.hasExact);
+          if (hw === cleanQ) return 0;
+          if (sk === skeyQ) return 1;
+          if (formExact) return 2;
+          return 3;
+        }
+
+        const unifiedCards = Array.from(cardById.values()).sort((a, b) => {
+          const rankA = cardMatchRank(a);
+          const rankB = cardMatchRank(b);
+          if (rankA !== rankB) return rankA - rankB;
+
+          const fofA = a.entry?.fof ? 1 : 0;
+          const fofB = b.entry?.fof ? 1 : 0;
+          if (fofA !== fofB) return fofA - fofB;
+
+          const freqA = a.entry?.freq ?? a.summary?.freq ?? 0;
+          const freqB = b.entry?.freq ?? b.summary?.freq ?? 0;
+          if (freqA !== freqB) return freqB - freqA;
+
+          if (a.hw !== b.hw) return a.hw.localeCompare(b.hw);
+          if (a.pos !== b.pos) return a.pos.localeCompare(b.pos);
+
+          const idA = typeof a.lid === "number" ? a.lid : Number.MAX_SAFE_INTEGER;
+          const idB = typeof b.lid === "number" ? b.lid : Number.MAX_SAFE_INTEGER;
+          return idA - idB;
+        });
+
+        for (const ga of groupAnalysesMap.values()) {
+          ga.analyses.sort((a, b) => (a.isExact ? 0 : 1) - (b.isExact ? 0 : 1));
+        }
+
+        if (unifiedCards.length === 0) {
+          if (!allowRemoteFallback || window.location.protocol === "file:") {
+            resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(cleanQ)}»에 대한 검색 결과가 없습니다.</div>`;
+            return;
+          }
+          resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(cleanQ)}» Morpheus API 조회 중...</div>`;
+          const fb = await lookupViaBackendFallback(cleanQ);
+          if (input.value.trim() && cleanGreek(input.value) !== cleanQ) return;
+          if (fb.cards.length === 0) {
+            resultsEl.innerHTML = `<div class="empty-msg">${escHtml(fb.notice || `Wiktionary + Diorisis DB에 «${cleanQ}»에 대한 검색 결과가 존재하지 않습니다. Morpheus API가 응답하지 않습니다.`)}</div>`;
+            return;
+          }
+          renderCardsList(cleanQ, fb.cards, fb.groupAnalysesMap, fb.notice);
+          return;
+        }
+
+        renderCardsList(cleanQ, unifiedCards, groupAnalysesMap, mergedNotice);
+      }
+
+      brandHome.addEventListener("click", goHome);
+      brandHome.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          goHome();
+        }
+      });
+
+      resultsEl.addEventListener("click", (e) => {
+        const expandAllBtn = e.target.closest("[data-expand-all]");
+        if (expandAllBtn) {
+          const card = expandAllBtn.closest(".entry-card");
+          if (card) {
+            const lsjBlock = card.querySelector(".lsj-block");
+            const wiktBlock = card.querySelector(".wiktionary-block");
+            const shouldExpand =
+              Boolean(lsjBlock && lsjBlock.classList.contains("defs-only")) ||
+              Boolean(wiktBlock && wiktBlock.classList.contains("examples-hidden"));
+
+            if (lsjBlock) {
+              const lsjBtn = lsjBlock.querySelector("[data-lsj-toggle]");
+              if (lsjBtn) {
+                lsjBlock.classList.toggle("defs-only", !shouldExpand);
+                lsjBtn.textContent = shouldExpand ? "Core Definitions Only" : "Show Full LSJ";
+              }
+            }
+            if (wiktBlock) {
+              const wiktBtn = wiktBlock.querySelector("[data-wikt-toggle]");
+              if (wiktBtn) {
+                wiktBlock.classList.toggle("examples-hidden", !shouldExpand);
+                wiktBtn.textContent = shouldExpand ? "Definitions Only" : "Show Examples";
+              }
+            }
+            syncCardExpandAllButton(card);
+          }
+          return;
+        }
+
+        const lsjToggleBtn = e.target.closest("[data-lsj-toggle]");
+        if (lsjToggleBtn) {
+          const block = lsjToggleBtn.closest(".lsj-block");
+          if (block) {
+            const defsOnly = block.classList.toggle("defs-only");
+            lsjToggleBtn.textContent = defsOnly ? "Show Full LSJ" : "Core Definitions Only";
+            syncCardExpandAllButton(block.closest(".entry-card"));
+          }
+          return;
+        }
+
+        const wiktToggleBtn = e.target.closest("[data-wikt-toggle]");
+        if (wiktToggleBtn) {
+          const block = wiktToggleBtn.closest(".wiktionary-block");
+          if (block) {
+            const hidden = block.classList.toggle("examples-hidden");
+            wiktToggleBtn.textContent = hidden ? "Show Examples" : "Definitions Only";
+            syncCardExpandAllButton(block.closest(".entry-card"));
+          }
+          return;
+        }
+
+        const lemmaBtn = e.target.closest(".lemma-link-btn");
+        if (!lemmaBtn) return;
+        const lemma = lemmaBtn.getAttribute("data-lemma");
+        if (!lemma) return;
+        input.value = lemma;
+        performSearch(lemma, true, true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      function applyGreekTransformIfNeeded() {
+        if (!greekInputEnabled || isComposing) return;
+        const val = input.value;
+        if (!val) return;
+        const s0 = typeof input.selectionStart === "number" ? input.selectionStart : val.length;
+        const e0 = typeof input.selectionEnd === "number" ? input.selectionEnd : val.length;
+        const conv = convertBetaInputWithSelection(val, s0, e0);
+        if (conv.text !== val) {
+          input.value = conv.text;
+          try {
+            input.setSelectionRange(conv.start, conv.end);
+          } catch (_) {}
+        }
+      }
+
+      input.addEventListener("compositionstart", () => {
+        isComposing = true;
+      });
+
+      input.addEventListener("compositionend", () => {
+        isComposing = false;
+        applyGreekTransformIfNeeded();
+        clearTimeout(debounceTimer);
+        if (!input.value.trim()) {
+          showEmptyState();
+          return;
+        }
+        debounceTimer = setTimeout(() => performSearch(input.value, true, false), 160);
+      });
+
+      input.addEventListener("input", () => {
+        applyGreekTransformIfNeeded();
+        clearTimeout(debounceTimer);
+        if (!input.value.trim()) {
+          showEmptyState();
+          return;
+        }
+        debounceTimer = setTimeout(() => performSearch(input.value, true, false), 160);
+      });
+
+      greekModeBtn.addEventListener("click", () => {
+        setGreekMode(!greekInputEnabled);
+        input.focus();
+      });
+
+      document.getElementById("searchForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearTimeout(debounceTimer);
+        performSearch(input.value, true, true);
+      });
+
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          input.value = "";
+          showEmptyState();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement !== input && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+          e.preventDefault();
+          input.focus();
+        }
+      });
+
+      (async () => {
+        await loadManifestAndOverrides();
+        const initQ = new URLSearchParams(window.location.search).get("q");
+        if (initQ && initQ.trim()) {
+          const trimmedInit = initQ.trim();
+          if (/[A-Za-z]/.test(trimmedInit) && !GREEK_LETTER_RE.test(trimmedInit)) {
+            setGreekMode(false);
+          }
+          input.value = trimmedInit;
+          performSearch(trimmedInit, false, true);
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>

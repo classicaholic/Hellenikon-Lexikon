@@ -1210,7 +1210,7 @@
               class="greek-mode-btn active"
               aria-pressed="true"
               title="Beta Code → 그리스어 자동 치환 (클릭하여 영문(ALA-LC 2010) 입력 모드로 전환)"
-            >αβ</button>
+            >αβγ</button>
             <button type="submit" class="search-submit-btn">Search</button>
           </form>
           <div class="greek-keymap-hint" id="greekKeymapHint" aria-hidden="true" onmousedown="event.preventDefault()">
@@ -1257,8 +1257,6 @@
     <footer>
       <div class="footer-left">
         <span>Hellenikon Lexikon · Ἑλληνικὸν Λεξικόν · Ancient Greek Lexicon</span>
-        <span>·</span>
-        <a href="https://github.com/classicaholic/Hellenikon-Lexikon/" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
       </div>
       <div class="footer-links">
         <span>ALEXANDREIA Press</span>
@@ -1446,7 +1444,7 @@
         greekInputEnabled = on;
         greekModeBtn.classList.toggle("active", on);
         greekModeBtn.setAttribute("aria-pressed", on ? "true" : "false");
-        greekModeBtn.textContent = on ? "αβ" : "abc";
+        greekModeBtn.textContent = on ? "αβγ" : "abc";
         greekModeBtn.title = on
           ? "Beta Code → 그리스어 자동 치환 켜짐 (클릭하여 영문(ALA-LC 2010) 입력 모드로 전환)"
           : "영문(ALA-LC 2010) 입력 모드 (클릭하여 Beta Code 자동 치환 켜기)";
@@ -3296,7 +3294,6 @@
             <div class="empty-ext-links">
               <a class="ext-link" href="https://logeion.uchicago.edu/${encoded}" target="_blank" rel="noopener noreferrer">ΛΟΓΕΙΟΝ에서 찾기 ↗</a>
               <a class="ext-link secondary" href="https://anastrophe.uchicago.edu/morpheus?word=${encoded}&input=1" target="_blank" rel="noopener noreferrer">Morpheus 형태소 분석 ↗</a>
-              <a class="ext-link secondary" href="https://en.wiktionary.org/wiki/${encoded}#Ancient_Greek" target="_blank" rel="noopener noreferrer">Wiktionary ↗</a>
             </div>
           `
           : "";

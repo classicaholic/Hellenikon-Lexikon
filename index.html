@@ -341,6 +341,22 @@
       margin-top: 0.85rem;
     }
 
+    .not-found-note {
+      margin-top: 0.4rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .not-found-note a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .not-found-note a:hover {
+      color: #1f3652;
+    }
+
     .clear-btn {
       border: 1px solid var(--border);
       background: var(--bg);
@@ -1256,7 +1272,10 @@
 
     <footer>
       <div class="footer-left">
-        <span>Hellenikon Lexikon · Ἑλληνικὸν Λεξικόν · Ancient Greek Lexicon</span>
+        <span><b>Related Sites :</b></span>
+        <a href="https://livrary.synology.me" target="_blank" rel="noopener noreferrer">Hellenikon Lexicon</a>
+        <span>·</span>
+        <a href="https://classicaholic.github.io/Plato-Dialogues/" target="_blank" rel="noopener noreferrer">Plato’s Dialogues - Complete Works</a>
       </div>
       <div class="footer-links">
         <span>ALEXANDREIA Press</span>
@@ -2279,10 +2298,10 @@
             infoEl.innerHTML =
               `<a href="https://github.com/PerseusDL/lexica" target="_blank" rel="noopener noreferrer">LSJ (Perseus)</a> · <a href="https://kaikki.org/dictionary/Ancient%20Greek/" target="_blank" rel="noopener noreferrer">Kaikki.org (Wiktionary)</a> · <a href="https://figshare.com/search?q=The+Diorisis+Ancient+Greek+Corpus+" target="_blank" rel="noopener noreferrer">Diorisis v1.51</a> · 표제어 ${m.entries.toLocaleString()}개 · 굴절형 ${m.forms.toLocaleString()}개 (${manifestVersion.slice(0, 10)})`;
           } else {
-            infoEl.innerHTML = `<a href="https://github.com/PerseusDL/lexica" target="_blank" rel="noopener noreferrer">LSJ (Perseus)</a> · <a href="https://kaikki.org/dictionary/Ancient%20Greek/" target="_blank" rel="noopener noreferrer">Kaikki.org (Wiktionary)</a> · <a href="https://figshare.com/search?q=The+Diorisis+Ancient+Greek+Corpus+" target="_blank" rel="noopener noreferrer">Diorisis v1.51</a> · Static Mode`;
+            infoEl.innerHTML = `<a href="https://github.com/PerseusDL/lexica" target="_blank" rel="noopener noreferrer">LSJ (Perseus)</a> · <a href="https://kaikki.org/dictionary/Ancient%20Greek/" target="_blank" rel="noopener noreferrer">Kaikki.org (Wiktionary)</a> · <a href="https://figshare.com/search?q=The+Diorisis+Ancient+Greek+Corpus+" target="_blank" rel="noopener noreferrer">Diorisis v1.51</a> · Static Dictionary Mode`;
           }
         } catch (_) {
-          infoEl.innerHTML = `<a href="https://github.com/PerseusDL/lexica" target="_blank" rel="noopener noreferrer">LSJ (Perseus)</a> · <a href="https://kaikki.org/dictionary/Ancient%20Greek/" target="_blank" rel="noopener noreferrer">Kaikki.org (Wiktionary)</a> · <a href="https://figshare.com/search?q=The+Diorisis+Ancient+Greek+Corpus+" target="_blank" rel="noopener noreferrer">Diorisis v1.51</a> · Static Mode`;
+          infoEl.innerHTML = `<a href="https://github.com/PerseusDL/lexica" target="_blank" rel="noopener noreferrer">LSJ (Perseus)</a> · <a href="https://kaikki.org/dictionary/Ancient%20Greek/" target="_blank" rel="noopener noreferrer">Kaikki.org (Wiktionary)</a> · <a href="https://figshare.com/search?q=The+Diorisis+Ancient+Greek+Corpus+" target="_blank" rel="noopener noreferrer">Diorisis v1.51</a> · Static Dictionary Mode`;
         }
 
         for (const fileName of ["ko_overrides.json", "overrides.json"]) {
@@ -3297,7 +3316,14 @@
             </div>
           `
           : "";
-        resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(queryStr)}»에 대한 검색 결과가 정적 사전에 없습니다.${sugHtml}${extLinksHtml}</div>`;
+        resultsEl.innerHTML = `
+          <div class="empty-msg">
+            <div>«${escHtml(queryStr)}»에 대한 검색 결과가 Static Dictionary에 없습니다.</div>
+            <div class="not-found-note">Morpheus parser로 표제어와 굴절형 분석을 적용한 사전을 이용하려면 <a href="https://livrary.synology.me" target="_blank" rel="noopener noreferrer">Hellenikon Lexicon</a>을 방문하세요.</div>
+            ${sugHtml}
+            ${extLinksHtml}
+          </div>
+        `;
       }
 
       async function performSearch(rawQuery, pushUrl = true) {

@@ -553,14 +553,14 @@
       font-weight: 600;
     }
 
-    /* LOGEION & Wiktionary 1:1 영어-한글 대역 Grid */
+    /* LOGEION & Wiktionary 1:1 영어-한글 계층 대역 Grid */
     .logeion-paired-box,
     .wikt-paired-box {
       background: #fdfbf4;
       border: 1px solid #e7dcbb;
       border-left: 3px solid var(--ko-border);
       border-radius: 6px;
-      padding: 0.36rem 0.58rem;
+      padding: 0.42rem 0.62rem;
       margin-bottom: 0.45rem;
     }
 
@@ -570,8 +570,7 @@
       margin-bottom: 0;
     }
 
-    .logeion-paired-head,
-    .wikt-paired-head {
+    .logeion-paired-head {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       column-gap: 0.75rem;
@@ -579,8 +578,22 @@
       font-size: 0.7rem;
       font-weight: 600;
       color: #6b5310;
-      padding-bottom: 0.2rem;
-      margin-bottom: 0.22rem;
+      padding: 0 0.28rem 0.22rem;
+      margin-bottom: 0.26rem;
+      border-bottom: 1px dashed #e2d4a8;
+    }
+
+    /* Wiktionary 영어:한글 6:4 비율 + 헤드라인/본문 좌우폭 일치 */
+    .wikt-paired-head {
+      display: grid;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
+      column-gap: 0.75rem;
+      font-family: var(--ui-font);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #6b5310;
+      padding: 0 0.28rem 0.22rem;
+      margin-bottom: 0.26rem;
       border-bottom: 1px dashed #e2d4a8;
     }
 
@@ -588,40 +601,124 @@
     .wikt-pair-list {
       display: flex;
       flex-direction: column;
-      gap: 0.14rem;
+      gap: 0.22rem;
     }
 
-    .gloss-pair,
-    .wikt-pair {
+    .gloss-pair {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       column-gap: 0.75rem;
       align-items: baseline;
-      padding: 0.1rem 0.22rem;
-      border-radius: 3px;
-      line-height: 1.34;
+      padding: 0.16rem 0.28rem;
+      border-radius: 4px;
+      border-left: 2px solid transparent;
+      line-height: 1.38;
+    }
+
+    .wikt-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
+      column-gap: 0.75rem;
+      align-items: baseline;
+      padding: 0.16rem 0.28rem;
+      border-radius: 4px;
+      line-height: 1.38;
+    }
+
+    /* LSJ 계층 들여쓰기·구분선 */
+    .gloss-pair.depth-2,
+    .wikt-tier-row.depth-2 {
+      margin-left: 0.9rem;
+      padding-left: 0.62rem;
+      border-left-color: #dfd9cb;
+    }
+
+    .gloss-pair.depth-3,
+    .wikt-tier-row.depth-3 {
+      margin-left: 1.8rem;
+      padding-left: 0.62rem;
+      border-left-color: #e8e3d7;
+    }
+
+    .gloss-pair.depth-4,
+    .wikt-tier-row.depth-4 {
+      margin-left: 2.6rem;
+      padding-left: 0.62rem;
+      border-left-color: #efeae0;
+    }
+
+    /* Wiktionary 대역 행에서는 좌측 영어 열만 들여쓰기하여 우측 한글 열 시작선을 헤드라인과 고정 */
+    .wikt-pair.depth-2 .wikt-pair-en {
+      margin-left: 0.9rem;
+      padding-left: 0.62rem;
+      border-left: 2px solid #dfd9cb;
+    }
+
+    .wikt-pair.depth-3 .wikt-pair-en {
+      margin-left: 1.8rem;
+      padding-left: 0.62rem;
+      border-left: 2px solid #e8e3d7;
+    }
+
+    .wikt-pair.depth-4 .wikt-pair-en {
+      margin-left: 2.6rem;
+      padding-left: 0.62rem;
+      border-left: 2px solid #efeae0;
     }
 
     .gloss-pair:nth-child(even) {
-      background: rgba(235, 222, 182, 0.22);
+      background: rgba(235, 222, 182, 0.20);
+    }
+
+    .gloss-pair.is-structural-header,
+    .wikt-pair.is-structural-header,
+    .wikt-tier-row.is-structural-header {
+      background: rgba(238, 243, 248, 0.55);
+    }
+
+    .gloss-pair.is-structural-header .gloss-pair-en,
+    .wikt-pair.is-structural-header .wikt-gloss-text,
+    .wikt-tier-row.is-structural-header .wikt-gloss-text {
+      font-weight: 500;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    .gloss-pair.is-structural-header .gloss-pair-ko,
+    .wikt-pair.is-structural-header .wikt-pair-ko {
+      font-size: 0.78rem;
+      color: #6b5310;
     }
 
     .wikt-pair:nth-child(even) {
       background: rgba(238, 232, 214, 0.36);
     }
 
+    /* LOGEION & Wiktionary 공통 영어 뜻풀이 폰트 (Noto Serif 600) */
     .gloss-pair-en,
-    .wikt-pair-en {
+    .wikt-pair-en,
+    .wikt-gloss-text {
       font-family: "Noto Serif", Georgia, serif;
       font-size: 0.84rem;
       color: #1f2937;
-      line-height: 1.35;
+      line-height: 1.38;
       min-width: 0;
       word-break: keep-all;
     }
 
-    .gloss-pair-en {
+    .gloss-pair-en,
+    .wikt-gloss-text {
       font-weight: 600;
+    }
+
+    .wikt-pair.depth-2 .wikt-gloss-text,
+    .wikt-pair.depth-3 .wikt-gloss-text,
+    .wikt-pair.depth-4 .wikt-gloss-text,
+    .wikt-tier-row.depth-2 .wikt-gloss-text,
+    .wikt-tier-row.depth-3 .wikt-gloss-text,
+    .wikt-tier-row.depth-4 .wikt-gloss-text {
+      font-size: 0.82rem;
+      color: #24292f;
     }
 
     .gloss-pair-ko,
@@ -629,7 +726,7 @@
       font-family: var(--ui-font);
       font-size: 0.82rem;
       color: #3b2d06;
-      line-height: 1.35;
+      line-height: 1.38;
       min-width: 0;
       word-break: keep-all;
     }
@@ -638,15 +735,15 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.7rem;
       color: #8c7328;
-      margin-right: 0.28rem;
+      margin-right: 0.3rem;
     }
 
     .wikt-split-body {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      column-gap: 0.85rem;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
+      column-gap: 0.75rem;
       align-items: start;
-      padding-top: 0.1rem;
+      padding: 0.1rem 0.28rem 0;
     }
 
     .wikt-split-ko-list {
@@ -666,20 +763,6 @@
 
     .wikt-split-ko-list > li:nth-child(even) {
       background: rgba(238, 232, 214, 0.36);
-    }
-
-    .lsj-block.defs-only .gloss-pair-en,
-    .lsj-block.defs-only .gloss-pair-ko {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .lsj-block:not(.defs-only) .gloss-pair-en,
-    .lsj-block:not(.defs-only) .gloss-pair-ko {
-      white-space: normal;
-      word-break: keep-all;
-      line-height: 1.36;
     }
 
     .lexicon-columns {
@@ -847,17 +930,7 @@
       display: none;
     }
 
-    .lsj-defs-list {
-      margin: 0;
-      padding-left: 1.2rem;
-      font-family: "Noto Serif", Georgia, serif;
-      font-size: 0.86rem;
-      line-height: 1.36;
-    }
-
-    .lsj-defs-list li { margin-bottom: 0.16rem; }
-
-    /* Wiktionary 영역 */
+    /* Wiktionary 계층형 뜻풀이 영역 */
     .wiktionary-block {
       min-width: 0;
       padding: 0.75rem 0.9rem;
@@ -869,46 +942,40 @@
       color: var(--text);
     }
 
-    ol.senses-list {
-      margin: 0.08rem 0 0;
-      padding-left: 1.25rem;
-      font-size: 0.86rem;
+    .wikt-tier-tree {
+      display: flex;
+      flex-direction: column;
+      gap: 0.24rem;
+      margin-top: 0.08rem;
+    }
+
+    .wikt-tier-row {
+      padding: 0.15rem 0.28rem;
+      border-radius: 4px;
+      border-left: 2px solid transparent;
       line-height: 1.38;
     }
 
-    ol.senses-list > li {
-      margin-bottom: 0.2rem;
-      padding: 0.06rem 0.15rem;
-      border-radius: 3px;
-    }
-
-    ol.senses-list > li:nth-child(even) {
+    .wikt-tier-row:nth-child(even) {
       background: rgba(244, 242, 236, 0.55);
     }
 
-    ul.sub-senses-list {
-      margin: 0.12rem 0 0.12rem;
-      padding-left: 1.05rem;
-      list-style-type: disc;
-      color: #374151;
-      font-size: 0.81rem;
-      line-height: 1.34;
-    }
-
-    ul.sub-senses-list > li { margin-bottom: 0.1rem; }
-
     .sense-tags {
+      font-family: var(--ui-font);
+      font-weight: 400;
       font-size: 0.73rem;
       color: var(--text-muted);
-      margin-left: 0.26rem;
+      margin-left: 0.3rem;
     }
 
     .sense-example {
-      margin-top: 0.14rem;
+      font-family: var(--ui-font);
+      font-weight: 400;
+      margin-top: 0.16rem;
       padding-left: 0.55rem;
       border-left: 2px solid var(--border);
       font-size: 0.79rem;
-      line-height: 1.33;
+      line-height: 1.34;
       color: var(--text-muted);
     }
 
@@ -1128,9 +1195,9 @@
       .lemma-link-btn.headword { font-size: 1.38rem; }
       .search-box { width: 100%; }
       .source-label { min-width: auto; }
-      .lsj-sense-row.depth-2 { margin-left: 0.55rem; }
-      .lsj-sense-row.depth-3 { margin-left: 1.1rem; }
-      .lsj-sense-row.depth-4 { margin-left: 1.65rem; }
+      .lsj-sense-row.depth-2, .gloss-pair.depth-2, .wikt-tier-row.depth-2, .wikt-pair.depth-2 .wikt-pair-en { margin-left: 0.55rem; }
+      .lsj-sense-row.depth-3, .gloss-pair.depth-3, .wikt-tier-row.depth-3, .wikt-pair.depth-3 .wikt-pair-en { margin-left: 1.1rem; }
+      .lsj-sense-row.depth-4, .gloss-pair.depth-4, .wikt-tier-row.depth-4, .wikt-pair.depth-4 .wikt-pair-en { margin-left: 1.65rem; }
     }
   </style>
 </head>
@@ -2257,13 +2324,43 @@
         }
       }
 
-      function parsePairedLsjGlosses(rawKoLsj, extractedEnDefs) {
+      const STRUCTURAL_HEADING_RE = /^(?:WITH\s+(?:GEN|ACC|DAT|INF|PART)|IN\s+(?:PASS|MED|ACT)|ACT\.|MED\.|PASS\.|ABS\.|ADV\.|PREP\.|CONJ\.|POSITION)\b/i;
+
+      function normalizeTierItem(rawItem) {
+        if (!Array.isArray(rawItem)) return null;
+        if (rawItem.length >= 4 && typeof rawItem[0] === "number") {
+          const depth = Math.max(1, Math.min(4, Math.floor(rawItem[0]) || 1));
+          const badge = String(rawItem[1] || "").trim();
+          const en = String(rawItem[2] || "").trim();
+          const ko = String(rawItem[3] || "").trim();
+          if (!en && !ko) return null;
+          return {
+            depth,
+            badge,
+            en,
+            ko,
+            isStructural: STRUCTURAL_HEADING_RE.test(en),
+          };
+        }
+        if (rawItem.length >= 2 && (rawItem[0] || rawItem[1])) {
+          const en = String(rawItem[0] || "").trim();
+          const ko = String(rawItem[1] || "").trim();
+          return {
+            depth: 1,
+            badge: "",
+            en,
+            ko,
+            isStructural: false,
+          };
+        }
+        return null;
+      }
+
+      function parsePairedLsjGlosses(rawKoLsj, fallbackEnTiers = []) {
         if (!rawKoLsj) return { pairs: [], fallbackText: "" };
 
         if (Array.isArray(rawKoLsj)) {
-          const pairs = rawKoLsj
-            .filter((item) => Array.isArray(item) && item.length >= 2 && (item[0] || item[1]))
-            .map((item) => [String(item[0] || "").trim(), String(item[1] || "").trim()]);
+          const pairs = rawKoLsj.map(normalizeTierItem).filter(Boolean);
           return { pairs, fallbackText: "" };
         }
 
@@ -2274,9 +2371,7 @@
           try {
             const parsed = JSON.parse(str);
             if (Array.isArray(parsed)) {
-              const pairs = parsed
-                .filter((item) => Array.isArray(item) && item.length >= 2)
-                .map((item) => [String(item[0] || "").trim(), String(item[1] || "").trim()]);
+              const pairs = parsed.map(normalizeTierItem).filter(Boolean);
               if (pairs.length > 0) return { pairs, fallbackText: "" };
             }
           } catch (_) {}
@@ -2287,18 +2382,31 @@
         for (const line of lines) {
           const sepMatch = line.match(/^(.+?)\s*(?:\|\||\||\t|::|→)\s*(.+)$/);
           if (sepMatch) {
-            explicitPairs.push([sepMatch[1].trim(), sepMatch[2].trim()]);
+            explicitPairs.push({
+              depth: 1,
+              badge: "",
+              en: sepMatch[1].trim(),
+              ko: sepMatch[2].trim(),
+              isStructural: false,
+            });
           }
         }
         if (explicitPairs.length > 0) {
           return { pairs: explicitPairs, fallbackText: "" };
         }
 
-        if (lines.length > 1 && extractedEnDefs.length > 0) {
-          const count = Math.min(lines.length, extractedEnDefs.length);
+        if (lines.length > 1 && fallbackEnTiers.length > 0) {
+          const count = Math.min(lines.length, fallbackEnTiers.length);
           const paired = [];
           for (let i = 0; i < count; i++) {
-            paired.push([extractedEnDefs[i], lines[i]]);
+            const t = fallbackEnTiers[i];
+            paired.push({
+              depth: t.depth || 1,
+              badge: t.badge || "",
+              en: t.en,
+              ko: lines[i],
+              isStructural: Boolean(t.isStructural),
+            });
           }
           return { pairs: paired, fallbackText: "" };
         }
@@ -2340,9 +2448,10 @@
         };
       }
 
-      function renderGrammarBar(gr) {
+      function renderGrammarBar(gr, pos = "") {
         if (!gr || typeof gr !== "object") return "";
         const items = [];
+        const normPos = String(pos || "").trim().toLowerCase();
 
         if (gr.decl) {
           items.push(`<span>${escHtml(DECL_LABEL[gr.decl] || gr.decl)}</span>`);
@@ -2357,10 +2466,19 @@
           items.push(`<span class="gr-greek" lang="grc">${escHtml(koAdj)}</span>`);
         }
         if (gr.voice_trans && gr.voice_trans.length > 0) {
-          const vtKo = gr.voice_trans
-            .map((t) => CANONICAL_TAG_META[t.toLowerCase()]?.label || t)
-            .join(" · ");
-          items.push(`<span>${escHtml(vtKo)}</span>`);
+          const filteredVt = gr.voice_trans.filter((t) => {
+            const tl = String(t || "").toLowerCase();
+            if ((normPos === "indeclinable" || normPos === "indecl") && (tl === "indeclinable" || tl === "indecl")) {
+              return false;
+            }
+            return true;
+          });
+          if (filteredVt.length > 0) {
+            const vtKo = filteredVt
+              .map((t) => CANONICAL_TAG_META[t.toLowerCase()]?.label || t)
+              .join(" · ");
+            items.push(`<span>${escHtml(vtKo)}</span>`);
+          }
         }
         if (gr.principal_parts && gr.principal_parts.length > 0) {
           const ppKo = gr.principal_parts.map((p) =>
@@ -2417,6 +2535,56 @@
         return defs;
       }
 
+      function buildFallbackTieredDefs(parsedBlocks) {
+        const rawTiers = [];
+        for (const rows of parsedBlocks) {
+          for (const row of rows) {
+            const defs = extractCleanDefsFromChunk(row.body);
+            if (defs.length > 0) {
+              rawTiers.push({
+                depth: row.depth || 1,
+                badge: row.badge || "",
+                en: defs.join("; "),
+                hasDef: true,
+                isStructural: false,
+              });
+            } else if (!row.isHeader && row.badge) {
+              const noCites = row.body.replace(/⟪(B|G)⟫[\s\S]*?⟪\/\1⟫/g, " ");
+              const cleanStruct = normalizeLsjSpaces(noCites.replace(/⟪\/?[^⟫]+⟫/g, ""))
+                .replace(/^[,;:\-—\s]+|[,;:\-—\s]+$/g, "");
+              if (cleanStruct && cleanStruct.length <= 65 && !/^(?:v\.|cf\.|sq\.|ib\.|id\.)/i.test(cleanStruct)) {
+                rawTiers.push({
+                  depth: row.depth || 1,
+                  badge: row.badge,
+                  en: cleanStruct,
+                  hasDef: false,
+                  isStructural: true,
+                });
+              }
+            }
+          }
+        }
+
+        const keptRev = [];
+        let activeDefDepths = new Set();
+        for (let i = rawTiers.length - 1; i >= 0; i--) {
+          const item = rawTiers[i];
+          const d = item.depth;
+          if (item.hasDef) {
+            keptRev.push(item);
+            activeDefDepths = new Set(Array.from(activeDefDepths).filter((ad) => ad < d));
+            activeDefDepths.add(d);
+          } else {
+            if (Array.from(activeDefDepths).some((ad) => ad > d)) {
+              keptRev.push(item);
+            }
+            activeDefDepths = new Set(Array.from(activeDefDepths).filter((ad) => ad < d));
+          }
+        }
+        keptRev.reverse();
+        return keptRev;
+      }
+
       function formatLsjInline(rawLine) {
         const tokenRe = /⟪(D|B|G)⟫([\s\S]*?)⟪\/\1⟫/g;
         let out = "";
@@ -2449,8 +2617,6 @@
         if (rawBlocks.length === 0) return { html: "", expandable: false };
 
         const parsedBlocks = [];
-        const allDefs = [];
-        const seenDefs = new Set();
 
         for (const block of rawBlocks) {
           const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
@@ -2461,12 +2627,6 @@
               const hBody = normalizeLsjSpaces(line.slice(3)).replace(/^[,;:\s]+/, "");
               if (hBody && hBody.length > 2) {
                 rows.push({ isHeader: true, depth: 1, badge: "", morphPre: "", body: hBody });
-                for (const d of extractCleanDefsFromChunk(hBody)) {
-                  if (!seenDefs.has(d.toLowerCase())) {
-                    seenDefs.add(d.toLowerCase());
-                    allDefs.push(d);
-                  }
-                }
               }
               continue;
             }
@@ -2501,13 +2661,6 @@
               morphPre,
               body: senseBody,
             });
-
-            for (const d of extractCleanDefsFromChunk(senseBody)) {
-              if (!seenDefs.has(d.toLowerCase())) {
-                seenDefs.add(d.toLowerCase());
-                allDefs.push(d);
-              }
-            }
           }
 
           if (rows.length > 0) {
@@ -2539,24 +2692,30 @@
         });
         fullHtml += `</div>`;
 
-        const pairedResult = parsePairedLsjGlosses(koLsj, allDefs);
+        const fallbackEnTiers = buildFallbackTieredDefs(parsedBlocks);
+        const pairedResult = parsePairedLsjGlosses(koLsj, fallbackEnTiers);
+
         let koLsjHtml = "";
         if (pairedResult.pairs.length > 0) {
           const rowsHtml = pairedResult.pairs
-            .map(
-              ([en, ko], idx) => `
-                <div class="gloss-pair">
-                  <div class="gloss-pair-en" title="${escHtml(en)}"><span class="gloss-pair-num">${idx + 1}.</span>${escHtml(en)}</div>
-                  <div class="gloss-pair-ko" lang="ko" title="${escHtml(ko)}">${escHtml(ko)}</div>
+            .map((pair, idx) => {
+              const badgeHtml = pair.badge
+                ? `<span class="lsj-sense-num">${escHtml(pair.badge)}</span>`
+                : `<span class="gloss-pair-num">${idx + 1}.</span>`;
+              const structCls = pair.isStructural ? " is-structural-header" : "";
+              return `
+                <div class="gloss-pair depth-${pair.depth}${structCls}">
+                  <div class="gloss-pair-en">${badgeHtml}${escHtml(pair.en)}</div>
+                  <div class="gloss-pair-ko" lang="ko">${escHtml(pair.ko)}</div>
                 </div>
-              `
-            )
+              `;
+            })
             .join("");
           koLsjHtml = `
             <div class="logeion-paired-box">
               <div class="logeion-paired-head">
                 <span>LOGEION · English Gloss</span>
-                <span>한국어 1:1 대역</span>
+                <span>한국어 뜻풀이</span>
               </div>
               <div class="gloss-pair-list">${rowsHtml}</div>
             </div>
@@ -2566,15 +2725,23 @@
         }
 
         let defsHtml = "";
-        if (allDefs.length > 0 && pairedResult.pairs.length === 0) {
-          defsHtml = `<ol class="lsj-defs-list">`;
-          for (const d of allDefs) {
-            defsHtml += `<li><span class="lsj-def">${escHtml(d)}</span></li>`;
-          }
-          defsHtml += `</ol>`;
+        if (fallbackEnTiers.length > 0 && pairedResult.pairs.length === 0) {
+          const enOnlyRows = fallbackEnTiers
+            .map((t, idx) => {
+              const badgeHtml = t.badge
+                ? `<span class="lsj-sense-num">${escHtml(t.badge)}</span>`
+                : `<span class="gloss-pair-num">${idx + 1}.</span>`;
+              const structCls = t.isStructural ? " is-structural-header" : "";
+              const textHtml = t.isStructural
+                ? escHtml(t.en)
+                : `<span class="lsj-def">${escHtml(t.en)}</span>`;
+              return `<div class="lsj-sense-row depth-${t.depth}${structCls}">${badgeHtml}${textHtml}</div>`;
+            })
+            .join("");
+          defsHtml = `<div class="lsj-tree">${enOnlyRows}</div>`;
         }
 
-        const defaultDefsOnly = allDefs.length > 0 || pairedResult.pairs.length > 0;
+        const defaultDefsOnly = fallbackEnTiers.length > 0 || pairedResult.pairs.length > 0;
         const logeionBtnHtml = logeionUrl
           ? `<a class="ext-link" href="${logeionUrl}" target="_blank" rel="noopener noreferrer">ΛΟΓΕΙΟΝ ↗</a>`
           : "";
@@ -2611,6 +2778,7 @@
       }
 
       function renderSenseMeta(s) {
+        if (!s || typeof s !== "object") return "";
         let out = "";
         if (s.l) {
           const lemmaRom = romanizeAlaLc2010(s.l);
@@ -2639,23 +2807,114 @@
         return String(s.ko || s.k || s.ko_gloss || "").replace(/\.\s*$/, "").trim();
       }
 
-      function renderEnglishSensesOl(tree) {
-        let out = `<ol class="senses-list">`;
-        for (const node of tree) {
-          out += `<li>${escHtml(node.title)}`;
-          if (node.ownSense) {
-            out += renderSenseMeta(node.ownSense);
-          }
-          if (node.children.length > 0) {
-            out += `<ul class="sub-senses-list">`;
-            for (const child of node.children) {
-              out += `<li>${escHtml(child.title)}${renderSenseMeta(child.sense)}</li>`;
-            }
-            out += `</ul>`;
-          }
-          out += `</li>`;
+      function toLowerAlphaBadge(num) {
+        let n = Math.max(1, num);
+        let out = "";
+        while (n > 0) {
+          const rem = (n - 1) % 26;
+          out = String.fromCharCode(97 + rem) + out;
+          n = Math.floor((n - 1) / 26);
         }
-        out += `</ol>`;
+        return out;
+      }
+
+      function toLowerRomanBadge(num) {
+        const table = [
+          [10, "x"], [9, "ix"], [5, "v"], [4, "iv"], [1, "i"]
+        ];
+        let n = Math.max(1, num);
+        let out = "";
+        for (const [val, sym] of table) {
+          while (n >= val) {
+            out += sym;
+            n -= val;
+          }
+        }
+        return out;
+      }
+
+      function formatWiktTierBadge(depth, indexInParent) {
+        if (depth === 1) return String(indexInParent);
+        if (depth === 2) return toLowerAlphaBadge(indexInParent);
+        if (depth === 3) return toLowerRomanBadge(indexInParent);
+        return String(indexInParent);
+      }
+
+      function buildWiktionaryFlatTiers(senses) {
+        const rootNodes = [];
+
+        for (const s of senses) {
+          const parts = String(s.g || "")
+            .split(/\s+—\s+/)
+            .map((p) => p.trim())
+            .filter(Boolean);
+          if (parts.length === 0) continue;
+
+          const clampedParts = parts.slice(0, 4);
+          let curList = rootNodes;
+
+          for (let lvl = 0; lvl < clampedParts.length; lvl++) {
+            const title = clampedParts[lvl];
+            const isLeaf = lvl === clampedParts.length - 1;
+            let lastNode = curList.length > 0 ? curList[curList.length - 1] : null;
+
+            if (!lastNode || lastNode.title !== title) {
+              lastNode = {
+                title,
+                depth: lvl + 1,
+                sense: isLeaf ? s : null,
+                children: [],
+              };
+              curList.push(lastNode);
+            } else if (isLeaf && !lastNode.sense) {
+              lastNode.sense = s;
+            } else if (isLeaf && lastNode.sense) {
+              lastNode = {
+                title,
+                depth: lvl + 1,
+                sense: s,
+                children: [],
+              };
+              curList.push(lastNode);
+            }
+
+            curList = lastNode.children;
+          }
+        }
+
+        const flatRows = [];
+        function walk(nodes) {
+          nodes.forEach((node, idx) => {
+            const badge = formatWiktTierBadge(node.depth, idx + 1);
+            const isStructural = !node.sense && node.children.length > 0;
+            flatRows.push({
+              depth: node.depth,
+              badge,
+              title: node.title,
+              sense: node.sense,
+              isStructural,
+              directKo: getSenseDirectKo(node.sense),
+            });
+            if (node.children.length > 0) {
+              walk(node.children);
+            }
+          });
+        }
+        walk(rootNodes);
+        return { rootNodes, flatRows };
+      }
+
+      function renderEnglishWiktTierTree(flatRows) {
+        let out = `<div class="wikt-tier-tree">`;
+        for (const row of flatRows) {
+          const structCls = row.isStructural ? " is-structural-header" : "";
+          out += `
+            <div class="wikt-tier-row depth-${row.depth}${structCls}">
+              <span class="lsj-sense-num">${escHtml(row.badge)}</span><span class="wikt-gloss-text">${escHtml(row.title)}</span>${renderSenseMeta(row.sense)}
+            </div>
+          `;
+        }
+        out += `</div>`;
         return out;
       }
 
@@ -2668,55 +2927,12 @@
         let topBannerKoHtml = "";
 
         if (hasSenses) {
-          const tree = [];
           for (const s of senses) {
             if (s.ex && s.ex[0]) hasAnyExamples = true;
-            const parts = String(s.g || "")
-              .split(/\s+—\s+/)
-              .map((p) => p.trim())
-              .filter(Boolean);
-
-            if (parts.length <= 1) {
-              const title = parts[0] || s.g || "";
-              const lastNode = tree[tree.length - 1];
-              if (lastNode && lastNode.title === title && !lastNode.ownSense && lastNode.children.length > 0) {
-                lastNode.ownSense = s;
-              } else {
-                tree.push({
-                  title,
-                  ownSense: s,
-                  children: [],
-                });
-              }
-            } else {
-              const parentTitle = parts[0];
-              const subTitle = parts.slice(1).join(": ");
-              let lastNode = tree[tree.length - 1];
-              if (!lastNode || lastNode.title !== parentTitle) {
-                lastNode = {
-                  title: parentTitle,
-                  ownSense: null,
-                  children: [],
-                };
-                tree.push(lastNode);
-              }
-              lastNode.children.push({
-                title: subTitle,
-                sense: s,
-              });
-            }
           }
 
-          const nodeKoList = tree.map((node) => {
-            const direct = getSenseDirectKo(node.ownSense);
-            if (direct) return direct;
-            const childKos = [];
-            for (const ch of node.children) {
-              const ck = getSenseDirectKo(ch.sense);
-              if (ck && !childKos.includes(ck)) childKos.push(ck);
-            }
-            return childKos.join(", ");
-          });
+          const { rootNodes, flatRows } = buildWiktionaryFlatTiers(senses);
+          const rowKoList = flatRows.map((r) => r.directKo);
 
           const koParts = koWikt
             ? String(koWikt)
@@ -2725,36 +2941,40 @@
                 .filter(Boolean)
             : [];
 
-          let hasPerRowKo = nodeKoList.some(Boolean);
+          let hasPerRowKo = rowKoList.some(Boolean);
           if (!hasPerRowKo && koParts.length > 0) {
-            if (koParts.length === tree.length) {
-              for (let i = 0; i < tree.length; i++) {
-                nodeKoList[i] = koParts[i];
-              }
+            const senseBearingIndices = [];
+            flatRows.forEach((r, idx) => {
+              if (r.sense) senseBearingIndices.push(idx);
+            });
+
+            if (koParts.length === senseBearingIndices.length) {
+              senseBearingIndices.forEach((rowIdx, kIdx) => {
+                rowKoList[rowIdx] = koParts[kIdx];
+              });
               hasPerRowKo = true;
-            } else if (tree.length === 1) {
-              nodeKoList[0] = koParts.join("; ");
+            } else if (koParts.length === rootNodes.length) {
+              let topIdx = 0;
+              flatRows.forEach((r, idx) => {
+                if (r.depth === 1 && topIdx < koParts.length) {
+                  rowKoList[idx] = koParts[topIdx++];
+                }
+              });
+              hasPerRowKo = true;
+            } else if (flatRows.length === 1) {
+              rowKoList[0] = koParts.join("; ");
               hasPerRowKo = true;
             }
           }
 
           if (hasPerRowKo) {
-            const pairRows = tree
-              .map((node, idx) => {
-                let leftHtml = `<span class="gloss-pair-num">${idx + 1}.</span>${escHtml(node.title)}`;
-                if (node.ownSense) {
-                  leftHtml += renderSenseMeta(node.ownSense);
-                }
-                if (node.children.length > 0) {
-                  leftHtml += `<ul class="sub-senses-list">`;
-                  for (const child of node.children) {
-                    leftHtml += `<li>${escHtml(child.title)}${renderSenseMeta(child.sense)}</li>`;
-                  }
-                  leftHtml += `</ul>`;
-                }
-                const rightKo = nodeKoList[idx] || "";
+            const pairRows = flatRows
+              .map((row, idx) => {
+                const structCls = row.isStructural ? " is-structural-header" : "";
+                const leftHtml = `<span class="lsj-sense-num">${escHtml(row.badge)}</span><span class="wikt-gloss-text">${escHtml(row.title)}</span>${renderSenseMeta(row.sense)}`;
+                const rightKo = rowKoList[idx] || "";
                 return `
-                  <div class="wikt-pair">
+                  <div class="wikt-pair depth-${row.depth}${structCls}">
                     <div class="wikt-pair-en">${leftHtml}</div>
                     <div class="wikt-pair-ko" lang="ko">${escHtml(rightKo)}</div>
                   </div>
@@ -2772,7 +2992,6 @@
               </div>
             `;
           } else if (koParts.length >= 2) {
-            // 영어 항목 수와 세미콜론 분절 수가 다를 때도 좌우 2컬럼으로 나란히 배치
             const koListHtml = `<ol class="wikt-split-ko-list" lang="ko">${koParts
               .map((kp) => `<li>${escHtml(kp)}</li>`)
               .join("")}</ol>`;
@@ -2784,7 +3003,7 @@
                   <span>한국어 뜻풀이</span>
                 </div>
                 <div class="wikt-split-body">
-                  <div>${renderEnglishSensesOl(tree)}</div>
+                  <div>${renderEnglishWiktTierTree(flatRows)}</div>
                   <div>${koListHtml}</div>
                 </div>
               </div>
@@ -2793,7 +3012,7 @@
             if (koWikt) {
               topBannerKoHtml = `<div class="side-ko-gloss" lang="ko"><strong>[한국어 · Wiktionary]</strong> ${escHtml(koWikt)}</div>`;
             }
-            innerHtml += renderEnglishSensesOl(tree);
+            innerHtml += renderEnglishWiktTierTree(flatRows);
           }
         } else if (koWikt) {
           topBannerKoHtml = `<div class="side-ko-gloss" lang="ko"><strong>[한국어 · Wiktionary]</strong> ${escHtml(koWikt)}</div>`;
@@ -2813,7 +3032,7 @@
         const html = `
           <div class="wiktionary-block${hasAnyExamples ? " examples-hidden" : ""}" lang="en">
             <div class="wiktionary-block-header">
-              <span>Wiktionary · Kaikki.org</span>
+              <span>Wiktionary · Kaikki Ancient Greek Archive</span>
               <div class="block-header-controls">
                 ${wiktBtnHtml}
                 ${toggleBtnHtml}
@@ -2832,7 +3051,7 @@
           entry.ko || entry.cg,
           entry.note
         );
-        let bodyHtml = renderGrammarBar(entry.gr || {});
+        let bodyHtml = renderGrammarBar(entry.gr || {}, entry.pos || "");
 
         const lsjRes = entry.lsj
           ? renderLsjBlock(entry.lsj, koLsj, logeionUrl)
@@ -3044,7 +3263,7 @@
       }
 
       async function lookupViaBackendFallback(queryStr, mode = "auto") {
-        const fallbackNotice = `Wiktionary + Diorisis DB에 «${queryStr}»에 대한 검색 결과가 존재하지 않습니다. Morpheus API가 응답하지 않습니다.`;
+        const fallbackNotice = `Wiktionary + Diorisis DB에 «${queryStr}»에 대한 검색 결과가 존재하지 않습니다. Morpheus 분석기가 응답하지 않습니다.`;
         if (activeApiController) {
           activeApiController.abort();
         }
@@ -3247,7 +3466,7 @@
             return;
           }
 
-          resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(trimmed)}» 서버 DB · Morpheus API 조회 중...</div>`;
+          resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(trimmed)}» 서버 DB · Morpheus 분석기 조회 중...</div>`;
           const fb = await lookupViaBackendFallback(trimmed, "alalc");
           if (fb.aborted || input.value.trim() !== trimmed) return;
           if (fb.cards.length === 0) {

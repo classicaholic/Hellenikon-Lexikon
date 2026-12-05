@@ -333,6 +333,14 @@
       border-color: var(--accent);
     }
 
+    .empty-ext-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+    }
+
     .clear-btn {
       border: 1px solid var(--border);
       background: var(--bg);
@@ -1264,7 +1272,6 @@
 
   <script>
     (function () {
-      const MORPHEUS_URL = "https://anastrophe.uchicago.edu/morpheus";
       const IDB_NAME = "HellenikonLexiconShardDB";
       const IDB_STORE = "shards";
 
@@ -1277,15 +1284,12 @@
 
       const shardCache = new Map();
       const shardInflight = new Map();
-      const morpheusCache = new Map();
       let manifestRangeList = null;
       let manifestVersion = "v1";
       let koOverrides = {};
       let greekInputEnabled = true;
       let isComposing = false;
       let debounceTimer = null;
-      let fallbackDebounceTimer = null;
-      let activeMorpheusController = null;
 
       const GREEK_LETTER_RE = /[\u0370-\u03FF\u1F00-\u1FFF]/;
       const MACRON_RE = /[ĀĒĪŌŪȲāēīōūȳ\u0304]/;
@@ -2230,8 +2234,6 @@
 
       function goHome() {
         clearTimeout(debounceTimer);
-        clearTimeout(fallbackDebounceTimer);
-        if (activeMorpheusController) activeMorpheusController.abort();
         input.value = "";
         showEmptyState();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2279,10 +2281,10 @@
             infoEl.innerHTML =
               `<a href="https://github.com/PerseusDL/lexica" target="_blank" rel="noopener noreferrer">LSJ (Perseus)</a> · <a href="https://kaikki.org/dictionary/Ancient%20Greek/" target="_blank" rel="noopener noreferrer">Kaikki.org (Wiktionary)</a> · <a href="https://figshare.com/search?q=The+Diorisis+Ancient+Greek+Corpus+" target="_blank" rel="noopener noreferrer">Diorisis v1.51</a> · 표제어 ${m.entries.toLocaleString()}개 · 굴절형 ${m.forms.toLocaleString()}개 (${manifestVersion.slice(0, 10)})`;
           } else {
-            infoEl.innerHTML = `<a href="https://github.com/PerseusDL/lexica" target="_blank" rel="noopener noreferrer">LSJ (Perseus)</a> · <a href="https://kaikki.org/dictionary/Ancient%20Greek/" target="_blank" rel="noopener noreferrer">Kaikki.org (Wiktionary)</a> · <a href="https://figshare.com/search?q=The+Diorisis+Ancient+Greek+Corpus+" target="_blank" rel="noopener noreferrer">Diorisis v1.51</a> · Morpheus Fallback 모드`;
+            infoEl.innerHTML = `<a href="https://github.com/PerseusDL/lexica" target="_blank" rel="noopener noreferrer">LSJ (Perseus)</a> · <a href="https://kaikki.org/dictionary/Ancient%20Greek/" target="_blank" rel="noopener noreferrer">Kaikki.org (Wiktionary)</a> · <a href="https://figshare.com/search?q=The+Diorisis+Ancient+Greek+Corpus+" target="_blank" rel="noopener noreferrer">Diorisis v1.51</a> · Static Mode`;
           }
         } catch (_) {
-          infoEl.innerHTML = `<a href="https://github.com/PerseusDL/lexica" target="_blank" rel="noopener noreferrer">LSJ (Perseus)</a> · <a href="https://kaikki.org/dictionary/Ancient%20Greek/" target="_blank" rel="noopener noreferrer">Kaikki.org (Wiktionary)</a> · <a href="https://figshare.com/search?q=The+Diorisis+Ancient+Greek+Corpus+" target="_blank" rel="noopener noreferrer">Diorisis v1.51</a> · Morpheus Fallback 모드`;
+          infoEl.innerHTML = `<a href="https://github.com/PerseusDL/lexica" target="_blank" rel="noopener noreferrer">LSJ (Perseus)</a> · <a href="https://kaikki.org/dictionary/Ancient%20Greek/" target="_blank" rel="noopener noreferrer">Kaikki.org (Wiktionary)</a> · <a href="https://figshare.com/search?q=The+Diorisis+Ancient+Greek+Corpus+" target="_blank" rel="noopener noreferrer">Diorisis v1.51</a> · Static Mode`;
         }
 
         for (const fileName of ["ko_overrides.json", "overrides.json"]) {
@@ -3123,7 +3125,7 @@
         expandBtn.textContent = anyCollapsed ? "Expand All" : "Collapse All";
       }
 
-      function renderCardsList(cleanQ, unifiedCards, groupAnalysesMap, noticeText = "", suggestions = []) {
+      function renderCardsList(cleanQ, unifiedCards, groupAnalysesMap, suggestions = []) {
         const groupTotals = new Map();
         for (const card of unifiedCards) {
           const gKey = `${card.hw}|||${card.pos}`;
@@ -3154,10 +3156,6 @@
             .map((hw) => `<button type="button" class="suggestion-chip" data-lemma="${escHtml(hw)}" lang="grc">${escHtml(hw)}</button>`)
             .join("");
           html += `<div class="suggestion-strip"><span>연관 표제어:</span>${chips}</div>`;
-        }
-
-        if (noticeText) {
-          html += `<div class="notice-banner" role="status">${escHtml(noticeText)}</div>`;
         }
 
         unifiedCards.forEach((card, idx) => {
@@ -3236,178 +3234,6 @@
         }
       }
 
-      function inferPosAndTagsFromMorpheus(morphText) {
-        const lower = String(morphText || "").toLowerCase();
-        const tags = [];
-        let pos = "";
-
-        if (/\b(?:pres|imperf|fut|aor|pf|plpf|fut\.?\s*pf)\b/.test(lower) || /\b(?:ind|subj|opt|impv|inf|ptcp)\b/.test(lower)) {
-          pos = "verb";
-        } else if (/\b(?:nom|gen|dat|acc|voc)\b/.test(lower) && /\b(?:sg|du|pl)\b/.test(lower)) {
-          pos = /\b(?:masc|fem|neut)\b/.test(lower) ? "noun" : "noun";
-        }
-
-        const tokenRules = [
-          [/\bnom\b/, "nominative"],
-          [/\bgen\b/, "genitive"],
-          [/\bdat\b/, "dative"],
-          [/\bacc\b/, "accusative"],
-          [/\bvoc\b/, "vocative"],
-          [/\b1st\b/, "1st"],
-          [/\b2nd\b/, "2nd"],
-          [/\b3rd\b/, "3rd"],
-          [/\bsg\b/, "sg"],
-          [/\bdu\b/, "du"],
-          [/\bpl\b/, "pl"],
-          [/\bmasc\b/, "masc"],
-          [/\bfem\b/, "fem"],
-          [/\bneut\b/, "neut"],
-          [/\bpres\b/, "pres"],
-          [/\bimperf\b/, "impf"],
-          [/\bfut\b/, "fut"],
-          [/\baor\b/, "aor"],
-          [/\bpf\b/, "pf"],
-          [/\bplpf\b/, "plpf"],
-          [/\bact\b/, "act"],
-          [/\bmid\b/, "mid"],
-          [/\bpass\b/, "pass"],
-          [/\bind\b/, "ind"],
-          [/\bsubj\b/, "subj"],
-          [/\bopt\b/, "opt"],
-          [/\bimpv\b/, "impv"],
-          [/\binf\b/, "inf"],
-          [/\bptcp\b/, "ptcp"],
-          [/\battic\b/, "attic"],
-          [/\bepic\b/, "epic"],
-          [/\bhomeric\b/, "homeric"],
-          [/\bionic\b/, "ionic"],
-          [/\bdoric\b/, "doric"],
-          [/\baeolic\b/, "aeolic"],
-        ];
-
-        for (const [re, tag] of tokenRules) {
-          if (re.test(lower)) tags.push(tag);
-        }
-
-        const struct = analyzeMorphTagStructure(tags.join(", "));
-        const displayText = struct.text !== "untagged (태그 없음)"
-          ? `${struct.text} · [${morphText}]`
-          : morphText;
-
-        return {
-          pos,
-          tagText: displayText,
-          sortKey: struct.sortKey,
-        };
-      }
-
-      function parseMorpheusHtml(htmlText, queryWord) {
-        const doc = new DOMParser().parseFromString(htmlText, "text/html");
-        const anchors = doc.querySelectorAll('a[href*="logeion.uchicago.edu/"]');
-        const groupAnalysesMap = new Map();
-        const cardMap = new Map();
-
-        anchors.forEach((a, idx) => {
-          const hw = (a.textContent || "").trim();
-          if (!hw || !GREEK_LETTER_RE.test(hw)) return;
-
-          let morphText = "";
-          let cur = a.nextSibling;
-          while (cur && cur.nodeName !== "BR") {
-            morphText += cur.textContent || "";
-            cur = cur.nextSibling;
-          }
-          const cleanedMorph = morphText.replace(/^\s*:\s*/, "").replace(/\s+/g, " ").trim();
-          if (!cleanedMorph) return;
-
-          const inferred = inferPosAndTagsFromMorpheus(cleanedMorph);
-          const pos = inferred.pos;
-          const gKey = `${hw}|||${pos}`;
-
-          if (!groupAnalysesMap.has(gKey)) {
-            groupAnalysesMap.set(gKey, {
-              analyses: [],
-              seen: new Set(),
-              hasExact: hw === queryWord,
-            });
-          }
-          const ga = groupAnalysesMap.get(gKey);
-          const formLabel = GREEK_LETTER_RE.test(queryWord) ? queryWord : hw;
-          const aKey = `${formLabel}|||${inferred.tagText}`;
-          if (!ga.seen.has(aKey)) {
-            ga.seen.add(aKey);
-            ga.analyses.push({
-              f: formLabel,
-              t: inferred.tagText,
-              sortKey: inferred.sortKey,
-              isExact: GREEK_LETTER_RE.test(queryWord),
-            });
-          }
-
-          if (!cardMap.has(gKey)) {
-            cardMap.set(gKey, {
-              hw,
-              pos,
-              lid: `morpheus_${idx}`,
-              entry: null,
-              summary: {
-                g: `Morpheus 형태소 분석 결과 — ${cleanedMorph}`,
-                customKo: "",
-                gramSummary: "",
-                freq: 0,
-              },
-              hasExact: hw === queryWord,
-            });
-          }
-        });
-
-        return {
-          cards: Array.from(cardMap.values()),
-          groupAnalysesMap,
-        };
-      }
-
-      async function lookupViaMorpheusFallback(queryStr) {
-        const cacheKey = queryStr.trim();
-        if (!cacheKey) {
-          return { cards: [], groupAnalysesMap: new Map(), notice: "" };
-        }
-
-        if (morpheusCache.has(cacheKey)) {
-          return morpheusCache.get(cacheKey);
-        }
-
-        const fallbackNotice = `정적 사전에 «${cacheKey}» 항목이 없어 Morpheus(anastrophe.uchicago.edu) 분석 결과를 표시합니다.`;
-        const errorNotice = `정적 사전에 «${cacheKey}»에 대한 검색 결과가 없으며, Morpheus(anastrophe.uchicago.edu) 직접 조회에 실패했습니다(CORS 또는 네트워크 제한 가능).`;
-
-        if (activeMorpheusController) {
-          activeMorpheusController.abort();
-        }
-        activeMorpheusController = new AbortController();
-
-        try {
-          const url = `${MORPHEUS_URL}?word=${encodeURIComponent(cacheKey)}&input=1`;
-          const res = await fetch(url, { signal: activeMorpheusController.signal });
-          if (!res.ok) {
-            return { cards: [], groupAnalysesMap: new Map(), notice: errorNotice };
-          }
-          const htmlText = await res.text();
-          const parsed = parseMorpheusHtml(htmlText, cacheKey);
-          const result = {
-            cards: parsed.cards,
-            groupAnalysesMap: parsed.groupAnalysesMap,
-            notice: parsed.cards.length > 0 ? fallbackNotice : "",
-          };
-          morpheusCache.set(cacheKey, result);
-          return result;
-        } catch (err) {
-          if (err && err.name === "AbortError") {
-            return { aborted: true, cards: [], groupAnalysesMap: new Map(), notice: "" };
-          }
-          return { cards: [], groupAnalysesMap: new Map(), notice: errorNotice };
-        }
-      }
-
       async function searchByAlaLcRomanization(rawRoman) {
         const romNorm = normalizeAlaLcKey(rawRoman);
         if (!romNorm) return [];
@@ -3460,7 +3286,24 @@
         return out;
       }
 
-      async function performSearch(rawQuery, pushUrl = true, allowRemoteFallback = true) {
+      function renderNotFoundState(queryStr, suggestions = []) {
+        const encoded = encodeURIComponent(queryStr);
+        const sugHtml = suggestions.length > 0
+          ? `<div class="suggestion-strip" style="justify-content:center; margin-top:0.75rem;"><span>혹시 찾으시는 표제어:</span>${suggestions.map((hw) => `<button type="button" class="suggestion-chip" data-lemma="${escHtml(hw)}" lang="grc">${escHtml(hw)}</button>`).join("")}</div>`
+          : "";
+        const extLinksHtml = GREEK_LETTER_RE.test(queryStr)
+          ? `
+            <div class="empty-ext-links">
+              <a class="ext-link" href="https://logeion.uchicago.edu/${encoded}" target="_blank" rel="noopener noreferrer">ΛΟΓΕΙΟΝ에서 찾기 ↗</a>
+              <a class="ext-link secondary" href="https://anastrophe.uchicago.edu/morpheus?word=${encoded}&input=1" target="_blank" rel="noopener noreferrer">Morpheus 형태소 분석 ↗</a>
+              <a class="ext-link secondary" href="https://en.wiktionary.org/wiki/${encoded}#Ancient_Greek" target="_blank" rel="noopener noreferrer">Wiktionary ↗</a>
+            </div>
+          `
+          : "";
+        resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(queryStr)}»에 대한 검색 결과가 정적 사전에 없습니다.${sugHtml}${extLinksHtml}</div>`;
+      }
+
+      async function performSearch(rawQuery, pushUrl = true) {
         const trimmed = rawQuery.trim();
         if (!trimmed) {
           showEmptyState();
@@ -3498,39 +3341,11 @@
             const unified = Array.from(cardById.values()).sort(
               (a, b) => ((b.entry?.freq ?? 0) - (a.entry?.freq ?? 0)) || (a.lid - b.lid)
             );
-            renderCardsList(trimmed, unified, groupAnalysesMap, "");
+            renderCardsList(trimmed, unified, groupAnalysesMap);
             return;
           }
 
-          if (window.location.protocol === "file:") {
-            resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(trimmed)}» (ALA-LC)에 대한 검색 결과가 없습니다.</div>`;
-            return;
-          }
-
-          if (!allowRemoteFallback && trimmed.length >= 2) {
-            resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(trimmed)}» 정적 사전에 없음 — Morpheus 웹 조회 중...</div>`;
-            clearTimeout(fallbackDebounceTimer);
-            fallbackDebounceTimer = setTimeout(() => {
-              if (input.value.trim() === trimmed) {
-                performSearch(trimmed, false, true);
-              }
-            }, 350);
-            return;
-          }
-
-          if (!allowRemoteFallback) {
-            resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(trimmed)}» (ALA-LC)에 대한 검색 결과가 없습니다.</div>`;
-            return;
-          }
-
-          resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(trimmed)}» Morpheus 웹 조회 중...</div>`;
-          const fb = await lookupViaMorpheusFallback(trimmed);
-          if (fb.aborted || input.value.trim() !== trimmed) return;
-          if (fb.cards.length === 0) {
-            resultsEl.innerHTML = `<div class="empty-msg">${escHtml(fb.notice)}</div>`;
-            return;
-          }
-          renderCardsList(trimmed, fb.cards, fb.groupAnalysesMap, fb.notice);
+          renderNotFoundState(trimmed);
           return;
         }
 
@@ -3721,51 +3536,6 @@
           }
         }
 
-        if (!allowRemoteFallback && cardById.size === 0 && window.location.protocol !== "file:" && cleanQ.length >= 2) {
-          resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(cleanQ)}» 정적 사전에 없음 — Morpheus 웹 조회 중...</div>`;
-          clearTimeout(fallbackDebounceTimer);
-          fallbackDebounceTimer = setTimeout(() => {
-            if (cleanGreek(input.value) === cleanQ) {
-              performSearch(input.value, false, true);
-            }
-          }, 350);
-          return;
-        }
-
-        let mergedNotice = "";
-
-        if (allowRemoteFallback && window.location.protocol !== "file:" && cardById.size === 0) {
-          const fb = await lookupViaMorpheusFallback(cleanQ);
-          if (fb.aborted || (input.value.trim() && cleanGreek(input.value) !== cleanQ)) return;
-
-          if (fb.notice) {
-            mergedNotice = fb.notice;
-          }
-
-          for (const [gKey, gaFb] of fb.groupAnalysesMap.entries()) {
-            const gaCur = ensureGroupAnalyses(gKey);
-            for (const a of gaFb.analyses) {
-              const aKey = `${a.f}|||${a.t}`;
-              if (!gaCur.seen.has(aKey)) {
-                gaCur.seen.add(aKey);
-                gaCur.analyses.push(a);
-              }
-            }
-            if (gaFb.hasExact) gaCur.hasExact = true;
-          }
-
-          const existingKeys = new Set(
-            Array.from(cardById.values()).map((c) => `${c.hw}|||${c.pos}`)
-          );
-          fb.cards.forEach((fbCard, idx) => {
-            const k = `${fbCard.hw}|||${fbCard.pos}`;
-            if (!existingKeys.has(k)) {
-              existingKeys.add(k);
-              cardById.set(`morpheus_card_${fbCard.hw}_${fbCard.pos}_${idx}`, fbCard);
-            }
-          });
-        }
-
         function cardMatchRank(card) {
           const hw = card.entry?.hw || card.hw || "";
           const sk = card.entry?.sk || makeSearchKey(hw);
@@ -3810,14 +3580,11 @@
         const suggestions = collectPrefixSuggestions(shard, skeyQ, matchedHwSet);
 
         if (unifiedCards.length === 0) {
-          const sugHtml = suggestions.length > 0
-            ? `<div class="suggestion-strip" style="justify-content:center; margin-top:0.75rem;"><span>혹시 찾으시는 표제어:</span>${suggestions.map((hw) => `<button type="button" class="suggestion-chip" data-lemma="${escHtml(hw)}" lang="grc">${escHtml(hw)}</button>`).join("")}</div>`
-            : "";
-          resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(cleanQ)}»에 대한 검색 결과가 없습니다.${sugHtml}</div>`;
+          renderNotFoundState(cleanQ, suggestions);
           return;
         }
 
-        renderCardsList(cleanQ, unifiedCards, groupAnalysesMap, mergedNotice, suggestions);
+        renderCardsList(cleanQ, unifiedCards, groupAnalysesMap, suggestions);
       }
 
       brandHome.addEventListener("click", goHome);
@@ -3885,7 +3652,7 @@
         const lemma = lemmaBtn.getAttribute("data-lemma");
         if (!lemma) return;
         input.value = lemma;
-        performSearch(lemma, true, true);
+        performSearch(lemma, true);
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
@@ -3912,23 +3679,21 @@
         isComposing = false;
         applyGreekTransformIfNeeded();
         clearTimeout(debounceTimer);
-        clearTimeout(fallbackDebounceTimer);
         if (!input.value.trim()) {
           showEmptyState();
           return;
         }
-        debounceTimer = setTimeout(() => performSearch(input.value, true, false), 150);
+        debounceTimer = setTimeout(() => performSearch(input.value, true), 150);
       });
 
       input.addEventListener("input", () => {
         applyGreekTransformIfNeeded();
         clearTimeout(debounceTimer);
-        clearTimeout(fallbackDebounceTimer);
         if (!input.value.trim()) {
           showEmptyState();
           return;
         }
-        debounceTimer = setTimeout(() => performSearch(input.value, true, false), 150);
+        debounceTimer = setTimeout(() => performSearch(input.value, true), 150);
       });
 
       greekModeBtn.addEventListener("click", () => {
@@ -3939,8 +3704,7 @@
       document.getElementById("searchForm").addEventListener("submit", (e) => {
         e.preventDefault();
         clearTimeout(debounceTimer);
-        clearTimeout(fallbackDebounceTimer);
-        performSearch(input.value, true, true);
+        performSearch(input.value, true);
       });
 
       input.addEventListener("keydown", (e) => {
@@ -3966,7 +3730,7 @@
             setGreekMode(false);
           }
           input.value = trimmedInit;
-          performSearch(trimmedInit, false, true);
+          performSearch(trimmedInit, false);
         }
       })();
     })();

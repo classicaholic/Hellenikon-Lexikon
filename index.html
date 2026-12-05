@@ -553,7 +553,7 @@
       font-weight: 600;
     }
 
-    /* LOGEION & Wiktionary 1:1 영어-한글 계층 대역 Grid */
+    /* LOGEION & Wiktionary 1:1 영어-한글 계층 대역 Grid (좌우 6:4 비율 + 한글 열 수직 일직선 정렬) */
     .logeion-paired-box,
     .wikt-paired-box {
       background: #fdfbf4;
@@ -570,20 +570,7 @@
       margin-bottom: 0;
     }
 
-    .logeion-paired-head {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      column-gap: 0.75rem;
-      font-family: var(--ui-font);
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: #6b5310;
-      padding: 0 0.28rem 0.22rem;
-      margin-bottom: 0.26rem;
-      border-bottom: 1px dashed #e2d4a8;
-    }
-
-    /* Wiktionary 영어:한글 6:4 비율 + 헤드라인/본문 좌우폭 일치 */
+    .logeion-paired-head,
     .wikt-paired-head {
       display: grid;
       grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
@@ -604,17 +591,7 @@
       gap: 0.22rem;
     }
 
-    .gloss-pair {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      column-gap: 0.75rem;
-      align-items: baseline;
-      padding: 0.16rem 0.28rem;
-      border-radius: 4px;
-      border-left: 2px solid transparent;
-      line-height: 1.38;
-    }
-
+    .gloss-pair,
     .wikt-pair {
       display: grid;
       grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
@@ -625,41 +602,41 @@
       line-height: 1.38;
     }
 
-    /* LSJ 계층 들여쓰기·구분선 */
-    .gloss-pair.depth-2,
+    /* Wiktionary 영어 전용 뷰 계층 들여쓰기 */
     .wikt-tier-row.depth-2 {
       margin-left: 0.9rem;
       padding-left: 0.62rem;
       border-left-color: #dfd9cb;
     }
 
-    .gloss-pair.depth-3,
     .wikt-tier-row.depth-3 {
       margin-left: 1.8rem;
       padding-left: 0.62rem;
       border-left-color: #e8e3d7;
     }
 
-    .gloss-pair.depth-4,
     .wikt-tier-row.depth-4 {
       margin-left: 2.6rem;
       padding-left: 0.62rem;
       border-left-color: #efeae0;
     }
 
-    /* Wiktionary 대역 행에서는 좌측 영어 열만 들여쓰기하여 우측 한글 열 시작선을 헤드라인과 고정 */
+    /* LOGEION & Wiktionary 대역 행에서는 좌측 영어 열만 들여쓰기하여 우측 한글 열 시작선을 수직 일직선으로 고정 */
+    .gloss-pair.depth-2 .gloss-pair-en,
     .wikt-pair.depth-2 .wikt-pair-en {
       margin-left: 0.9rem;
       padding-left: 0.62rem;
       border-left: 2px solid #dfd9cb;
     }
 
+    .gloss-pair.depth-3 .gloss-pair-en,
     .wikt-pair.depth-3 .wikt-pair-en {
       margin-left: 1.8rem;
       padding-left: 0.62rem;
       border-left: 2px solid #e8e3d7;
     }
 
+    .gloss-pair.depth-4 .gloss-pair-en,
     .wikt-pair.depth-4 .wikt-pair-en {
       margin-left: 2.6rem;
       padding-left: 0.62rem;
@@ -1195,9 +1172,9 @@
       .lemma-link-btn.headword { font-size: 1.38rem; }
       .search-box { width: 100%; }
       .source-label { min-width: auto; }
-      .lsj-sense-row.depth-2, .gloss-pair.depth-2, .wikt-tier-row.depth-2, .wikt-pair.depth-2 .wikt-pair-en { margin-left: 0.55rem; }
-      .lsj-sense-row.depth-3, .gloss-pair.depth-3, .wikt-tier-row.depth-3, .wikt-pair.depth-3 .wikt-pair-en { margin-left: 1.1rem; }
-      .lsj-sense-row.depth-4, .gloss-pair.depth-4, .wikt-tier-row.depth-4, .wikt-pair.depth-4 .wikt-pair-en { margin-left: 1.65rem; }
+      .lsj-sense-row.depth-2, .gloss-pair.depth-2 .gloss-pair-en, .wikt-tier-row.depth-2, .wikt-pair.depth-2 .wikt-pair-en { margin-left: 0.55rem; }
+      .lsj-sense-row.depth-3, .gloss-pair.depth-3 .gloss-pair-en, .wikt-tier-row.depth-3, .wikt-pair.depth-3 .wikt-pair-en { margin-left: 1.1rem; }
+      .lsj-sense-row.depth-4, .gloss-pair.depth-4 .gloss-pair-en, .wikt-tier-row.depth-4, .wikt-pair.depth-4 .wikt-pair-en { margin-left: 1.65rem; }
     }
   </style>
 </head>
@@ -1231,7 +1208,7 @@
               id="greekModeBtn"
               class="greek-mode-btn active"
               aria-pressed="true"
-              title="Beta Code → 그리스어 자동 치환 (클릭하여 ALA-LC / 영문 직접 입력으로 전환)"
+              title="Beta Code → 그리스어 자동 치환 (클릭하여 영문(ALA-LC 2010) 입력 모드로 전환)"
             >αβ</button>
             <button type="submit" class="search-submit-btn">Search</button>
           </form>
@@ -1294,7 +1271,12 @@
 
   <script>
     (function () {
-      const API_LOOKUP_URL = "https://livrary.synology.me/api/lookup";
+      const IS_LOCALHOST =
+        window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1";
+      const API_LOOKUP_URL = IS_LOCALHOST
+        ? "/api/lookup"
+        : "https://livrary.synology.me/api/lookup";
       const IDB_NAME = "HellenikonLexiconShardDB";
       const IDB_STORE = "shards";
 
@@ -1313,6 +1295,7 @@
       let greekInputEnabled = true;
       let isComposing = false;
       let debounceTimer = null;
+      let fallbackDebounceTimer = null;
       let activeApiController = null;
 
       const GREEK_LETTER_RE = /[\u0370-\u03FF\u1F00-\u1FFF]/;
@@ -1349,7 +1332,7 @@
       };
 
       const PLACEHOLDER_GREEK = "그리스어, Beta Code, 또는 ALA-LC(nyn, logos) 입력";
-      const PLACEHOLDER_LATIN = "ALA-LC 로마자 · 영문 직접 입력 모드 (예: nyn, logos, ex archēs)";
+      const PLACEHOLDER_LATIN = "영문(ALA-LC 2010) 입력 모드 (예: nyn, logos, ex archēs)";
 
       // IndexedDB 영속 캐시 헬퍼
       let idbPromise = null;
@@ -1471,10 +1454,10 @@
         greekInputEnabled = on;
         greekModeBtn.classList.toggle("active", on);
         greekModeBtn.setAttribute("aria-pressed", on ? "true" : "false");
-        greekModeBtn.textContent = on ? "αβ" : "ALA";
+        greekModeBtn.textContent = on ? "αβ" : "abc";
         greekModeBtn.title = on
-          ? "Beta Code → 그리스어 자동 치환 켜짐 (클릭하여 ALA-LC / 로마자 입력으로 전환)"
-          : "ALA-LC / 영문 입력 모드 (클릭하여 Beta Code 자동 치환 켜기)";
+          ? "Beta Code → 그리스어 자동 치환 켜짐 (클릭하여 영문(ALA-LC 2010) 입력 모드로 전환)"
+          : "영문(ALA-LC 2010) 입력 모드 (클릭하여 Beta Code 자동 치환 켜기)";
         searchBox.classList.toggle("greek-on", on);
         input.placeholder = on ? PLACEHOLDER_GREEK : PLACEHOLDER_LATIN;
       }
@@ -2259,6 +2242,7 @@
 
       function goHome() {
         clearTimeout(debounceTimer);
+        clearTimeout(fallbackDebounceTimer);
         if (activeApiController) activeApiController.abort();
         input.value = "";
         showEmptyState();
@@ -2515,6 +2499,7 @@
       }
 
       const SHORT_GRAM_ABBREV_RE = /^(?:cf|sc|ib|id|v|c|al|om|sq|pl|sg|du|st|et|ex|in\.|op)$/i;
+      const LSJ_EDITORIAL_NOTE_RE = /^(?:infinitive|participle|subjunctive|optative|imperative|indicative|genitive|dative|accusative|aorist|perfect|imperfect|future|present)\s+(?:is|are|was|were|may|can|with|added|used)\b|\b(?:is added to|to indicate that|constructed with|construed with|followed by|governed by|takes a|takes the|used with|used in the|not found in|only in the)\b/i;
 
       function extractCleanDefsFromChunk(rawChunk) {
         const defs = [];
@@ -2526,6 +2511,7 @@
             .replace(/^[,;:\-—\s]+|[,;:\-—\s]+$/g, "");
           if (clean.length < 2) continue;
           if (SHORT_GRAM_ABBREV_RE.test(clean.replace(/\.$/, ""))) continue;
+          if (LSJ_EDITORIAL_NOTE_RE.test(clean)) continue;
           const key = clean.toLowerCase();
           if (!seen.has(key)) {
             seen.add(key);
@@ -2986,7 +2972,7 @@
               <div class="wikt-paired-box">
                 <div class="wikt-paired-head">
                   <span>Wiktionary · English Gloss</span>
-                  <span>한국어 1:1 대역</span>
+                  <span>한국어 뜻풀이</span>
                 </div>
                 <div class="wikt-pair-list">${pairRows}</div>
               </div>
@@ -3461,7 +3447,23 @@
             return;
           }
 
-          if (!allowRemoteFallback || window.location.protocol === "file:") {
+          if (window.location.protocol === "file:") {
+            resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(trimmed)}» (ALA-LC)에 대한 검색 결과가 없습니다.</div>`;
+            return;
+          }
+
+          if (!allowRemoteFallback && trimmed.length >= 2) {
+            resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(trimmed)}» 정적 사전에 없음 — Morpheus 분석기 조회 중...</div>`;
+            clearTimeout(fallbackDebounceTimer);
+            fallbackDebounceTimer = setTimeout(() => {
+              if (input.value.trim() === trimmed) {
+                performSearch(trimmed, false, true);
+              }
+            }, 350);
+            return;
+          }
+
+          if (!allowRemoteFallback) {
             resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(trimmed)}» (ALA-LC)에 대한 검색 결과가 없습니다.</div>`;
             return;
           }
@@ -3664,6 +3666,17 @@
           }
         }
 
+        if (!allowRemoteFallback && cardById.size === 0 && window.location.protocol !== "file:" && cleanQ.length >= 2) {
+          resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(cleanQ)}» 정적 사전에 없음 — Morpheus 분석기 조회 중...</div>`;
+          clearTimeout(fallbackDebounceTimer);
+          fallbackDebounceTimer = setTimeout(() => {
+            if (cleanGreek(input.value) === cleanQ) {
+              performSearch(input.value, false, true);
+            }
+          }, 350);
+          return;
+        }
+
         const hasExactHwCard = Array.from(cardById.values()).some(
           (c) => (c.entry?.hw || c.hw) === cleanQ
         );
@@ -3850,6 +3863,7 @@
         isComposing = false;
         applyGreekTransformIfNeeded();
         clearTimeout(debounceTimer);
+        clearTimeout(fallbackDebounceTimer);
         if (!input.value.trim()) {
           showEmptyState();
           return;
@@ -3860,6 +3874,7 @@
       input.addEventListener("input", () => {
         applyGreekTransformIfNeeded();
         clearTimeout(debounceTimer);
+        clearTimeout(fallbackDebounceTimer);
         if (!input.value.trim()) {
           showEmptyState();
           return;
@@ -3875,6 +3890,7 @@
       document.getElementById("searchForm").addEventListener("submit", (e) => {
         e.preventDefault();
         clearTimeout(debounceTimer);
+        clearTimeout(fallbackDebounceTimer);
         performSearch(input.value, true, true);
       });
 

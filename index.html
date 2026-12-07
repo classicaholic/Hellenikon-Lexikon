@@ -3625,7 +3625,7 @@
             </div>
           `
           : "";
-        resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(queryStr)}»에 대한 검색 결과가 없습니다.${sugHtml}${extLinksHtml}</div>`;
+        resultsEl.innerHTML = `<div class="empty-msg">정적 DB에 «${escHtml(queryStr)}»에 대한 검색 결과가 존재하지 않습니다. 동적 검색을 사용하려면 classicaholic.synology.me를 방문하세요.${sugHtml}${extLinksHtml}</div>`;
       }
 
       async function performSearch(rawQuery, pushUrl = true) {

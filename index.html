@@ -333,6 +333,14 @@
       border-color: var(--accent);
     }
 
+    .empty-ext-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+    }
+
     .clear-btn {
       border: 1px solid var(--border);
       background: var(--bg);
@@ -501,7 +509,6 @@
       color: var(--accent);
     }
 
-    /* 표제어 문법 메타 바 */
     .grammar-strip {
       display: flex;
       flex-wrap: wrap;
@@ -553,7 +560,6 @@
       font-weight: 600;
     }
 
-    /* LOGEION & Wiktionary 1:1 영어-한글 계층 대역 Grid (좌우 6:4 비율 + 한글 열 수직 일직선 정렬) */
     .logeion-paired-box,
     .wikt-paired-box {
       background: #fdfbf4;
@@ -602,7 +608,6 @@
       line-height: 1.38;
     }
 
-    /* Wiktionary 영어 전용 뷰 계층 들여쓰기 */
     .wikt-tier-row.depth-2 {
       margin-left: 0.9rem;
       padding-left: 0.62rem;
@@ -621,7 +626,6 @@
       border-left-color: #efeae0;
     }
 
-    /* LOGEION & Wiktionary 대역 행에서는 좌측 영어 열만 들여쓰기하여 우측 한글 열 시작선을 수직 일직선으로 고정 */
     .gloss-pair.depth-2 .gloss-pair-en,
     .wikt-pair.depth-2 .wikt-pair-en {
       margin-left: 0.9rem;
@@ -671,7 +675,6 @@
       background: rgba(238, 232, 214, 0.36);
     }
 
-    /* LOGEION & Wiktionary 공통 영어 뜻풀이 폰트 (Noto Serif 600) */
     .gloss-pair-en,
     .wikt-pair-en,
     .wikt-gloss-text {
@@ -907,7 +910,6 @@
       display: none;
     }
 
-    /* Wiktionary 계층형 뜻풀이 영역 */
     .wiktionary-block {
       min-width: 0;
       padding: 0.75rem 0.9rem;
@@ -1008,7 +1010,6 @@
       font-weight: 600;
     }
 
-    /* 굴절형 문법 분석: 2컬럼 (좌: 일치 / 우: 비일치) */
     .morph-subpanel {
       margin-top: 0;
       margin-bottom: 0.5rem;
@@ -1209,7 +1210,7 @@
               class="greek-mode-btn active"
               aria-pressed="true"
               title="Beta Code → 그리스어 자동 치환 (클릭하여 영문(ALA-LC 2010) 입력 모드로 전환)"
-            >αβ</button>
+            >αβγ</button>
             <button type="submit" class="search-submit-btn">Search</button>
           </form>
           <div class="greek-keymap-hint" id="greekKeymapHint" aria-hidden="true" onmousedown="event.preventDefault()">
@@ -1256,8 +1257,6 @@
     <footer>
       <div class="footer-left">
         <span>Hellenikon Lexikon · Ἑλληνικὸν Λεξικόν · Ancient Greek Lexicon</span>
-        <span>·</span>
-        <a href="https://github.com/classicaholic/Hellenikon-Lexikon/" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
       </div>
       <div class="footer-links">
         <span>ALEXANDREIA Press</span>
@@ -1295,7 +1294,6 @@
       let greekInputEnabled = true;
       let isComposing = false;
       let debounceTimer = null;
-      let fallbackDebounceTimer = null;
       let activeApiController = null;
 
       const GREEK_LETTER_RE = /[\u0370-\u03FF\u1F00-\u1FFF]/;
@@ -1334,7 +1332,6 @@
       const PLACEHOLDER_GREEK = "그리스어, Beta Code, 또는 ALA-LC(nyn, logos) 입력";
       const PLACEHOLDER_LATIN = "영문(ALA-LC 2010) 입력 모드 (예: nyn, logos, ex archēs)";
 
-      // IndexedDB 영속 캐시 헬퍼
       let idbPromise = null;
       function openShardIDB() {
         if (idbPromise) return idbPromise;
@@ -1454,7 +1451,7 @@
         greekInputEnabled = on;
         greekModeBtn.classList.toggle("active", on);
         greekModeBtn.setAttribute("aria-pressed", on ? "true" : "false");
-        greekModeBtn.textContent = on ? "αβ" : "abc";
+        greekModeBtn.textContent = on ? "αβγ" : "abc";
         greekModeBtn.title = on
           ? "Beta Code → 그리스어 자동 치환 켜짐 (클릭하여 영문(ALA-LC 2010) 입력 모드로 전환)"
           : "영문(ALA-LC 2010) 입력 모드 (클릭하여 Beta Code 자동 치환 켜기)";
@@ -2176,7 +2173,7 @@
               data: null,
               error:
                 window.location.protocol === "file:"
-                  ? "브라우저가 file:// 경로에서 JSON 파일 읽기를 차단했습니다. http://localhost:8000으로 접속해 주세요."
+                  ? "브라우저가 file:// 경로에서 JSON 파일 읽기를 차단했습니다. GitHub Pages 또는 로컬 정적 웹 서버(http://localhost:8000)로 접속해 주세요."
                   : `사전 데이터를 불러오는 중 네트워크 오류가 발생했습니다. (${err.message})`,
             };
           } finally {
@@ -2242,7 +2239,6 @@
 
       function goHome() {
         clearTimeout(debounceTimer);
-        clearTimeout(fallbackDebounceTimer);
         if (activeApiController) activeApiController.abort();
         input.value = "";
         showEmptyState();
@@ -2254,7 +2250,7 @@
           <div class="warn-box">
             <strong>로컬 파일(<code>file://</code>)로 직접 열렸습니다.</strong><br>
             브라우저 보안 정책상 로컬 파일 상태에서는 <code>data/*.json</code> 사전 데이터를 불러올 수 없습니다.<br>
-            • <strong>로컬 테스트:</strong> 터미널에서 <code>python3 lookup_server.py --host 127.0.0.1 --port 8000 -d ancient_greek.db</code> 실행 후 <code>http://localhost:8000</code>으로 접속<br>
+            • <strong>로컬 테스트:</strong> 폴더에서 <code>python3 -m http.server 8000</code> 실행 후 <code>http://localhost:8000</code>으로 접속<br>
             • <strong>웹 사용:</strong> GitHub Pages 주소(<code>https://classicaholic.github.io/Hellenikon-Lexikon/</code>)로 접속
           </div>
         `;
@@ -2263,7 +2259,7 @@
       async function loadManifestAndOverrides() {
         const infoEl = document.getElementById("manifestInfo");
         if (window.location.protocol === "file:") {
-          infoEl.innerHTML = `<a href="https://github.com/PerseusDL/lexica" target="_blank" rel="noopener noreferrer">LSJ (Perseus)</a> · <a href="https://kaikki.org/dictionary/Ancient%20Greek/" target="_blank" rel="noopener noreferrer">Kaikki.org (Wiktionary)</a> · <a href="https://figshare.com/search?q=The+Diorisis+Ancient+Greek+Corpus+" target="_blank" rel="noopener noreferrer">Diorisis v1.51</a> · file:// 모드 (로컬 서버 필요)`;
+          infoEl.innerHTML = `<a href="https://github.com/PerseusDL/lexica" target="_blank" rel="noopener noreferrer">LSJ (Perseus)</a> · <a href="https://kaikki.org/dictionary/Ancient%20Greek/" target="_blank" rel="noopener noreferrer">Kaikki.org (Wiktionary)</a> · <a href="https://figshare.com/search?q=The+Diorisis+Ancient+Greek+Corpus+" target="_blank" rel="noopener noreferrer">Diorisis v1.51</a> · file:// 모드 (정적 HTTP 서버 필요)`;
           showFileProtocolWarning();
           return;
         }
@@ -2291,10 +2287,10 @@
             infoEl.innerHTML =
               `<a href="https://github.com/PerseusDL/lexica" target="_blank" rel="noopener noreferrer">LSJ (Perseus)</a> · <a href="https://kaikki.org/dictionary/Ancient%20Greek/" target="_blank" rel="noopener noreferrer">Kaikki.org (Wiktionary)</a> · <a href="https://figshare.com/search?q=The+Diorisis+Ancient+Greek+Corpus+" target="_blank" rel="noopener noreferrer">Diorisis v1.51</a> · 표제어 ${m.entries.toLocaleString()}개 · 굴절형 ${m.forms.toLocaleString()}개 (${manifestVersion.slice(0, 10)})`;
           } else {
-            infoEl.innerHTML = `<a href="https://github.com/PerseusDL/lexica" target="_blank" rel="noopener noreferrer">LSJ (Perseus)</a> · <a href="https://kaikki.org/dictionary/Ancient%20Greek/" target="_blank" rel="noopener noreferrer">Kaikki.org (Wiktionary)</a> · <a href="https://figshare.com/search?q=The+Diorisis+Ancient+Greek+Corpus+" target="_blank" rel="noopener noreferrer">Diorisis v1.51</a> · API Fallback 모드`;
+            infoEl.innerHTML = `<a href="https://github.com/PerseusDL/lexica" target="_blank" rel="noopener noreferrer">LSJ (Perseus)</a> · <a href="https://kaikki.org/dictionary/Ancient%20Greek/" target="_blank" rel="noopener noreferrer">Kaikki.org (Wiktionary)</a> · <a href="https://figshare.com/search?q=The+Diorisis+Ancient+Greek+Corpus+" target="_blank" rel="noopener noreferrer">Diorisis v1.51</a> · Morpheus Fallback 모드`;
           }
         } catch (_) {
-          infoEl.innerHTML = `<a href="https://github.com/PerseusDL/lexica" target="_blank" rel="noopener noreferrer">LSJ (Perseus)</a> · <a href="https://kaikki.org/dictionary/Ancient%20Greek/" target="_blank" rel="noopener noreferrer">Kaikki.org (Wiktionary)</a> · <a href="https://figshare.com/search?q=The+Diorisis+Ancient+Greek+Corpus+" target="_blank" rel="noopener noreferrer">Diorisis v1.51</a> · API Fallback 모드`;
+          infoEl.innerHTML = `<a href="https://github.com/PerseusDL/lexica" target="_blank" rel="noopener noreferrer">LSJ (Perseus)</a> · <a href="https://kaikki.org/dictionary/Ancient%20Greek/" target="_blank" rel="noopener noreferrer">Kaikki.org (Wiktionary)</a> · <a href="https://figshare.com/search?q=The+Diorisis+Ancient+Greek+Corpus+" target="_blank" rel="noopener noreferrer">Diorisis v1.51</a> · Morpheus Fallback 모드`;
         }
 
         for (const fileName of ["ko_overrides.json", "overrides.json"]) {
@@ -3135,7 +3131,7 @@
         expandBtn.textContent = anyCollapsed ? "Expand All" : "Collapse All";
       }
 
-      function renderCardsList(cleanQ, unifiedCards, groupAnalysesMap, noticeText = "", suggestions = []) {
+      function renderCardsList(cleanQ, unifiedCards, groupAnalysesMap, suggestions = [], noticeText = "") {
         const groupTotals = new Map();
         for (const card of unifiedCards) {
           const gKey = `${card.hw}|||${card.pos}`;
@@ -3249,7 +3245,9 @@
       }
 
       async function lookupViaBackendFallback(queryStr, mode = "auto") {
-        const fallbackNotice = `Wiktionary + Diorisis DB에 «${queryStr}»에 대한 검색 결과가 존재하지 않습니다. Morpheus 분석기가 응답하지 않습니다.`;
+        if (window.location.protocol === "file:") {
+          return { cards: [], groupAnalysesMap: new Map(), notice: "" };
+        }
         if (activeApiController) {
           activeApiController.abort();
         }
@@ -3261,7 +3259,7 @@
             { signal: activeApiController.signal }
           );
           if (!res.ok) {
-            return { cards: [], groupAnalysesMap: new Map(), notice: fallbackNotice };
+            return { cards: [], groupAnalysesMap: new Map(), notice: "" };
           }
           const data = await res.json();
           const apiMatches = Array.isArray(data.matches) ? data.matches : [];
@@ -3276,7 +3274,7 @@
             const defaultStruct = analyzeMorphTagStructure(morphArr.join(", "));
 
             if (!groupAnalysesMap.has(gKey)) {
-              groupAnalysesMap.set(gKey, { analyses: [], seen: new Set(), hasExact: false });
+              groupAnalysesMap.set(gKey, { analyses: [], seen: new Set(), hasExact: hw === queryStr });
             }
             const ga = groupAnalysesMap.get(gKey);
 
@@ -3313,7 +3311,7 @@
               cardMap.set(gKey, {
                 hw,
                 pos,
-                lid: m.entry_id || `api_${i}`,
+                lid: m.entry_id || `morpheus_fb_${i}`,
                 entry: m.lsj_defs
                   ? {
                       id: m.entry_id || i + 1,
@@ -3330,7 +3328,9 @@
                 summary: m.lsj_defs
                   ? null
                   : {
-                      g: defaultStruct.text,
+                      g: defaultStruct.text !== "untagged (태그 없음)"
+                        ? defaultStruct.text
+                        : (morphArr[0] || "Morpheus 형태소 분석 결과"),
                       customKo: koCombined,
                       gramSummary: "",
                       freq: 0,
@@ -3349,7 +3349,7 @@
           if (err && err.name === "AbortError") {
             return { aborted: true, cards: [], groupAnalysesMap: new Map(), notice: "" };
           }
-          return { cards: [], groupAnalysesMap: new Map(), notice: fallbackNotice };
+          return { cards: [], groupAnalysesMap: new Map(), notice: "" };
         }
       }
 
@@ -3405,7 +3405,23 @@
         return out;
       }
 
-      async function performSearch(rawQuery, pushUrl = true, allowRemoteFallback = true) {
+      function renderNotFoundState(queryStr, suggestions = []) {
+        const encoded = encodeURIComponent(queryStr);
+        const sugHtml = suggestions.length > 0
+          ? `<div class="suggestion-strip" style="justify-content:center; margin-top:0.75rem;"><span>혹시 찾으시는 표제어:</span>${suggestions.map((hw) => `<button type="button" class="suggestion-chip" data-lemma="${escHtml(hw)}" lang="grc">${escHtml(hw)}</button>`).join("")}</div>`
+          : "";
+        const extLinksHtml = GREEK_LETTER_RE.test(queryStr)
+          ? `
+            <div class="empty-ext-links">
+              <a class="ext-link" href="https://logeion.uchicago.edu/${encoded}" target="_blank" rel="noopener noreferrer">ΛΟΓΕΙΟΝ에서 찾기 ↗</a>
+              <a class="ext-link secondary" href="https://anastrophe.uchicago.edu/morpheus?word=${encoded}&input=1" target="_blank" rel="noopener noreferrer">Morpheus 형태소 분석 ↗</a>
+            </div>
+          `
+          : "";
+        resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(queryStr)}»에 대한 검색 결과가 없습니다.${sugHtml}${extLinksHtml}</div>`;
+      }
+
+      async function performSearch(rawQuery, pushUrl = true) {
         const trimmed = rawQuery.trim();
         if (!trimmed) {
           showEmptyState();
@@ -3443,39 +3459,21 @@
             const unified = Array.from(cardById.values()).sort(
               (a, b) => ((b.entry?.freq ?? 0) - (a.entry?.freq ?? 0)) || (a.lid - b.lid)
             );
-            renderCardsList(trimmed, unified, groupAnalysesMap, "");
+            renderCardsList(trimmed, unified, groupAnalysesMap);
             return;
           }
 
-          if (window.location.protocol === "file:") {
-            resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(trimmed)}» (ALA-LC)에 대한 검색 결과가 없습니다.</div>`;
-            return;
+          if (window.location.protocol !== "file:") {
+            resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(trimmed)}» 정적 사전에 없음 — Morpheus 조회 중...</div>`;
+            const fb = await lookupViaBackendFallback(trimmed, "alalc");
+            if (fb.aborted || input.value.trim() !== trimmed) return;
+            if (fb.cards.length > 0) {
+              renderCardsList(trimmed, fb.cards, fb.groupAnalysesMap, [], fb.notice);
+              return;
+            }
           }
 
-          if (!allowRemoteFallback && trimmed.length >= 2) {
-            resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(trimmed)}» 정적 사전에 없음 — Morpheus 분석기 조회 중...</div>`;
-            clearTimeout(fallbackDebounceTimer);
-            fallbackDebounceTimer = setTimeout(() => {
-              if (input.value.trim() === trimmed) {
-                performSearch(trimmed, false, true);
-              }
-            }, 350);
-            return;
-          }
-
-          if (!allowRemoteFallback) {
-            resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(trimmed)}» (ALA-LC)에 대한 검색 결과가 없습니다.</div>`;
-            return;
-          }
-
-          resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(trimmed)}» 서버 DB · Morpheus 분석기 조회 중...</div>`;
-          const fb = await lookupViaBackendFallback(trimmed, "alalc");
-          if (fb.aborted || input.value.trim() !== trimmed) return;
-          if (fb.cards.length === 0) {
-            resultsEl.innerHTML = `<div class="empty-msg">${escHtml(fb.notice)}</div>`;
-            return;
-          }
-          renderCardsList(trimmed, fb.cards, fb.groupAnalysesMap, fb.notice);
+          renderNotFoundState(trimmed);
           return;
         }
 
@@ -3666,26 +3664,10 @@
           }
         }
 
-        if (!allowRemoteFallback && cardById.size === 0 && window.location.protocol !== "file:" && cleanQ.length >= 2) {
-          resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(cleanQ)}» 정적 사전에 없음 — Morpheus 분석기 조회 중...</div>`;
-          clearTimeout(fallbackDebounceTimer);
-          fallbackDebounceTimer = setTimeout(() => {
-            if (cleanGreek(input.value) === cleanQ) {
-              performSearch(input.value, false, true);
-            }
-          }, 350);
-          return;
-        }
-
-        const hasExactHwCard = Array.from(cardById.values()).some(
-          (c) => (c.entry?.hw || c.hw) === cleanQ
-        );
-        const hasAnyLsjCard = Array.from(cardById.values()).some(
-          (c) => Boolean(c.entry?.lsj && String(c.entry.lsj).trim())
-        );
         let mergedNotice = "";
 
-        if (allowRemoteFallback && window.location.protocol !== "file:" && (!hasExactHwCard || !hasAnyLsjCard)) {
+        if (cardById.size === 0 && window.location.protocol !== "file:") {
+          resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(cleanQ)}» 정적 사전에 없음 — Morpheus 조회 중...</div>`;
           const fb = await lookupViaBackendFallback(cleanQ, "greek");
           if (fb.aborted || (input.value.trim() && cleanGreek(input.value) !== cleanQ)) return;
 
@@ -3712,7 +3694,7 @@
             const k = `${fbCard.hw}|||${fbCard.pos}`;
             if (!existingKeys.has(k)) {
               existingKeys.add(k);
-              cardById.set(`api_enrich_${fbCard.hw}_${fbCard.pos}_${idx}`, fbCard);
+              cardById.set(`api_fb_${fbCard.hw}_${fbCard.pos}_${idx}`, fbCard);
             }
           });
         }
@@ -3761,14 +3743,11 @@
         const suggestions = collectPrefixSuggestions(shard, skeyQ, matchedHwSet);
 
         if (unifiedCards.length === 0) {
-          const sugHtml = suggestions.length > 0
-            ? `<div class="suggestion-strip" style="justify-content:center; margin-top:0.75rem;"><span>혹시 찾으시는 표제어:</span>${suggestions.map((hw) => `<button type="button" class="suggestion-chip" data-lemma="${escHtml(hw)}" lang="grc">${escHtml(hw)}</button>`).join("")}</div>`
-            : "";
-          resultsEl.innerHTML = `<div class="empty-msg">«${escHtml(cleanQ)}»에 대한 검색 결과가 없습니다.${sugHtml}</div>`;
+          renderNotFoundState(cleanQ, suggestions);
           return;
         }
 
-        renderCardsList(cleanQ, unifiedCards, groupAnalysesMap, mergedNotice, suggestions);
+        renderCardsList(cleanQ, unifiedCards, groupAnalysesMap, suggestions, mergedNotice);
       }
 
       brandHome.addEventListener("click", goHome);
@@ -3836,7 +3815,7 @@
         const lemma = lemmaBtn.getAttribute("data-lemma");
         if (!lemma) return;
         input.value = lemma;
-        performSearch(lemma, true, true);
+        performSearch(lemma, true);
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
@@ -3863,23 +3842,21 @@
         isComposing = false;
         applyGreekTransformIfNeeded();
         clearTimeout(debounceTimer);
-        clearTimeout(fallbackDebounceTimer);
         if (!input.value.trim()) {
           showEmptyState();
           return;
         }
-        debounceTimer = setTimeout(() => performSearch(input.value, true, false), 150);
+        debounceTimer = setTimeout(() => performSearch(input.value, true), 150);
       });
 
       input.addEventListener("input", () => {
         applyGreekTransformIfNeeded();
         clearTimeout(debounceTimer);
-        clearTimeout(fallbackDebounceTimer);
         if (!input.value.trim()) {
           showEmptyState();
           return;
         }
-        debounceTimer = setTimeout(() => performSearch(input.value, true, false), 150);
+        debounceTimer = setTimeout(() => performSearch(input.value, true), 150);
       });
 
       greekModeBtn.addEventListener("click", () => {
@@ -3890,8 +3867,7 @@
       document.getElementById("searchForm").addEventListener("submit", (e) => {
         e.preventDefault();
         clearTimeout(debounceTimer);
-        clearTimeout(fallbackDebounceTimer);
-        performSearch(input.value, true, true);
+        performSearch(input.value, true);
       });
 
       input.addEventListener("keydown", (e) => {
@@ -3917,7 +3893,7 @@
             setGreekMode(false);
           }
           input.value = trimmedInit;
-          performSearch(trimmedInit, false, true);
+          performSearch(trimmedInit, false);
         }
       })();
     })();

@@ -1260,7 +1260,7 @@
     <header>
       <div class="header-top">
         <div class="brand-home" id="brandHome" role="button" tabindex="0" title="홈으로 돌아가기 및 검색 초기화">
-          <h1>Ancient Greek Lexicon</h1>
+          <h1>Ancient Greek Lexicon - Static DB Based</h1>
           <p class="subtitle">Hellenikon Lexikon · Ἑλληνικὸν Λεξικόν</p>
         </div>
         <div class="search-box greek-on" id="searchBox">
@@ -3625,7 +3625,7 @@
             </div>
           `
           : "";
-        resultsEl.innerHTML = `<div class="empty-msg">정적 DB에 «${escHtml(queryStr)}»에 대한 검색 결과가 존재하지 않습니다. 동적 검색을 사용하려면 classicaholic.synology.me를 방문하세요.${sugHtml}${extLinksHtml}</div>`;
+        resultsEl.innerHTML = `<div class="empty-msg">정적 DB에 «${escHtml(queryStr)}»에 대한 검색 결과가 존재하지 않습니다. Morphological parser를 이용한 동적 검색을 사용하려면 https://classicaholic.synology.me를 방문하세요.${sugHtml}${extLinksHtml}</div>`;
       }
 
       async function performSearch(rawQuery, pushUrl = true) {
